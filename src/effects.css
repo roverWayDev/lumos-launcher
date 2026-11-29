@@ -1,0 +1,344 @@
+/* Materials have their own layer; nested content stays crisp and opaque enough to read. */
+#root .app.monochrome.material-glass::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 18% 20%,#c5cfe51c,transparent 48%),radial-gradient(ellipse at 90% 72%,#d9d9e31a,transparent 45%)}
+#root .app.monochrome.material-glass[class*="visual-"] :is(.sidebar,.topbar,.home-playbar,.recent-card,.instance-card,.mod-card,.settings-body,.health-card,.project-drawer,.runtime-editor,.workspace-tabs,.instance-workspace-heading,.modal,.instance-menu-popup){
+ background:linear-gradient(140deg,#ffffff0a,transparent 55%),color-mix(in srgb,var(--surface) var(--panel-opacity,78%),transparent)!important;
+ backdrop-filter:blur(var(--glass-blur,18px)) saturate(115%)!important;-webkit-backdrop-filter:blur(var(--glass-blur,18px)) saturate(115%)!important;
+ border-color:color-mix(in srgb,var(--ink) 14%,transparent)!important;
+ box-shadow:inset 0 1px 0 #ffffff14,0 8px 26px #00000016!important;
+}
+#root .app.monochrome.material-glass.theme-light[class*="visual-"] :is(.sidebar,.topbar,.home-playbar,.settings-body,.modal){box-shadow:inset 0 1px #fff9,0 8px 26px #2121380c!important}
+#root .app.monochrome[class*="visual-"] .modal-shade{background:#03030688;backdrop-filter:blur(var(--overlay-blur,6px));-webkit-backdrop-filter:blur(var(--overlay-blur,6px))}
+#root .app.monochrome .settings-body .customization{backdrop-filter:none!important}
+#root .app.monochrome .material-demo{position:relative;isolation:isolate;display:grid;place-items:center;min-height:210px;border-radius:14px;overflow:hidden;margin:22px 0 14px;background:linear-gradient(125deg,var(--canvas),var(--control));border:1px solid var(--edge)}
+.material-demo-orbit{position:absolute;width:220px;height:220px;border:32px solid #c6cde466;border-radius:50%;transform:rotate(-30deg) scaleY(.55);right:28%;top:-25px;box-shadow:0 0 50px #c6cde422}
+.material-demo-panel{z-index:1;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:5px 12px;min-width:min(320px,90%);padding:22px;border-radius:13px;border:1px solid var(--edge-hover);background:var(--surface);box-shadow:0 12px 28px #0003}
+.material-demo-panel>svg{grid-row:span 2}.material-demo-panel>strong{font-size:17px}.material-demo-panel>span{font-size:13px;color:var(--secondary)}
+#root .app.monochrome .material-demo.is-glass .material-demo-panel{background:color-mix(in srgb,var(--surface) calc(var(--demo-opacity) * 100%),transparent);backdrop-filter:blur(var(--demo-blur));box-shadow:inset 0 1px #ffffff2c,0 12px 28px #0003}
+.demo-action{grid-column:1/-1;margin-top:12px;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--edge-hover);background:var(--selected);padding:9px 12px;border-radius:7px;color:var(--ink);font-size:13px!important}
+.material-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:18px}
+.material-presets button{display:grid;grid-template-columns:auto 1fr;text-align:left;gap:5px 9px;align-items:center;background:var(--control);border:1px solid var(--edge);padding:14px;border-radius:10px;color:var(--ink)}
+.material-presets button>svg{grid-row:span 2}.material-presets small{grid-column:2;font-size:13px;color:var(--secondary)}
+.material-presets button[aria-pressed=true],.motion-options button[aria-pressed=true]{border-color:var(--edge-hover);background:var(--selected);box-shadow:inset 0 1px #ffffff16}
+.effects-controls{display:grid;gap:16px}.effect-range{display:grid;gap:8px}.effect-range>span{display:flex;justify-content:space-between;gap:12px}.effect-range output{font-variant-numeric:tabular-nums;color:var(--secondary)}.effect-range input{width:100%;accent-color:var(--ink);cursor:ew-resize}
+.effect-motion-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--edge);margin-top:20px;padding-top:16px;gap:14px}.effect-motion-row h3{margin:0}.effect-motion-row p{margin-top:4px}
+.motion-options{display:flex;gap:8px;margin:10px 0 20px}.motion-options button{padding:8px 14px;background:var(--control);border:1px solid var(--edge);border-radius:8px;color:var(--ink)}
+@media(max-width:1050px){.material-presets{grid-template-columns:1fr}.material-presets button{grid-template-columns:auto 1fr;gap:2px 12px}.material-presets small{grid-column:2}}
+@media(prefers-reduced-motion:no-preference){
+ ::view-transition-old(lumos-main){animation:lumos-page-out 120ms ease both}
+ ::view-transition-new(lumos-main){animation:lumos-page-in 200ms cubic-bezier(.2,.8,.2,1) both}
+ @keyframes lumos-page-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+ @keyframes lumos-page-out{to{opacity:0;transform:translateY(-3px)}}
+ #root .app.monochrome:not(.no-motion) :is(.settings-body,.workspace-pane){animation:lumos-page-in 180ms ease-out both}
+ #root .app.monochrome:not(.no-motion).motion-calm :is(.settings-body,.workspace-pane){animation:lumos-soft-in 150ms ease-out both}
+ @keyframes lumos-soft-in{from{opacity:0}to{opacity:1}}
+ #root .app.monochrome:not(.no-motion).motion-expressive .recent-card{transition:transform 180ms cubic-bezier(.2,.8,.2,1),border-color 160ms,background-color 160ms!important}
+ #root .app.monochrome:not(.no-motion).motion-expressive .recent-card:hover{transform:translateY(-2px)}
+ #root .app.monochrome:not(.no-motion).motion-expressive .recent-card:active{transform:scale(.985);transition-duration:120ms!important}
+ #root .app.monochrome:not(.no-motion) .recent-active-mark{animation:lumos-selected 180ms ease-out}
+ @keyframes lumos-selected{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1)}}
+ #root .app.monochrome:not(.no-motion).motion-expressive .modal{animation:lumos-dialog-in 200ms cubic-bezier(.2,.8,.2,1) both!important}
+ @keyframes lumos-dialog-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+}
+#root .app.monochrome.no-motion *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){::view-transition-old(lumos-main),::view-transition-new(lumos-main){animation:none!important}}
+#root .app.monochrome .recent-card{border-radius:var(--panel-radius,12px)!important}
+#root .app.monochrome .home-playbar{border-radius:var(--panel-radius,14px)!important}
+#root .app.monochrome.density-compact .recent-card{min-height:76px;padding:12px}
+#root .app.monochrome.density-compact .button{min-height:30px;padding-block:6px}
+#root .app.monochrome.density-compact .settings-body .setting-row{padding-block:10px}
+#root .app.monochrome.density-compact .card-body{padding-block:12px}
+@media(prefers-reduced-motion:no-preference){
+ :root:has(.app.motion-calm) ::view-transition-new(lumos-main){animation:lumos-soft-in 150ms ease-out both}
+ #root .app.monochrome:not(.no-motion) .world-hero-content{animation-duration:200ms}
+}
+@supports not (backdrop-filter:blur(1px)){
+ #root .app.monochrome.material-glass[class*="visual-"] :is(.sidebar,.topbar,.home-playbar,.recent-card,.instance-card,.mod-card,.settings-body,.modal){background:var(--surface)!important}
+}
+
+.behavior-intro{display:flex;align-items:center;gap:18px}.behavior-intro>img{width:94px;height:94px;object-fit:contain}
+.operation-art{width:110px;height:110px;object-fit:contain;display:block;margin:0 auto 18px}.health-state-art{width:52px;height:52px;object-fit:contain}.content-empty-art{width:100px;height:100px;object-fit:contain}.health-title:has(.health-state-art)>span{width:62px;height:62px;background:none!important;box-shadow:none!important}
+#root .app.window-hidden *{animation-play-state:paused!important}
+#root .app .task-bar{transition:width 180ms ease-out}
+/* Keep launch controls near the selected worlds and make interactions legible. */
+#root .app.monochrome .play-screen .launch-dashboard{flex:0 0 auto}
+#root .app.monochrome .play-screen .home-playbar{margin-top:24px}
+#root .app.monochrome .home-playbar .home-play-info h1{font-size:17px;line-height:1.3}
+#root .app.monochrome .recent-info small{font-size:12px}
+#root .app.monochrome .recent-status{font-size:12px}
+@media(prefers-reduced-motion:no-preference){
+ #root .app.monochrome:not(.no-motion).motion-expressive .home-playbar{animation:lumos-launchbar-in 200ms ease-out both}
+ #root .app.monochrome:not(.no-motion).motion-expressive .recent-card:hover{transform:translateY(-2px);border-color:var(--edge-hover)}
+ #root .app.monochrome:not(.no-motion).motion-expressive .home-play-actions .button{transition:transform 150ms ease,background 150ms ease,border-color 150ms ease}
+ #root .app.monochrome:not(.no-motion).motion-expressive .home-play-actions .button:hover:not(:disabled){transform:translateY(-2px)}
+ #root .app.monochrome:not(.no-motion) .console-toggle svg:last-child{transition:transform 160ms ease}
+ @keyframes lumos-launchbar-in{from{opacity:.65;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+#root .app.monochrome .auto-icons-toggle{white-space:nowrap;min-height:38px}
+#root .app.monochrome .auto-icons-toggle[aria-pressed=true]{background:var(--selected);border-color:var(--edge-hover)}
+#root .app.monochrome .flat-icon-picker{grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:8px}
+#root .app.monochrome .flat-icon-picker button{min-height:68px}
+#root .app.monochrome .flat-icon-picker small{font-size:11px;line-height:1.25}
+@media(max-width:900px){#root .app.monochrome .toolbar{flex-wrap:wrap}#root .app.monochrome .toolbar .search-field{flex:1 1 240px}}
+/* Build cards: individual artwork, compact actions and clear hierarchy. */
+#root .app.monochrome:not(.compact) .instance-card{grid-template-columns:106px minmax(0,1fr);border-radius:15px;overflow:visible;background:linear-gradient(135deg,var(--surface),var(--canvas));box-shadow:inset 0 1px #ffffff0b;transition:border-color 160ms ease,box-shadow 160ms ease}
+#root .app.monochrome:not(.compact) .instance-card:hover{border-color:var(--edge-hover);box-shadow:0 9px 26px #0002,inset 0 1px #ffffff12}
+#root .app.monochrome:not(.compact) .card-cover{position:relative;isolation:isolate;overflow:hidden;min-height:145px;border-radius:14px 0 0 14px;background:linear-gradient(145deg,var(--control),var(--surface))!important}
+#root .app.monochrome:not(.compact) .card-cover::before{content:'';position:absolute;inset:0;z-index:-2;background:var(--build-art) center/cover no-repeat;opacity:.48}
+#root .app.monochrome:not(.compact) .card-cover::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#10111617,#101116bc);clip-path:none}
+#root .app.monochrome:not(.compact) .card-cover[data-emblem="forest"],#root .app.monochrome:not(.compact) .card-cover[data-emblem="leaf"]{--build-art:url('/art/generated/08.webp')}
+#root .app.monochrome:not(.compact) .card-cover[data-emblem="magic"],#root .app.monochrome:not(.compact) .card-cover[data-emblem="portal"]{--build-art:url('/art/generated/09.webp')}
+#root .app.monochrome:not(.compact) .card-cover[data-emblem="winter"],#root .app.monochrome:not(.compact) .card-cover[data-emblem="starfall"]{--build-art:url('/art/generated/10.webp')}
+#root .app.monochrome:not(.compact) .card-cover[data-emblem="classic"],#root .app.monochrome:not(.compact) .card-cover[data-emblem="crystal"]{--build-art:url('/art/generated/11.webp')}
+#root .app.monochrome:not(.compact) .card-cover[data-emblem="ocean"],#root .app.monochrome:not(.compact) .card-cover[data-emblem="moon"]{--build-art:url('/art/generated/12.webp')}
+#root .app.monochrome:not(.compact) .card-cover[data-emblem="copper"],#root .app.monochrome:not(.compact) .card-cover[data-emblem="lantern"]{--build-art:url('/art/generated/13.webp')}
+#root .app.monochrome:not(.compact) .card-cover[data-emblem="comet"],#root .app.monochrome:not(.compact) .card-cover[data-emblem="beacon"]{--build-art:url('/art/generated/14.webp')}
+#root .app.monochrome:not(.compact) .card-cover .instance-symbol.large{width:49px;height:49px;border:1px solid #ffffff50;background:#18191cc7!important;backdrop-filter:blur(6px);box-shadow:0 6px 20px #0003;border-radius:12px}
+#root .app.monochrome:not(.compact) .card-cover .loader-label{color:#f4f4f5;background:#111216cb;border-color:#ffffff30;font-size:10px}
+#root .app.monochrome:not(.compact) .card-body{padding:15px 16px;min-width:0}
+#root .app.monochrome:not(.compact) .card-body h3{font-size:15px;line-height:1.3}
+#root .app.monochrome:not(.compact) .card-meta{margin-top:8px;gap:8px;justify-content:space-between}
+#root .app.monochrome:not(.compact) .card-actions{gap:7px;padding-top:10px;border-color:var(--edge)}
+#root .app.monochrome:not(.compact) .card-actions>.button.primary{min-height:38px;border-radius:9px!important}
+#root .app.theme-light.monochrome:not(.compact) .card-cover::after{background:linear-gradient(180deg,#18191c20,#18191caa)}
+@media(prefers-reduced-motion:reduce){#root .app.monochrome .instance-card{transition:none}}
+@media(max-width:900px){#root .app.monochrome:not(.compact) .instance-card{grid-template-columns:92px minmax(0,1fr)}}
+#root .app.monochrome:not(.compact) .card-cover::before,#root .app.monochrome:not(.compact) .card-cover::after{display:block}
+#root .app.monochrome:not(.compact) .instance-card:hover .card-cover::before{opacity:.62}
+/* Build library: a clear symbol instead of cropped decoration. */
+#root .app.monochrome:not(.compact) .instance-card{grid-template-columns:90px minmax(0,1fr);min-height:150px;background:var(--surface)!important;border:1px solid var(--edge);border-radius:16px;box-shadow:inset 0 1px #ffffff0b}
+#root .app.monochrome:not(.compact) .card-cover{min-height:150px;border-radius:15px 0 0 15px;background:linear-gradient(155deg,var(--control),var(--surface))!important;border-right:1px solid var(--edge)}
+#root .app.monochrome:not(.compact) .card-cover::before{display:none!important}
+#root .app.monochrome:not(.compact) .card-cover::after{display:none!important}
+#root .app.monochrome:not(.compact) .card-cover .instance-symbol.large{width:46px;height:46px;border:0;background:transparent!important;box-shadow:none;backdrop-filter:none}
+#root .app.monochrome:not(.compact) .card-cover .instance-symbol.large svg{width:30px;height:30px;stroke-width:1.45}
+#root .app.monochrome:not(.compact) .card-cover .loader-label{background:var(--selected);border:1px solid var(--edge);color:var(--secondary);font-size:10px;padding:3px 7px;border-radius:5px}
+#root .app.monochrome:not(.compact) .card-body{padding:16px;display:flex;flex-direction:column;min-width:0}
+#root .app.monochrome:not(.compact) .card-body h3{margin:0;line-height:1.3;min-width:0}
+#root .app.monochrome:not(.compact) .instance-open{font-size:14px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#root .app.monochrome:not(.compact) .card-meta{display:flex;flex-wrap:nowrap;gap:8px;align-items:center;justify-content:space-between;margin:8px 0 10px;min-width:0}
+#root .app.monochrome:not(.compact) .status-pill{white-space:nowrap;font-size:12px!important}
+#root .app.monochrome:not(.compact) .card-actions{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:10px;border-top:1px solid var(--edge)}
+#root .app.monochrome:not(.compact) .card-actions>.button.primary{min-width:0;flex:1;min-height:36px}
+#root .app.monochrome:not(.compact) .card-actions>.icon-button,#root .app.monochrome:not(.compact) .card-actions .instance-menu>button{width:34px;height:36px;flex:none}
+@media(max-width:900px){#root .app.monochrome:not(.compact) .instance-card{grid-template-columns:78px minmax(0,1fr)}#root .app.monochrome:not(.compact) .card-body{padding:12px}}
+#root .app.monochrome:not(.compact) .card-cover::before{display:block!important;background:var(--build-art) center/contain no-repeat;opacity:.76;inset:4px;z-index:-1}
+#root .app.monochrome:not(.compact) .instance-card:hover .card-cover::before{opacity:.9}
+#root .app.monochrome:not(.compact) .card-cover .instance-symbol.large{width:32px;height:32px;margin-top:50px;border:1px solid #ffffff50;border-radius:9px;background:#18191cd9!important;backdrop-filter:blur(6px)}
+#root .app.monochrome:not(.compact) .card-cover .instance-symbol.large svg{width:19px;height:19px}
+#root .app.monochrome:not(.compact) .card-cover .loader-label{margin-top:3px}
+#root .app.monochrome:not(.compact) .card-meta .card-version{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#root .app.monochrome:not(.compact) .card-cover::before{display:none!important}
+#root .app.monochrome:not(.compact) .card-cover .build-illustration{position:absolute;left:3px;top:8px;width:calc(100% - 6px);height:85px;object-fit:contain;pointer-events:none}
+#root .app.monochrome:not(.compact) .card-cover .instance-symbol.large{margin-top:76px;position:relative;z-index:1}
+#root .app.compact .card-cover .build-illustration{display:none}
+#root .app.monochrome:not(.compact) .card-cover .build-illustration{top:8px;height:93px}
+#root .app.monochrome:not(.compact) .card-cover .instance-symbol.large{display:none}
+#root .app.monochrome:not(.compact) .card-cover .loader-label{position:absolute;bottom:14px;margin:0}
+/* Motion responds to navigation and actions; calm and reduced-motion stay still. */
+@media(prefers-reduced-motion:no-preference){
+ #root .app.monochrome:not(.no-motion).motion-expressive .main-content{animation:lumos-content-arrive 190ms cubic-bezier(.2,.75,.25,1) both}
+ #root .app.monochrome:not(.no-motion).motion-expressive .nav-item{transition:background-color 180ms,border-color 180ms,color 180ms,transform 180ms cubic-bezier(.2,.75,.25,1)}
+ #root .app.monochrome:not(.no-motion).motion-expressive .nav-item:hover{transform:translateX(3px)}
+ #root .app.monochrome:not(.no-motion).motion-expressive .nav-item.active .navigation-art{animation:lumos-nav-select 190ms cubic-bezier(.2,.75,.25,1)}
+ #root .app.monochrome:not(.no-motion).motion-expressive :is(.instance-card,.mod-card){animation:lumos-card-arrive 180ms cubic-bezier(.2,.75,.25,1) both;transition:transform 180ms ease,border-color 180ms ease,box-shadow 180ms ease}
+ #root .app.monochrome:not(.no-motion).motion-expressive :is(.instance-card,.mod-card):hover{transform:translateY(-3px)}
+ #root .app.monochrome:not(.no-motion).motion-expressive :is(.instance-card,.mod-card):nth-child(2){animation-delay:5ms}
+ #root .app.monochrome:not(.no-motion).motion-expressive :is(.instance-card,.mod-card):nth-child(3){animation-delay:10ms}
+ #root .app.monochrome:not(.no-motion).motion-expressive :is(.instance-card,.mod-card):nth-child(4){animation-delay:15ms}
+ #root .app.monochrome:not(.no-motion).motion-expressive :is(.instance-card,.mod-card):nth-child(5){animation-delay:20ms}
+ #root .app.monochrome:not(.no-motion).motion-expressive :is(.instance-card,.mod-card):nth-child(n+6){animation-delay:20ms}
+ #root .app.monochrome:not(.no-motion).motion-expressive :is(.button,.icon-button,.segmented button){transition:transform 150ms ease,background-color 150ms ease,border-color 150ms ease,box-shadow 150ms ease}
+ #root .app.monochrome:not(.no-motion).motion-expressive :is(.button,.icon-button,.segmented button):active:not(:disabled){transform:scale(.96)}
+ #root .app.monochrome:not(.no-motion).motion-expressive .modal-shade{animation:lumos-shade-in 180ms ease-out both}
+ #root .app.monochrome:not(.no-motion).motion-expressive .toast{animation:lumos-toast-in 190ms cubic-bezier(.2,.75,.25,1) both}
+ #root .app.monochrome:not(.no-motion).motion-expressive .switch{transition:background-color 180ms,border-color 180ms}
+ #root .app.monochrome:not(.no-motion).motion-expressive .switch::after{transition:transform 180ms cubic-bezier(.2,.75,.25,1),left 180ms cubic-bezier(.2,.75,.25,1)}
+ @keyframes lumos-content-arrive{from{opacity:.78;transform:translateY(7px)}to{opacity:1;transform:none}}
+ @keyframes lumos-card-arrive{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
+ @keyframes lumos-nav-select{0%{transform:scale(.85)}65%{transform:scale(1.08)}100%{transform:scale(1)}}
+ @keyframes lumos-shade-in{from{opacity:0}to{opacity:1}}
+ @keyframes lumos-toast-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){#root .app.monochrome *,#root .app.monochrome *::before,#root .app.monochrome *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* An interactive, bounded preview for the chosen motion style. */
+.motion-preview{margin:18px 0 22px;border:1px solid var(--edge);background:var(--control);border-radius:14px;overflow:hidden}
+.motion-preview-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;border-bottom:1px solid var(--edge)}
+.motion-preview-heading strong{font-size:14px}.motion-preview-heading p{margin:4px 0 0;font-size:12px;color:var(--secondary)}
+.motion-preview-stage{display:grid;grid-template-columns:38px 1fr;gap:14px;margin:16px;padding:12px;min-height:132px;border:1px solid var(--edge);border-radius:11px;background:var(--canvas)}
+.motion-preview-sidebar{display:flex;flex-direction:column;gap:8px;padding:4px;border-right:1px solid var(--edge)}.motion-preview-sidebar span{width:20px;height:20px;border-radius:6px;background:var(--selected)}
+.motion-preview-content{display:flex;flex-direction:column;gap:12px;padding:5px 3px}.motion-preview-title{height:8px;width:88px;border-radius:8px;background:var(--secondary);opacity:.5}
+.motion-preview-card{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--edge);background:var(--surface);border-radius:9px}.motion-preview-symbol{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:var(--selected)}.motion-preview-card>span:nth-child(2){display:grid;gap:6px;flex:1}.motion-preview-card i{display:block;width:65%;height:6px;border-radius:8px;background:var(--secondary);opacity:.5}.motion-preview-card i+ i{width:40%;opacity:.25}.motion-preview-card b{padding:6px 10px;border-radius:6px;background:var(--ink);color:var(--canvas);font-size:11px}
+@media(prefers-reduced-motion:no-preference){#root .app.monochrome:not(.no-motion) .motion-preview-stage:not(.is-still).preview-expressive .motion-preview-card{animation:lumos-preview-card 190ms cubic-bezier(.2,.8,.2,1) both}#root .app.monochrome:not(.no-motion) .motion-preview-stage:not(.is-still).preview-expressive .motion-preview-card b{animation:lumos-preview-action 180ms ease-out both}#root .app.monochrome:not(.no-motion) .motion-preview-stage:not(.is-still).preview-calm .motion-preview-card{animation:lumos-soft-in 150ms ease-out both}@keyframes lumos-preview-card{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:none}}@keyframes lumos-preview-action{from{opacity:.4;transform:scale(.88)}to{opacity:1;transform:none}}}
+/* Compact Windows controls with clear hover, keyboard focus and resize edges. */
+.window-bar{z-index:1200;min-width:0}
+.window-drag{min-width:0;cursor:default}
+.window-drag span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.window-actions{gap:2px;padding-right:5px;flex:none}
+#root .app .window-actions button{width:39px;height:27px;padding:0;border-radius:6px;display:grid;place-items:center;color:var(--secondary);background:transparent;border:1px solid transparent;cursor:pointer}
+#root .app .window-actions button:hover{background:var(--selected);color:var(--ink);border-color:var(--edge)}
+#root .app .window-actions .window-close:hover{background:#c83a46;border-color:#c83a46;color:#fff}
+#root .app .window-actions button:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
+.window-resize{position:fixed;z-index:1300;touch-action:none}
+.resize-north,.resize-south{height:5px;left:8px;right:8px;cursor:ns-resize}.resize-north{top:0}.resize-south{bottom:0}
+.resize-east,.resize-west{width:5px;top:8px;bottom:8px;cursor:ew-resize}.resize-east{right:0}.resize-west{left:0}
+.resize-northeast,.resize-northwest,.resize-southeast,.resize-southwest{width:10px;height:10px}
+.resize-northeast{top:0;right:0;cursor:nesw-resize}.resize-northwest{top:0;left:0;cursor:nwse-resize}.resize-southeast{bottom:0;right:0;cursor:nwse-resize}.resize-southwest{bottom:0;left:0;cursor:nesw-resize}
+@media(prefers-reduced-motion:no-preference){#root .app:not(.no-motion) .window-actions button{transition:background-color 130ms,color 130ms,border-color 130ms}}
+/* Denser library, with consistent navigation and without touching user preferences. */
+#root .app.monochrome .sidebar .nav-item>svg{width:20px;height:20px;flex:none;stroke-width:1.7}
+#root .app.monochrome .sidebar .nav-item{min-height:40px}
+#root .app.monochrome:not(.compact) .instance-card{grid-template-columns:78px minmax(0,1fr);min-height:126px}
+#root .app.monochrome:not(.compact) .card-cover{min-height:126px}
+#root .app.monochrome:not(.compact) .card-cover .build-illustration{top:6px;height:76px}
+#root .app.monochrome:not(.compact) .card-cover .loader-label{bottom:11px}
+#root .app.monochrome:not(.compact) .card-body{padding:12px 13px}
+#root .app.monochrome:not(.compact) .card-meta{margin:6px 0 7px}
+#root .app.monochrome:not(.compact) .card-actions{padding-top:7px;gap:5px}
+#root .app.monochrome:not(.compact) .card-actions>.button.primary{min-height:34px}
+#root .app.monochrome .instances-grid{gap:10px}
+#root .app.monochrome .recent-grid{gap:9px}
+#root .app.monochrome .recent-card{min-height:76px;padding:12px 14px}
+@media(max-width:900px){#root .app.monochrome:not(.compact) .instance-card{grid-template-columns:72px minmax(0,1fr)}}
+/* User wallpaper controls must override legacy hard-coded blur and opacity. */
+#root .app.monochrome .ambient-wallpaper{filter:blur(var(--wallpaper-blur,0px))!important;opacity:var(--wallpaper-opacity,.15)!important}
+.version-refresh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:7px 0 13px;color:var(--secondary);font-size:13px;line-height:1.4}.version-refresh button{white-space:nowrap}.version-refresh button:disabled{opacity:.55}
+/* Density and panel radius follow the actual user settings. */
+#root .app.monochrome:not(.compact) .instance-card,#root .app.monochrome .settings-body,#root .app.monochrome .mod-card{border-radius:var(--panel-radius,10px)!important}
+#root .app.monochrome:not(.compact) .card-cover{border-radius:var(--panel-radius,10px) 0 0 var(--panel-radius,10px)!important}
+#root .app.monochrome.density-compact:not(.compact) .instance-card{min-height:106px}
+#root .app.monochrome.density-compact:not(.compact) .card-cover{min-height:106px}
+#root .app.monochrome.density-compact:not(.compact) .card-cover .build-illustration{height:60px;top:4px}
+#root .app.monochrome.density-compact:not(.compact) .card-cover .loader-label{bottom:7px}
+#root .app.monochrome.density-compact:not(.compact) .card-body{padding:8px 10px}
+#root .app.monochrome.density-compact:not(.compact) .card-meta{margin:4px 0}
+#root .app.monochrome.density-compact:not(.compact) .card-actions{padding-top:5px}
+#root .app.monochrome.density-compact:not(.compact) .card-actions>.button.primary{min-height:30px}
+#root .app.monochrome.density-compact .recent-card{min-height:64px;padding:8px 10px}
+
+/* ---- Анимации приветствия: ASCII-звёзды, светлячки, каскад панели ---- */
+.welcome-ascii{position:absolute;right:5%;bottom:8%;z-index:1;opacity:.85;pointer-events:none;mask-image:radial-gradient(ellipse at 65% 55%,#000 50%,transparent 90%);-webkit-mask-image:radial-gradient(ellipse at 65% 55%,#000 50%,transparent 90%)}
+.welcome-ascii .ascii-scene{color:#d8dfa9}
+.welcome-dust{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.welcome-dust i{position:absolute;bottom:-14px;width:6px;height:6px;color:#e6e2b8;font-size:11px;opacity:0;animation:dust-rise linear infinite;text-shadow:0 0 12px #d8ca7e80}
+.welcome-dust i:before{content:'✦'}
+@keyframes dust-rise{0%{transform:translate3d(0,0,0) scale(.7);opacity:0}12%{opacity:.75}55%{opacity:.5}100%{transform:translate3d(26px,-420px,0) scale(1.15);opacity:0}}
+.welcome-panel>*{animation:headline-reveal .55s cubic-bezier(.2,.7,.2,1) backwards}
+.welcome-panel>*:nth-child(1){animation-delay:.05s}.welcome-panel>*:nth-child(2){animation-delay:.12s}.welcome-panel>*:nth-child(3){animation-delay:.19s}.welcome-panel>*:nth-child(4){animation-delay:.26s}.welcome-panel>*:nth-child(5){animation-delay:.33s}.welcome-panel>*:nth-child(6){animation-delay:.4s}.welcome-panel>*:nth-child(7){animation-delay:.47s}.welcome-panel>*:nth-child(8){animation-delay:.54s}.welcome-panel>*:nth-child(9){animation-delay:.6s}
+.welcome-symbol{animation:symbol-orbit 6s ease-in-out infinite}
+@keyframes symbol-orbit{0%,100%{transform:rotate(0) translateY(0);box-shadow:0 0 0 #d8ca7e00}50%{transform:rotate(8deg) translateY(-3px);box-shadow:0 6px 26px #d8ca7e33}}
+.welcome-input:focus-within{animation:input-glow .35s ease-out}
+@keyframes input-glow{0%{box-shadow:0 0 0 0 #d5d09a30}100%{box-shadow:0 0 0 6px #d5d09a00}}
+.welcome-story strong{animation:story-glow 4.5s ease-in-out infinite}
+@keyframes story-glow{0%,100%{text-shadow:0 2px 15px #0006}50%{text-shadow:0 0 26px #d6ba7a59,0 2px 15px #0006}}
+@media(prefers-reduced-motion:reduce){.welcome-dust{display:none}.welcome-panel>*{animation:none}.welcome-symbol,.welcome-story strong{animation:none}}
+
+/* ---- Глобальные микро-анимации: главная живёт ---- */
+@media(prefers-reduced-motion:no-preference){
+ #root .app:not(.no-motion) .fresh-version{animation:headline-reveal .4s .06s ease-out backwards}
+ #root .app:not(.no-motion) .home-playbar{animation:headline-reveal .45s .12s ease-out backwards}
+ #root .app:not(.no-motion) .recent-grid .recent-card{animation:card-reveal .35s ease-out backwards}
+ #root .app:not(.no-motion) .recent-grid .recent-card:nth-child(2){animation-delay:.05s}
+ #root .app:not(.no-motion) .recent-grid .recent-card:nth-child(3){animation-delay:.1s}
+ #root .app:not(.no-motion) .recent-grid .recent-card:nth-child(4){animation-delay:.15s}
+ #root .app:not(.no-motion) .recent-grid .recent-card:nth-child(5){animation-delay:.2s}
+ #root .app:not(.no-motion) .recent-grid .recent-card:nth-child(6){animation-delay:.25s}
+ #root .app:not(.no-motion) .recent-card .instance-symbol{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+ #root .app:not(.no-motion) .recent-card:hover .instance-symbol{transform:rotate(-4deg) scale(1.06)}
+ #root .app:not(.no-motion) .home-play-actions .button.primary{animation:play-glow 3.2s ease-in-out infinite}
+ #root .app:not(.no-motion) .home-playbar::before{transition:transform 1.2s ease,opacity .4s}
+ #root .app:not(.no-motion) .home-playbar:hover::before{transform:scale(1.05);opacity:.36}
+ #root .app:not(.no-motion) .console-toggle:hover svg:first-child{animation:console-blink 1.1s steps(2,start) infinite}
+ @keyframes play-glow{0%,100%{box-shadow:0 0 0 #c5d8bc00}50%{box-shadow:0 0 22px #c5d8bc2e}}
+ @keyframes console-blink{0%,55%{opacity:1}56%,100%{opacity:.45}}
+}
+
+/* ---- Приветствие v2: построчный заголовок, живая линия ---- */
+.welcome-panel h1 .wl{display:inline-block;animation:word-rise .6s cubic-bezier(.2,.7,.2,1) backwards}
+.welcome-panel h1 .wl:nth-child(2n){animation-delay:.16s}.welcome-panel h1 .wl:nth-child(2n+1){animation-delay:.08s}
+@keyframes word-rise{from{opacity:0;transform:translateY(14px) rotate(1.5deg);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.welcome-footer span:first-child:before{content:'✦ ';color:#c9bd8a}
+.welcome-body{position:relative}
+
+/* Таск-панель: блик по полосе прогресса; тост въезжает снизу */
+@media(prefers-reduced-motion:no-preference){
+ #root .app:not(.no-motion) .task-bar:after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,#ffffff4d 50%,transparent 70%);transform:translateX(-130%);animation:bar-sheen 1.8s ease-in-out infinite}
+ @keyframes bar-sheen{to{transform:translateX(130%)}}
+ #root .app:not(.no-motion) .toast{animation:toast-rise .28s cubic-bezier(.2,.8,.2,1)}
+ @keyframes toast-rise{from{opacity:0;transform:translateX(-50%) translateY(14px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+}
+
+/* ASCII-сова в «О приложении»: дышит и моргает глазами */
+.about-ascii{margin:0;font-family:var(--ascii-font);font-size:13px;line-height:1.3;color:color-mix(in srgb,var(--ink,#e8e8e4) 55%,transparent);user-select:none}
+@media(prefers-reduced-motion:no-preference){
+ #root .app:not(.no-motion) .about-ascii{animation:owl-breathe 5s ease-in-out infinite}
+ #root .app:not(.no-motion) .fresh-label{animation:label-sparkle 4.2s ease-in-out infinite}
+ @keyframes label-sparkle{0%,100%{opacity:1;text-shadow:0 0 0 #c5d8bc00}50%{opacity:.8;text-shadow:0 0 12px #c5d8bc4d}}
+}
+
+/* ---- Волна анимаций v3 ---- */
+@media(prefers-reduced-motion:no-preference){
+ #root .app:not(.no-motion) .sidebar nav .nav-item{animation:page-in .32s ease-out backwards}
+ #root .app:not(.no-motion) .sidebar nav .nav-item:nth-child(1){animation-delay:.03s}
+ #root .app:not(.no-motion) .sidebar nav .nav-item:nth-child(2){animation-delay:.06s}
+ #root .app:not(.no-motion) .sidebar nav .nav-item:nth-child(3){animation-delay:.09s}
+ #root .app:not(.no-motion) .sidebar nav .nav-item:nth-child(4){animation-delay:.12s}
+ #root .app:not(.no-motion) .sidebar nav .nav-item:nth-child(5){animation-delay:.15s}
+ #root .app:not(.no-motion) .sidebar nav .nav-item:nth-child(6){animation-delay:.18s}
+ #root .app:not(.no-motion) .catalog-tabs button{position:relative}
+ #root .app:not(.no-motion) .catalog-tabs button:after{content:'';position:absolute;left:0;bottom:-2px;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+ #root .app:not(.no-motion) .catalog-tabs button.active:after{transform:scaleX(1)}
+ #root .app:not(.no-motion) .fresh-version{transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s}
+ #root .app:not(.no-motion) .fresh-version:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+ #root .app:not(.no-motion) .home-playbar::before{transition:transform 1.4s ease,opacity .5s}
+ #root .app:not(.no-motion) .window-actions button{transition:background .2s,color .2s,transform .15s}
+ #root .app:not(.no-motion) .window-actions button:active{transform:scale(.92)}
+ #root .app:not(.no-motion) .home-ascii-divider{animation:ascii-twinkle 4.6s ease-in-out infinite}
+ #root .app:not(.no-motion) .mod-card:hover{transform:translateY(-3px)}
+ #root .app:not(.no-motion) .mod-card{transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s}
+ #root .app:not(.no-motion) .console-toggle[aria-expanded="true"] svg:last-child{transition:transform .25s}
+}
+.home-ascii-divider{margin:18px 0 0;font-family:var(--ascii-font);font-size:12px;letter-spacing:1px;color:color-mix(in srgb,var(--ink,#e8e8e4) 34%,transparent);overflow:hidden;white-space:nowrap;text-align:center}
+
+/* ---- Тихие ASCII-полосы: маленькие разделители в спокойных местах ---- */
+.ascii-strip{margin:14px 0 0;font-family:var(--ascii-font);font-size:11px;line-height:1.35;letter-spacing:.5px;color:color-mix(in srgb,var(--ink,#e8e8e4) 32%,transparent);overflow:hidden;white-space:pre;text-align:center;user-select:none;pointer-events:none}
+.ascii-strip.left{text-align:left}
+.ascii-strip.small{font-size:10px;letter-spacing:1px;opacity:.85}
+@media(prefers-reduced-motion:no-preference){
+ #root .app:not(.no-motion) .ascii-strip{animation:ascii-twinkle 5.2s ease-in-out infinite}
+ #root .app:not(.no-motion) .ascii-strip-fast{animation-duration:3.6s}
+ #root .app:not(.no-motion) .ascii-strip-slow{animation-duration:7.4s;animation-delay:.6s}
+ @keyframes ascii-twinkle{0%,100%{opacity:.55}42%{opacity:.95}58%{opacity:.7}}
+}
+
+/* ---- Личные анимации v4: настройки, друзья, аватар профиля ---- */
+@media(prefers-reduced-motion:no-preference){
+ #root .app:not(.no-motion) .settings-nav button{position:relative}
+ #root .app:not(.no-motion) .settings-nav button:after{content:'';position:absolute;left:12px;bottom:3px;height:2px;width:calc(100% - 24px);border-radius:2px;background:var(--accent,#c5d8bc);transform:scaleX(0);transform-origin:left;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+ #root .app:not(.no-motion) .settings-nav button:hover:after{transform:scaleX(.45)}
+ #root .app:not(.no-motion) .settings-nav button.active:after{transform:scaleX(1)}
+ #root .app:not(.no-motion) .friend-list>button{transition:background-color .18s ease,border-color .18s ease,transform .18s cubic-bezier(.2,.8,.2,1)}
+ #root .app:not(.no-motion) .friend-list>button:hover{transform:translateX(2px)}
+ #root .app:not(.no-motion) .friend-list>button:hover .friend-avatar{transform:rotate(-4deg) scale(1.05)}
+ #root .app:not(.no-motion) .friend-avatar{transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+ #root .app:not(.no-motion) .profile-button{transition:background-color .18s ease,border-color .18s ease}
+ #root .app:not(.no-motion) .profile-button .avatar{position:relative;overflow:hidden}
+ #root .app:not(.no-motion) .profile-button .avatar:after{content:'';position:absolute;inset:0;transform:translateX(-110%);background:linear-gradient(100deg,transparent 30%,#ffffff24 50%,transparent 70%);animation:avatar-shimmer 4.8s ease-in-out infinite}
+ @keyframes avatar-shimmer{0%,72%{transform:translateX(-110%)}86%,100%{transform:translateX(110%)}}
+}
+
+/* ---- Личные анимации v5: социальная витрина, гардероб, переписка ---- */
+@media(prefers-reduced-motion:no-preference){
+ #root .app:not(.no-motion) .friend-list>button{animation:list-row-in .32s cubic-bezier(.2,.8,.2,1) backwards}
+ #root .app:not(.no-motion) .friend-list>button:nth-child(2){animation-delay:.05s}
+ #root .app:not(.no-motion) .friend-list>button:nth-child(3){animation-delay:.1s}
+ #root .app:not(.no-motion) .friend-list>button:nth-child(n+4){animation-delay:.15s}
+ @keyframes list-row-in{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+ #root .app:not(.no-motion) .skin-grid>button{transition:transform .18s cubic-bezier(.2,.8,.2,1),border-color .18s,background-color .18s}
+ #root .app:not(.no-motion) .skin-grid>button:hover{transform:translateY(-2px) scale(1.02);border-color:var(--edge-hover)}
+ #root .app:not(.no-motion) .skin-diagnostics{animation:soft-fade .25s ease-out}
+ #root .app:not(.no-motion) .chat-empty{animation:soft-fade .3s ease-out}
+ @keyframes soft-fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+ #root .app:not(.no-motion) .friend-messages article{animation:message-in .26s cubic-bezier(.2,.8,.2,1) backwards}
+ @keyframes message-in{from{opacity:0;transform:translateY(7px) scale(.98)}to{opacity:1;transform:none}}
+ #root .app:not(.no-motion) .social-intro{animation:soft-fade .4s ease-out backwards}
+}

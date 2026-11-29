@@ -1,0 +1,13 @@
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.exe binary
+*.zip binary
+*.gguf binary
+*.webm binary
+*.mp4 binary
+eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf

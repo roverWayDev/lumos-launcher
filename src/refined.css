@@ -1,0 +1,142 @@
+/* Match the established Lumos layout while fixing legacy color and type conflicts. */
+#root .app.monochrome[class*="visual-"] {
+ --canvas:#0b0b0d!important;--surface:#151518!important;--panel:#18181c!important;
+ --control:#202024!important;--popup:#18181c!important;--ink:#f3f3f5!important;--secondary:#a1a1aa!important;
+ --edge:#ffffff14!important;--edge-hover:#ffffff40!important;--selected:#ffffff0d!important;
+ --accent:#fff!important;
+ font-size:14px;line-height:1.5;
+}
+#root .app.monochrome.theme-light[class*="visual-"] {
+ --canvas:#f0f1f3!important;--surface:#fff!important;--panel:#e8e9ed!important;--control:#f4f4f6!important;
+ --popup:#fff!important;--ink:#202024!important;--secondary:#555560!important;--edge:#16161b1a!important;
+ --edge-hover:#16161b55!important;--selected:#16161b0b!important;--accent:#202024!important;
+ 
+}
+#root .app.monochrome.visual-moon:not(.theme-light){--canvas:#08090c!important;--surface:#12151b!important;--control:#1c2028!important}
+#root .app.monochrome.visual-pulsar:not(.theme-light){--canvas:#060607!important;--surface:#111113!important;--control:#242429!important;--edge:#ffffff24!important}
+#root .app.monochrome.visual-spongebob:not(.theme-light){--canvas:#11100f!important;--surface:#1b1917!important;--control:#25221e!important}
+#root .app.monochrome :is(button,input,select,textarea){font-size:14px;accent-color:var(--ink)}
+#root .app.monochrome :is(.muted,.form-hint,small,.card-meta,.recent-info small,.recent-info>span){font-size:13px!important;color:var(--secondary)!important}
+#root .app.monochrome :is(.page-heading h1,.home-play-info h1){font-size:28px!important;font-weight:650;letter-spacing:-.025em;line-height:1.2}
+#root .app.monochrome :is(h2,.section-heading h2){font-size:20px!important}
+#root .app.monochrome :is(.button,.icon-button){min-height:36px}
+#root .app.monochrome .button span{font-size:13px}
+#root .app.monochrome .button.primary{background:var(--button-color)!important;color:var(--button-ink)!important}
+#root .app.monochrome :is(.avatar,.status-dot){background:var(--control)!important;color:var(--ink)!important}
+#root .app.monochrome .sidebar .nav-item[aria-current="page"] svg{color:var(--ink)!important}
+#root .app.monochrome .topbar{justify-content:space-between}
+#root .app.monochrome .play-screen{display:flex;flex-direction:column;min-height:calc(100vh - 78px)}
+#root .app.monochrome .launch-dashboard{flex:1}
+#root .app.monochrome .home-playbar{display:flex;flex-wrap:wrap;gap:12px;padding:14px 16px;margin-top:28px;border-radius:14px;isolation:isolate}
+#root .app.monochrome .home-play-info h1{font-size:17px!important;margin:0 0 6px}
+#root .app.monochrome .home-play-info span{font-size:13px}
+#root .app.monochrome .home-play-actions .button.primary{min-width:130px}
+#root .app.monochrome .recent-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#root .app.monochrome .recent-card{padding:16px;min-height:96px;border-radius:12px!important}
+#root .app.monochrome .recent-card::before{display:block!important;opacity:.27}
+#root .app.monochrome .recent-info strong{font-size:16px!important;font-weight:600}
+#root .app.monochrome .recent-status{display:flex;align-items:center;gap:6px}
+#root .app.monochrome .recent-status i{display:inline-block;width:5px;height:5px;border-radius:50%}
+#root .app.monochrome .recent-card.selected{box-shadow:inset 2px 0 var(--ink)!important}
+#root .app.monochrome .card-cover{background:linear-gradient(0deg,var(--surface),var(--control))!important;filter:none}
+#root .app.monochrome .instance-card{overflow:visible}
+#root .app.monochrome .card-meta{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+#root .app.monochrome .status-pill{display:inline-flex;align-items:center;gap:5px;padding:0;background:transparent;color:var(--secondary);font-size:13px}
+#root .app.monochrome .status-pill::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor}
+#root .app.monochrome .status-pill.ready{color:var(--ink)}
+#root .app.monochrome .launch-dock{display:none}
+#root .app.monochrome .catalog-results .mod-card{padding:16px}
+#root .app.monochrome .catalog-results .mod-card>p{font-size:14px;line-height:1.6;max-width:75ch;color:var(--secondary)}
+#root .app.monochrome .project-title-button{font-size:16px;text-align:left}
+#root .app.monochrome .project-source{margin-left:auto;gap:7px;white-space:nowrap}
+#root .app.monochrome .button.installed-indicator{opacity:1!important;color:var(--ink)!important;background:var(--selected)!important;border-color:var(--edge-hover)!important}
+#root .app.monochrome .catalog-tabs button{font-size:14px}
+#root .app.monochrome .catalog-tabs button::after{display:none}
+#root .app.monochrome .settings-layout{display:grid;grid-template-columns:180px minmax(0,1fr);gap:18px}
+#root .app.monochrome .settings-nav{display:flex;flex-direction:column;position:sticky;top:90px;align-self:start;width:100%;padding:5px;border:0;background:transparent}
+#root .app.monochrome .settings-nav button{justify-content:flex-start;width:100%;font-size:14px;min-height:40px;padding:9px 12px}
+#root .app.monochrome .settings-body{padding:24px!important}
+#root .app.monochrome .theme-real-preview{height:52px!important;object-fit:cover}
+#root .app.monochrome .visual-theme-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#root .app.monochrome .visual-theme-grid button{padding:7px;min-height:0}
+#root .app.monochrome .visual-theme-grid small{font-size:13px!important}
+#root .app.monochrome .wallpaper-grid img{height:64px}
+.wallpaper-placeholder{min-height:64px;display:grid;place-items:center;gap:3px;background:var(--control);color:var(--secondary);font-size:13px;border-radius:5px}
+.theme-swatch{height:48px;display:block;border-radius:5px;border:1px solid #ffffff20;background:linear-gradient(135deg,var(--swatch-bg),var(--swatch-panel));position:relative;overflow:hidden}
+.theme-swatch::after{content:'';position:absolute;width:60%;height:40%;right:-5%;bottom:-5%;border:1px solid #ffffff30;border-radius:6px;background:var(--swatch-panel)}
+.instance-menu{position:relative}
+.instance-menu-popup{position:absolute;right:0;top:calc(100% + 6px);z-index:10;min-width:195px;padding:5px;border:1px solid var(--edge);border-radius:9px;background:var(--popup);box-shadow:0 10px 30px #0003}
+.instance-menu-popup button{display:flex;align-items:center;gap:9px;min-height:38px;width:100%;padding:7px 9px;border:0;border-radius:5px;text-align:left;background:transparent;color:var(--ink)}
+.instance-menu-popup button:hover{background:var(--selected)}
+#root .app.monochrome :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--ink)!important;outline-offset:3px}
+#root .app.monochrome :is(button,a,input,select,textarea,.sidebar,.workspace){transition-duration:180ms!important}
+@media(max-width:1050px){
+ #root .app.monochrome .settings-layout{grid-template-columns:1fr}
+ #root .app.monochrome .settings-nav{position:static;flex-direction:row;flex-wrap:wrap}
+ #root .app.monochrome .settings-nav button{width:auto}
+ #root .app.monochrome :is(.recent-grid,.instances-grid){grid-template-columns:1fr!important}
+ #root .app.monochrome .catalog-results .mod-card{grid-template-columns:minmax(0,1fr)}
+ #root .app.monochrome .catalog-results .mod-card-bottom{grid-column:1;grid-row:auto;flex-direction:row;width:100%;justify-content:space-between}
+ #root .app.monochrome .mod-card-top{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){#root .app.monochrome *{animation:none!important;transition:none!important}}
+
+/* Compact settings preserve a clear hierarchy without hiding primary choices. */
+#root .app.monochrome .wallpaper-studio{grid-template-columns:1fr;gap:12px}
+#root .app.monochrome .appearance-mode{grid-column:auto;margin-bottom:2px}
+#root .app.monochrome .wallpaper-preview-layout{min-height:120px}
+#root .app.monochrome .wallpaper-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#root .app.monochrome .wallpaper-grid img{height:60px}
+#root .app.monochrome .wallpaper-choice{width:100%}
+#root .app.monochrome .appearance-extra{border-top:1px solid var(--edge);padding:10px 0;margin:0}
+#root .app.monochrome .appearance-extra summary{cursor:pointer;min-height:30px;font-size:14px;font-weight:550;color:var(--ink)}
+#root .app.monochrome .appearance-extra .detail-section{border:0;margin-top:0;padding-top:8px}
+#root .app.monochrome .appearance-colors{margin-bottom:0;align-items:center}
+#root .app.monochrome .custom-color-row{border:0;padding:8px 0}
+#root .app.monochrome .custom-color-row p{color:var(--secondary);font-size:13px}
+#root .app.monochrome .settings-body .setting-row{padding-block:14px}
+#root .app.monochrome .settings-body .magic-hint{display:none}
+#root .app.monochrome .theme-swatch{height:38px}
+#root .app.monochrome .visual-theme-grid button{border-radius:8px}
+#root .app.monochrome .visual-theme-gallery{padding-block:12px}
+@media(max-width:1050px){#root .app.monochrome .wallpaper-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){
+ #root .app.monochrome:not(.no-motion) .button:active:not(:disabled){transform:translateY(1px)}
+ #root .app.monochrome:not(.no-motion) .recent-card{transition:background-color 150ms ease,border-color 150ms ease!important}
+ #root .app.monochrome:not(.no-motion) .modal{animation:panel-arrive 160ms ease-out both!important}
+ @keyframes panel-arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+
+/* Respect explicit color choices; defaults stay monochrome. */
+#root .app.monochrome:not(.custom-buttons){--button-color:#fff!important;--button-ink:#141416!important}
+#root .app.monochrome.theme-light:not(.custom-buttons){--button-color:#202024!important;--button-ink:#fff!important}
+#root .app.monochrome .switch.on{background:var(--ink)!important;border-color:var(--ink)!important}
+#root .app.monochrome .switch.on::after{background:var(--canvas)!important}
+#root .app.monochrome :is(.skin-stage,.skin-choice,.skin-apply,.skin-service-note,.arm-model-option){background:var(--surface)!important;border-color:var(--edge)!important;color:var(--ink)!important}
+#root .app.monochrome .inline-error p{margin-top:0}
+#root .app.monochrome .home-playbar{border-color:var(--edge-hover)!important;box-shadow:inset 0 1px #ffffff08}
+#root .app.monochrome .home-playbar .button.primary{min-height:42px}
+#root .app.monochrome .recent-card:hover{border-color:var(--edge-hover)!important}
+#root .app.monochrome .instance-menu-popup{animation:panel-arrive 140ms ease-out}
+
+#root .app.monochrome .empty-icon:has(.empty-illustration){width:112px;height:100px;background:none;border:none;box-shadow:none}
+.empty-illustration{width:100%;height:100%;object-fit:contain}
+.settings-section-intro{display:flex;align-items:center;gap:16px}
+.settings-section-intro img{width:70px;height:70px;object-fit:contain}
+#root .app.monochrome .playtime-note{display:block;font-size:13px;color:var(--secondary);margin-top:6px}
+#root .app.monochrome.theme-deep{--canvas:#050506!important;--surface:#101012!important;--control:#19191d!important}
+#root .app.monochrome.visual-moon.theme-light{--canvas:#edf0f5!important;--surface:#fafcff!important;--control:#e4e9f2!important}
+#root .app.monochrome.visual-pulsar.theme-light{--canvas:#fff!important;--surface:#f7f7f8!important;--control:#e5e5e9!important;--edge:#16161b30!important}
+#root .app.monochrome.visual-spongebob.theme-light{--canvas:#f4f0eb!important;--surface:#fdfbf7!important;--control:#e9e3da!important}
+
+@media(max-width:1050px){
+ #root .app.monochrome .sidebar{width:72px!important;padding:12px 8px!important;left:12px!important;right:auto!important}
+ #root .app.monochrome .sidebar .nav-item{justify-content:center!important;padding:0!important}
+ #root .app.monochrome .sidebar .nav-item :is(span,small){display:none!important}
+ #root .app.monochrome .workspace{margin-left:98px!important;margin-right:0!important}
+ #root .app.monochrome.nav-right .sidebar{left:auto!important;right:12px!important}
+ #root .app.monochrome.nav-right .workspace{margin-left:0!important;margin-right:98px!important}
+ #root .app.monochrome .topbar{gap:8px;padding-inline:18px}
+ #root .app.monochrome .profile-button>span:not(.avatar){display:none}
+}
+#root .app.monochrome .instance-card:has(.instance-menu-popup){position:relative;z-index:12}

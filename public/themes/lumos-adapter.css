@@ -1,0 +1,97 @@
+/* Scoped theme system: community assets retained, no unscoped third-party selectors. */
+#root>.app.visual-lumos.theme-dark {
+  --canvas:#101012!important;
+  --surface:#18181b!important;
+  --control:#252528;
+  --popup:#18181b;
+  --ink:#f5f5f6;
+  --secondary:#b1b1b6;
+  --edge:#ffffff20;
+  --edge-hover:#ffffff44;
+  --selected:#ffffff1b;
+}
+#root>.app.visual-lumos:not(.custom-buttons) .world-hero .button.primary {
+  background:var(--accent,#c4efd2)!important;
+  color:var(--button-ink,#13251d)!important;
+}
+
+#root>.app.visual-lumos:not(.theme-light) :is(.topbar,.sidebar,.launch-dock) {
+  background:linear-gradient(155deg,#ffffff0f,#0d0d108c 62%),#151517d9!important;
+  border-color:#ffffff22!important;
+  box-shadow:inset 0 1px #ffffff12,0 8px 24px #05080e40!important;
+  backdrop-filter:blur(18px) saturate(135%)!important;
+}
+#root>.app.visual-lumos:not(.theme-light) .sidebar .nav-item[aria-current="page"] {
+  background:var(--selected)!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+#root>.app.visual-lumos:not(.theme-light) .sidebar .nav-item[aria-current="page"] svg {
+  color:var(--accent);
+}
+#root>.app.visual-lumos:not(.theme-light) .sidebar .nav-item:not([aria-current="page"]):hover {
+  background:#d2e5ff13!important;
+}
+#root>.app{--canvas:#0d0e11!important;--surface:#15161a!important;--control:#202126;--popup:#15161a;--ink:#f1f1f3;--secondary:#9698a2;--edge:#ffffff12;--edge-hover:#ffffff32;--selected:#ffffff10;--selected-ink:#f1f1f3;background:var(--canvas)!important;color:var(--ink)!important;font-family:var(--font-family,'Segoe UI'),sans-serif!important;min-height:100vh;position:relative;isolation:isolate}
+#root>.app.visual-moon,#root>.app.visual-pulsar{--canvas:#0a0a0c!important;--surface:#141416!important;--control:#202023;--popup:#141416;--ink:#f4f4f5;--secondary:#a1a1aa;--edge:#ffffff12;--selected:#ffffff12}
+#root>.app.theme-light{--canvas:#f0f1f3!important;--surface:#fcfcfd!important;--control:#f4f5f7;--popup:#fff;--ink:#20232a;--secondary:#4f5662;--edge:#20293824;--edge-hover:#20293859;--selected:#e1e5eb;--selected-ink:#20232a}
+#root>.app.visual-lumos.theme-light :is(.topbar,.sidebar,.launch-dock){
+  background:#fcfcfdef!important;
+  backdrop-filter:blur(16px)!important;
+}
+#root>.app.visual-lumos.theme-light:not(.custom-buttons) :is(.button.primary,.preview-play){
+  background:#232730!important;
+  color:#fff!important;
+}
+#root>.app.theme-light :is(input,textarea)::placeholder{color:#606876;opacity:1}
+#root>.app.theme-light .home-log .logs{background:#f4f5f7;border-color:var(--edge);color:var(--ink)}
+#root>.app.visual-spongebob{--canvas:#f7dfeb!important;--surface:#fff5fa!important;--control:#f5e3ec;--popup:#fff5fa;--ink:#512f44;--secondary:#8b607a;--edge:#71345025;--edge-hover:#71345050;--selected:#eed0e0;--selected-ink:#512f44}
+#root>.app.theme-deep{--canvas:#07080a!important;--surface:#111216!important;--popup:#111216}
+#root .app :is(button,input,select,textarea){font-family:inherit}
+#root .app .main-content{background:transparent!important;color:var(--ink)}
+#root>.app{background-color:var(--custom-canvas,var(--canvas))!important}
+#root .app :is(.sidebar,.topbar,.launch-dock,.recent-card,.instance-card,.mod-card,.settings-body,.health-card,.customization,.project-drawer,.runtime-editor,.workspace-tabs,.instance-workspace-heading,.modal){background:color-mix(in srgb,var(--surface) var(--panel-opacity,100%),transparent)!important;color:var(--ink)!important;border:1px solid var(--edge)!important;box-shadow:none!important;backdrop-filter:blur(var(--glass-blur,0px))!important;-webkit-backdrop-filter:blur(var(--glass-blur,0px))!important}
+#root>.app .settings-body .customization{border:0!important;background:transparent!important;padding:0!important}
+#root>.app .settings-nav button:not(.active){color:var(--secondary)!important}
+#root .app .topbar{background:var(--canvas)!important;border-width:0 0 1px!important}
+#root .app :is(h1,h2,h3,h4,strong,.installed-name,.instance-open,.project-title-button,.recent-info strong,.dock-name strong){color:var(--ink)!important}
+#root .app :is(.muted,.eyebrow,.breadcrumb,.nav-item,.profile-button,.card-meta,.recent-info small,.recent-info>span,.dock-name small,.custom-field,.custom-range>span,.form-hint,.runtime-heading p,.runtime-number small,.runtime-ipv4 small,.runtime-chip,.file-size,.installed-name small){color:var(--secondary)!important}
+#root .app :is(.button,.installed-row,.search-field,select,input:where(:not([type=range]):not([type=checkbox]):not([type=color]))){background:var(--control)!important;color:var(--ink)!important;border-color:var(--edge)!important;box-shadow:none!important}
+#root .app .button.primary{background:var(--button-color)!important;color:var(--button-ink)!important;border-color:transparent!important}
+#root .app .button.primary span{color:inherit!important}
+#root>.app.custom-buttons .button.primary{
+  background:var(--button-color)!important;
+  color:var(--button-ink)!important;
+  border-color:transparent!important;
+}
+#root .app .nav-item{background:transparent!important;border-color:transparent!important}
+#root .app :is(.nav-item.active,.workspace-tabs button.active,.settings-nav button.active,.catalog-tabs button.active,.recent-card.selected){background:var(--selected)!important;border-color:var(--edge-hover)!important;color:var(--ink)!important}
+#root .app :is(.button:hover,.nav-item:hover){border-color:var(--edge-hover)!important}
+#root .app .card-body{background:transparent!important}
+#root .app .recent-art{left:auto;right:0;width:34%;opacity:.3!important;mask-image:linear-gradient(90deg,transparent,#000);z-index:-1}
+#root .app .recent-selected{background:var(--control);color:var(--secondary)!important}
+#root .app .app-wordmark{color:var(--ink)!important;left:12px;top:10px}
+#root .app .app-wordmark small{display:none}
+#root .app .ambient-wallpaper{display:none;pointer-events:none;inset:0;z-index:0}
+#root .app.custom-wallpaper .ambient-wallpaper{display:block!important;opacity:var(--wallpaper-opacity,.15)!important;filter:blur(var(--wallpaper-blur,0px))!important}
+#root .app .workspace{position:relative;z-index:1}
+#root .app :is(.icon-button,.text-button){color:var(--secondary)}
+#root .app .theme-real-preview{filter:none}
+#root .app .settings-nav{position:sticky;top:60px;align-self:start}
+#root .app .runtime-disclosure{border-color:var(--edge)}
+#root .app.nav-right .sidebar{left:auto!important;right:12px!important}
+#root .app.nav-right .workspace{margin-left:0!important;margin-right:98px!important}
+#root .app.nav-right .launch-dock{left:24px!important;right:110px!important}
+#root .app:not(.icon-navigation):not(.collapsed) .sidebar{width:var(--sidebar-width,222px)!important}
+#root .app:not(.icon-navigation):not(.collapsed) .workspace{margin-left:calc(var(--sidebar-width,222px) + 26px)!important}
+#root .app:not(.icon-navigation):not(.collapsed) .sidebar .nav-item span{display:block!important}
+#root .app:not(.icon-navigation):not(.collapsed) .sidebar .nav-item{justify-content:flex-start!important;gap:12px;padding:0 12px!important}
+#root .app:not(.icon-navigation):not(.collapsed) .launch-dock{left:calc(var(--sidebar-width,222px) + 38px)!important}
+#root .app.nav-right:not(.icon-navigation):not(.collapsed) .workspace{margin-left:0!important;margin-right:calc(var(--sidebar-width,222px) + 26px)!important}
+#root .app.nav-right:not(.icon-navigation):not(.collapsed) .launch-dock{left:24px!important;right:calc(var(--sidebar-width,222px) + 38px)!important}
+#root .app :is(.recent-card,.instance-card,.mod-card,.health-card,.settings-body,.modal){border-radius:var(--panel-radius,12px)!important}
+#root .app.shape-square .button{border-radius:0!important}
+#root .app.shape-rounded .button{border-radius:var(--panel-radius,10px)!important}
+#root>.app .recent-card .recent-info strong{color:var(--ink)!important}#root>.app .recent-card .recent-info :is(small,span){color:var(--secondary)!important}#root>.app .recent-card .recent-selected{color:var(--secondary)!important;background:var(--control)!important}#root>.app .instance-workspace-heading h1{color:var(--ink)!important}#root>.app .instance-workspace-heading p{color:var(--secondary)!important}
+#root>.app .recent-card.selected .recent-selected{color:var(--secondary)!important;background:var(--control)!important}
+#root>.app.icon-navigation .sidebar,#root>.app.collapsed .sidebar{width:72px!important;padding:12px 8px!important;inset:48px auto 12px 12px!important}#root>.app.icon-navigation .workspace,#root>.app.collapsed .workspace{margin-left:98px!important}#root>.app.icon-navigation .sidebar .nav-item span,#root>.app.icon-navigation .sidebar .nav-item small,#root>.app.collapsed .sidebar .nav-item span,#root>.app.collapsed .sidebar .nav-item small{display:none!important}#root>.app.icon-navigation .sidebar .nav-item,#root>.app.collapsed .sidebar .nav-item{justify-content:center!important;padding:0!important}#root>.app.icon-navigation .launch-dock,#root>.app.collapsed .launch-dock{left:110px!important}#root>.app.nav-right:is(.icon-navigation,.collapsed) .sidebar{left:auto!important;right:12px!important}#root>.app.nav-right:is(.icon-navigation,.collapsed) .workspace{margin-left:0!important;margin-right:98px!important}#root>.app.nav-right:is(.icon-navigation,.collapsed) .launch-dock{left:24px!important;right:110px!important}

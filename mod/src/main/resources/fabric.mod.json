@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "lumos-skins",
+  "version": "${version}",
+  "name": "Lumos Skins",
+  "description": "Встроенный мод Lumos: скины для оффлайн-игроков из локальной папки и сервиса скинов Lumos.",
+  "authors": ["Lumos Project"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["app.lumos.skins.LumosSkinsClient"] },
+  "mixins": ["lumos-skins.mixins.json"],
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "~1.20.1", "java": ">=17" }
+}
