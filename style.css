@@ -212,4 +212,12 @@ main{position:relative;isolation:isolate;overflow-x:clip}
 .walk-grid img,.compare-frame,.checksum-card,.launcher-frame{border-radius:24px!important}
 .launcher-spec-card,.discover-card,.release-panel,.care,.status-columns article,.template-detail,.steps-grid li{transition:transform .32s cubic-bezier(.2,.8,.2,1),border-color .32s ease,box-shadow .32s ease!important}
 .launcher-spec-card:hover,.discover-card:hover,.status-columns article:hover,.steps-grid li:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--ink) 32%,transparent)!important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 26%,transparent),0 28px 70px -16px rgba(0,0,0,.78)!important}
+.dialog-emblem{width:54px;height:54px;border-radius:16px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:linear-gradient(155deg,rgba(157,217,184,.18),rgba(255,255,255,.04));display:grid;place-items:center;flex:0 0 54px}
+.dialog-emblem svg{width:28px;height:28px;fill:#9dd9b8;stroke:none}
+.legal-agree-check{display:flex!important;align-items:flex-start;gap:10px;font-size:12.5px!important;line-height:1.5;color:var(--muted);padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.legal-agree-check[hidden]{display:none!important}
+.legal-agree-check input{width:17px!important;height:17px;margin-top:2px;flex:0 0 17px;accent-color:#9dd9b8}
+.legal-agree-check a{color:var(--ink);text-decoration:underline}
+#recovery-fields{display:grid;gap:14px}
+#recovery-fields[hidden]{display:none}
 @keyframes glass-orb-float{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(24px,-18px,0) scale(1.08)}}
