@@ -220,4 +220,8 @@ main{position:relative;isolation:isolate;overflow-x:clip}
 .legal-agree-check a{color:var(--ink);text-decoration:underline}
 #recovery-fields{display:grid;gap:14px}
 #recovery-fields[hidden]{display:none}
+.auth-secondary-row{display:flex;justify-content:center;gap:14px;margin-top:2px}
+.text-link-btn{background:none;border:0;padding:4px 8px;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.text-link-btn:hover{color:var(--ink)}
+.text-link-btn[hidden]{display:none}
 @keyframes glass-orb-float{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(24px,-18px,0) scale(1.08)}}

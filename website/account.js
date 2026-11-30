@@ -21,9 +21,15 @@ function setMode(value){
  document.querySelector('#account-email').readOnly=false;
  document.querySelector('#legal-agree-field').hidden=!isReg;
  document.querySelector('#account-agree').required=isReg;
+ const fBtn=document.querySelector('#forgot-trigger'),bBtn=document.querySelector('#back-login-trigger');
+ if(fBtn)fBtn.hidden=mode!=='login';
+ if(bBtn)bBtn.hidden=!isForgot;
  document.querySelector('#account-submit').textContent=isReg?'Создать аккаунт':isForgot?'Отправить код на почту':'Войти';
  status.textContent='';
 }
+
+document.querySelector('#forgot-trigger')?.addEventListener('click',()=>setMode('forgot'));
+document.querySelector('#back-login-trigger')?.addEventListener('click',()=>setMode('login'));
 
 export function validateConfig(config){
  const url=new URL(config.url);
