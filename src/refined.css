@@ -155,3 +155,5 @@
 #root .app.monochrome .chat-attach-preview img{width:48px;height:48px;border-radius:6px;object-fit:cover}
 #root .app.monochrome .chat-lightbox{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.82);display:grid;place-items:center;padding:24px;cursor:zoom-out}
 #root .app.monochrome .chat-lightbox img{max-width:90vw;max-height:85vh;border-radius:14px;border:1px solid rgba(255,255,255,.18)}
+#root .app.monochrome .boosty-nav{border:1px solid rgba(252,211,77,.32);background:linear-gradient(135deg,rgba(252,211,77,.12),rgba(241,95,44,.10));color:#fde68a;border-radius:999px!important;margin-top:4px}
+#root .app.monochrome.theme-light .boosty-nav{color:#9a3412;border-color:rgba(217,119,6,.36);background:linear-gradient(135deg,rgba(252,211,77,.24),rgba(241,95,44,.14))}

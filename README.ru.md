@@ -14,8 +14,9 @@
 [![Stack](https://img.shields.io/badge/Tauri%202-Rust%20%2B%20React-2f3e2c?style=flat-square)](#исходный-код-и-безопасность)
 [![Bilingual](https://img.shields.io/badge/Языки-RU%20%2F%20EN-3d483a?style=flat-square)](https://roverwaydev.github.io/lumos-launcher/)
 [![License](https://img.shields.io/github/license/roverWayDev/lumos-launcher?style=flat-square&color=5f7a58)](LICENSE)
+[![Boosty](https://img.shields.io/badge/%D0%9F%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D1%82%D1%8C-Boosty_%F0%9F%92%9B-f15f2c?style=flat-square)](https://boosty.to/lumos.launcher/donate)
 
-[**Скачать установщик (.exe)**](https://github.com/roverWayDev/lumos-launcher/releases/latest) · [**Сайт проекта**](https://roverwaydev.github.io/lumos-launcher/) · [**Мод скинов**](mod) · [**Безопасность и SignPath**](SECURITY.md) · [**English**](README.md) · [**Build Guide**](BUILD.md)
+[**Скачать установщик (.exe)**](https://github.com/roverWayDev/lumos-launcher/releases/latest) · [**Сайт проекта**](https://roverwaydev.github.io/lumos-launcher/) · [**💛 Поддержать на Boosty**](https://boosty.to/lumos.launcher/donate) · [**Мод скинов**](mod) · [**Безопасность и SignPath**](SECURITY.md) · [**English**](README.md) · [**Build Guide**](BUILD.md)
 
 </div>
 
