@@ -1,5 +1,5 @@
 import {chromium} from '@playwright/test';import {existsSync,readFileSync,writeFileSync} from 'node:fs';import assert from 'node:assert/strict';
-const browser=await chromium.launch({channel:'chrome',headless:true}),errors=[],remote=[];
+const browser=await chromium.launch({headless:true,...(process.env.CI?{}:{channel:'chrome'})}),errors=[],remote=[];
 const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});page.on('pageerror',e=>errors.push(e.message));
 await page.route('**/*',route=>{const u=new URL(route.request().url());if(u.origin!=='http://lumos-site.test'){remote.push(u.origin);return route.abort()}const file='website'+(u.pathname==='/'?'/index.html':decodeURIComponent(u.pathname));return existsSync(file)?route.fulfill({path:file}):route.fulfill({status:404,body:'Not found'})});
 await page.goto('http://lumos-site.test/');await page.locator('img').evaluateAll(images=>Promise.all(images.map(i=>{i.loading='eager';return i.decode()})));
