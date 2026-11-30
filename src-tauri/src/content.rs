@@ -577,3 +577,38 @@ pub async fn verify_content_integrity(app:tauri::AppHandle,id:String)->Result<Va
  }
  Ok(json!({"checked":checked,"repaired":repaired,"failed":failed}))
 }
+
+#[tauri::command]
+pub async fn fetch_cached_image(s:tauri::State<'_,Store>,url:String)->Result<String>{
+ let parsed=reqwest::Url::parse(url.trim()).map_err(|_|"Некорректный URL изображения".to_string())?;
+ if parsed.scheme()!="https"||!parsed.username().is_empty()||parsed.password().is_some(){return Err("Разрешены только публичные HTTPS-изображения".into());}
+ let host=parsed.host_str().unwrap_or_default().to_ascii_lowercase();
+ let allowed=matches!(host.as_str(),"cdn.modrinth.com"|"cdn-raw.modrinth.com"|"media.forgecdn.net"|"edge.forgecdn.net"|"raw.githubusercontent.com"|"i.imgur.com"|"avatars.githubusercontent.com");
+ if !allowed{return Err("Хост изображения не поддерживается".into());}
+
+ use sha2::{Digest,Sha256};
+ use base64::Engine;
+ let key=format!("{:x}",Sha256::digest(url.as_bytes()));
+ let dir=s.root.join("cache").join("images");
+ let _=std::fs::create_dir_all(&dir);
+ for ext in ["webp","png","jpg"]{
+  let p=dir.join(format!("{key}.{ext}"));
+  if let Ok(bytes)=std::fs::read(&p){
+   if !bytes.is_empty(){
+    let mime=if ext=="png"{"image/png"}else if ext=="webp"{"image/webp"}else{"image/jpeg"};
+    return Ok(format!("data:{mime};base64,{}",base64::engine::general_purpose::STANDARD.encode(bytes)));
+   }
+  }
+ }
+
+ let res=s.client.get(parsed).send().await.map_err(err)?;
+ if !res.status().is_success(){return Err(format!("Ошибка загрузки изображения: {}",res.status()));}
+ let ct=res.headers().get(reqwest::header::CONTENT_TYPE).and_then(|v|v.to_str().ok()).unwrap_or("").to_ascii_lowercase();
+ if let Some(len)=res.content_length(){if len>4*1024*1024{return Err("Изображение больше 4 МБ".into());}}
+ let bytes=res.bytes().await.map_err(err)?;
+ if bytes.is_empty()||bytes.len()>4*1024*1024{return Err("Некорректный размер изображения".into());}
+
+ let (ext,mime)=if ct.contains("png")||bytes.starts_with(b"\x89PNG"){("png","image/png")}else if ct.contains("webp")||(bytes.len()>12&&&bytes[..4]==b"RIFF"&&&bytes[8..12]==b"WEBP"){("webp","image/webp")}else if ct.contains("jpeg")||ct.contains("jpg")||bytes.starts_with(b"\xff\xd8\xff"){("jpg","image/jpeg")}else{return Err("Файл не является поддерживаемым изображением".into());};
+ let _=std::fs::write(dir.join(format!("{key}.{ext}")),&bytes);
+ Ok(format!("data:{mime};base64,{}",base64::engine::general_purpose::STANDARD.encode(bytes)))
+}
