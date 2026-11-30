@@ -157,3 +157,12 @@
 #root .app.monochrome .chat-lightbox img{max-width:90vw;max-height:85vh;border-radius:14px;border:1px solid rgba(255,255,255,.18)}
 #root .app.monochrome .boosty-nav{border:1px solid rgba(252,211,77,.32);background:linear-gradient(135deg,rgba(252,211,77,.12),rgba(241,95,44,.10));color:#fde68a;border-radius:999px!important;margin-top:4px}
 #root .app.monochrome.theme-light .boosty-nav{color:#9a3412;border-color:rgba(217,119,6,.36);background:linear-gradient(135deg,rgba(252,211,77,.24),rgba(241,95,44,.14))}
+
+/* Modern Liquid Glass & fluid micro-animations across the launcher */
+#root .app.monochrome .sidebar,#root .app.monochrome .topbar,#root .app.monochrome .home-playbar,#root .app.monochrome .modal{backdrop-filter:blur(24px) saturate(175%);-webkit-backdrop-filter:blur(24px) saturate(175%);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 14%,transparent),0 20px 50px -18px rgba(0,0,0,.55)}
+#root .app.monochrome :is(.recent-card,.instance-card,.mod-card,.world-card,.health-card,.sysreq-card,.system-card,.room-card){border-radius:18px!important;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);transition:transform .24s cubic-bezier(.2,.8,.2,1),border-color .24s ease,box-shadow .24s ease!important}
+#root .app.monochrome :is(.recent-card,.instance-card,.mod-card):hover{transform:translateY(-2px);border-color:var(--edge-hover)!important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 16%,transparent),0 14px 32px -12px rgba(0,0,0,.5)}
+#root .app.monochrome :is(.button,.icon-button,.nav-item,.catalog-tabs button,.account-mode button){border-radius:999px!important;transition:transform .18s cubic-bezier(.2,.8,.2,1),background .18s ease,border-color .18s ease,box-shadow .18s ease}
+#root .app.monochrome .button:active{transform:scale(.97)}
+#root .app.monochrome .settings-body,#root .app.monochrome .page-heading{animation:lumos-fade-slide .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lumos-fade-slide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
