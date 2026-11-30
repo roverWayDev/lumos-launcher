@@ -27,7 +27,15 @@
   ['Установите Lumos','Install Lumos'],['Создайте сборку','Create an instance'],['Играйте','Play'],
   ['Системные требования','System Requirements'],['Минимальные','Minimum'],['Рекомендуемые','Recommended'],
   ['Про SmartScreen и «неизвестного издателя»','About Windows SmartScreen'],['История','Story'],['Окно, профиль','A window, a profile'],['и кнопка «Играть».','and a Play button.'],
-  ['Куда двигаемся дальше.','Where we are heading next.'],['Дальше по плану','Planned'],['Уже работает','Already working']
+  ['Куда двигаемся дальше.','Where we are heading next.'],['Дальше по плану','Planned'],['Уже работает','Already working'],
+  ['~28.7 МБ','~28.7 MB'],['чистый установщик','clean installer'],['EN / RU','EN / RU'],['два языка','bilingual UI'],['MIT','MIT'],['открытый код','open source'],
+  ['Готовые шаблоны','Starter Templates'],['Соберите мир в один клик.','Assemble a pack in one click.'],
+  ['Совместимые моды подбираются автоматически под выбранный загрузчик и версию Minecraft — без конфликтов Iris и Sodium.','Compatible mods are resolved automatically for your chosen loader & Minecraft release — no Iris/Sodium conflicts.'],
+  ['Максимум FPS','Max FPS'],['1.20.1 + Lumos Skins','1.20.1 + Lumos Skins'],['Шейдеры Iris','Iris Shaders'],['Кооп с друзьями','Co-op & Voice'],['Приключения Forge','Adventure Forge'],
+  ['Максимум FPS Pack','Max FPS Pack'],['Чистая производительность без лишних модов — для высокого FPS и стабильного времени кадра.','Pure performance with zero bloat — smooth frame times and high FPS out of the box.'],
+  ['Нативный установщик (~28.7 МБ) опубликован на GitHub. Никаких лишних сервисов — Java и файлы игры Lumos скачает сам.','Native Windows installer (~28.7 MB) published on GitHub. Zero adware — Lumos fetches Java and game files automatically.'],
+  ['Копировать','Copy'],['Посмотреть лаунчер ','Explore Launcher '],['Скачать с GitHub ','Download from GitHub '],
+  ['Аккаунт Lumos','Lumos Account'],['Для друзей и общих скинов.','For friends and shared skins.'],['Регистрация','Create account'],['Ник Lumos','Lumos username'],['Почта','Email'],['Пароль','Password']
  ]);
 
  const orig=new Map();
