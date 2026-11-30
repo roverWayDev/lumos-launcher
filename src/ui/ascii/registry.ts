@@ -5,6 +5,7 @@ import {anvilSparks} from './scenes/anvilSparks';
 import {defaultNoise,createRipple,owlScene,portalScene,lantern,comet} from './scenes/fallback';
 import {polarStar,eclipse,silverLake,mistyPine,quietNight,starHorizon,softDrift} from './scenes/walls';
 import {homeSky} from './scenes/homeSky';
+import {auroraStrip,northernLights,constellationScene} from './scenes/atmosphere';
 
 let registered=false;
 export function registerAllScenes(){
@@ -25,6 +26,9 @@ export function registerAllScenes(){
  registerScene(softDrift());
  registerScene(lantern());
  registerScene(comet());
+ registerScene(auroraStrip());
+ registerScene(northernLights());
+ registerScene(constellationScene());
  registerScene(homeSky(false));
  registerScene(homeSky(true));
 }
@@ -48,8 +52,9 @@ const WALL_SCENES:Record<string,string>={
 };
 export function wallpaperScene(id:string|null):string|null{return id?WALL_SCENES[id]??null:null}
 export const sceneCatalog:[string,string][]=[
+ ['northern-lights','Северное сияние'],['constellation','Созвездия'],['aurora-strip','Световая волна'],
  ['polar-star','Полярная звезда'],['eclipse','Затмение'],['silver-lake','Серебряное озеро'],['misty-pine','Туманный рассвет'],
  ['quiet-night','Ночная тишина'],['star-horizon','Звёздный горизонт'],['soft-drift','Мягкий дрейф'],
  ['pine-snow','Сосна и снег'],['moon-stars','Луна и звёзды'],['anvil-sparks','Наковальня'],['default-noise','Лёгкий шум'],
- ['owl','Сова'],['portal','Портал'],['create-ripple','Рябь'],['lantern','Тёплый факел'],['comet','Комета'],
+ ['portal','Портал'],['create-ripple','Рябь'],['lantern','Тёплый факел'],['comet','Комета'],
 ];

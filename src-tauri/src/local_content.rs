@@ -23,7 +23,30 @@ use crate::{store::{Store,Result,err,safe_name},network::{Busy,progress,finish}}
  }
  result
 }
-#[tauri::command]pub fn list_worlds(s:tauri::State<Store>,id:String)->Result<Value>{s.instance(&id)?;let root=s.folder(&id)?.join("saves");let mut worlds=Vec::new();if let Ok(list)=std::fs::read_dir(root){for e in list.flatten(){if e.file_type().map_err(err)?.is_dir(){worlds.push(json!({"folder":e.file_name().to_string_lossy(),"valid":e.path().join("level.dat").is_file()}));}}}Ok(json!(worlds))}
+#[tauri::command]pub fn list_worlds(s:tauri::State<Store>,id:String)->Result<Value>{
+    use base64::Engine;
+    s.instance(&id)?;
+    let root=s.folder(&id)?.join("saves");
+    let mut worlds=Vec::new();
+    if let Ok(list)=std::fs::read_dir(root){
+        for e in list.flatten(){
+            if e.file_type().map_err(err)?.is_dir(){
+                let path=e.path();
+                let icon_path=path.join("icon.png");
+                let icon_data_url=std::fs::metadata(&icon_path).ok()
+                    .filter(|m|m.is_file()&&m.len()<=512*1024)
+                    .and_then(|_|std::fs::read(&icon_path).ok())
+                    .map(|bytes|format!("data:image/png;base64,{}",base64::engine::general_purpose::STANDARD.encode(bytes)));
+                worlds.push(json!({
+                    "folder":e.file_name().to_string_lossy(),
+                    "valid":path.join("level.dat").is_file(),
+                    "iconDataUrl":icon_data_url
+                }));
+            }
+        }
+    }
+    Ok(json!(worlds))
+}
 #[tauri::command]pub fn open_world(s:tauri::State<Store>,id:String,name:String)->Result<()>{s.instance(&id)?;safe_name(&name)?;let path=s.folder(&id)?.join("saves").join(name);if !path.is_dir(){return Err("Мир не найден".into());}std::process::Command::new("explorer.exe").arg(path).spawn().map_err(err)?;Ok(())}
 #[tauri::command]pub async fn import_world(app:tauri::AppHandle,id:String)->Result<Option<String>>{
  let selected=tauri::async_runtime::spawn_blocking(||rfd::FileDialog::new().add_filter("Карта Minecraft ZIP",&["zip"]).pick_file()).await.map_err(err)?;let Some(path)=selected else{return Ok(None)};

@@ -424,6 +424,154 @@ pub fn save_game_options(
     })
 }
 
+#[derive(Clone, serde::Serialize, serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct BisectState {
+    pub active: Vec<String>,
+    pub sidelined: Vec<String>,
+    pub originally_enabled: Vec<String>,
+    pub step: u32,
+    pub culprit: Option<String>,
+}
+
+fn set_mod_enabled(mods_dir: &std::path::Path, jar_name: &str, enabled: bool) -> Result<()> {
+    let on = mods_dir.join(jar_name);
+    let off = mods_dir.join(format!("{jar_name}.disabled"));
+    if enabled {
+        if off.is_file() && !on.exists() {
+            std::fs::rename(&off, &on).map_err(err)?;
+        }
+    } else if on.is_file() && !off.exists() {
+        std::fs::rename(&on, &off).map_err(err)?;
+    }
+    Ok(())
+}
+
+fn split_bisect_pool(mut pool: Vec<String>) -> (Vec<String>, Vec<String>) {
+    pool.sort();
+    let mid = pool.len() / 2;
+    let keep = pool[..mid].to_vec();
+    let disable = pool[mid..].to_vec();
+    (keep, disable)
+}
+
+#[tauri::command]
+pub fn mod_bisect_status(s: tauri::State<'_, Store>, id: String) -> Result<Option<BisectState>> {
+    s.instance(&id)?;
+    let path = s.folder(&id)?.join("lumos-bisect.json");
+    if !path.is_file() {
+        return Ok(None);
+    }
+    let state: BisectState = serde_json::from_slice(&std::fs::read(&path).map_err(err)?).map_err(err)?;
+    Ok(Some(state))
+}
+
+#[tauri::command]
+pub fn mod_bisect_start(s: tauri::State<'_, Store>, id: String) -> Result<BisectState> {
+    if s.running.lock().map_err(err)?.contains(&id) {
+        return Err("Закройте Minecraft перед началом бисекции модов".into());
+    }
+    s.instance(&id)?;
+    let folder = s.folder(&id)?;
+    let mods_dir = folder.join("mods");
+    if !mods_dir.is_dir() {
+        return Err("В этой сборке нет папки mods".into());
+    }
+    let mut enabled = Vec::new();
+    for entry in std::fs::read_dir(&mods_dir).map_err(err)?.flatten() {
+        let name = entry.file_name().to_string_lossy().to_string();
+        if name.to_ascii_lowercase().ends_with(".jar") && entry.path().is_file() {
+            enabled.push(name);
+        }
+    }
+    if enabled.len() < 2 {
+        return Err("Для бисекции нужно хотя бы 2 активных мода".into());
+    }
+    enabled.sort();
+    let (active, sidelined) = split_bisect_pool(enabled.clone());
+    for m in &sidelined {
+        set_mod_enabled(&mods_dir, m, false)?;
+    }
+    let state = BisectState {
+        active,
+        sidelined,
+        originally_enabled: enabled,
+        step: 1,
+        culprit: None,
+    };
+    std::fs::write(folder.join("lumos-bisect.json"), serde_json::to_vec_pretty(&state).map_err(err)?).map_err(err)?;
+    Ok(state)
+}
+
+#[tauri::command]
+pub fn mod_bisect_step(s: tauri::State<'_, Store>, id: String, crashed: bool) -> Result<BisectState> {
+    if s.running.lock().map_err(err)?.contains(&id) {
+        return Err("Закройте Minecraft перед следующим шагом бисекции".into());
+    }
+    s.instance(&id)?;
+    let folder = s.folder(&id)?;
+    let mods_dir = folder.join("mods");
+    let path = folder.join("lumos-bisect.json");
+    let mut state: BisectState = serde_json::from_slice(&std::fs::read(&path).map_err(err)?).map_err(err)?;
+    let pool = if crashed { state.active.clone() } else { state.sidelined.clone() };
+    if pool.len() <= 1 {
+        let culprit = pool.into_iter().next();
+        for m in &state.originally_enabled {
+            let keep_enabled = culprit.as_deref() != Some(m.as_str());
+            set_mod_enabled(&mods_dir, m, keep_enabled)?;
+        }
+        state.active = culprit.iter().cloned().collect();
+        state.sidelined.clear();
+        state.culprit = culprit;
+        std::fs::write(&path, serde_json::to_vec_pretty(&state).map_err(err)?).map_err(err)?;
+        return Ok(state);
+    }
+    let (next_active, next_sidelined) = split_bisect_pool(pool);
+    for m in &state.originally_enabled {
+        set_mod_enabled(&mods_dir, m, next_active.contains(m))?;
+    }
+    state.active = next_active;
+    state.sidelined = next_sidelined;
+    state.step += 1;
+    std::fs::write(&path, serde_json::to_vec_pretty(&state).map_err(err)?).map_err(err)?;
+    Ok(state)
+}
+
+#[tauri::command]
+pub fn mod_bisect_reset(s: tauri::State<'_, Store>, id: String, keep_culprit_disabled: bool) -> Result<()> {
+    if s.running.lock().map_err(err)?.contains(&id) {
+        return Err("Закройте Minecraft перед восстановлением модов".into());
+    }
+    s.instance(&id)?;
+    let folder = s.folder(&id)?;
+    let mods_dir = folder.join("mods");
+    let path = folder.join("lumos-bisect.json");
+    if path.is_file() {
+        let state: BisectState = serde_json::from_slice(&std::fs::read(&path).map_err(err)?).map_err(err)?;
+        for m in &state.originally_enabled {
+            let enable = !(keep_culprit_disabled && state.culprit.as_deref() == Some(m.as_str()));
+            set_mod_enabled(&mods_dir, m, enable)?;
+        }
+        let _ = std::fs::remove_file(&path);
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+#[test]
+fn bisect_halving_finds_culprit_deterministically() {
+    let mods: Vec<String> = (1..=8).map(|i| format!("mod-{i}.jar")).collect();
+    let (a, b) = split_bisect_pool(mods);
+    assert_eq!(a.len(), 4);
+    assert_eq!(b.len(), 4);
+    let (a2, b2) = split_bisect_pool(a);
+    assert_eq!(a2.len(), 2);
+    assert_eq!(b2.len(), 2);
+    let (a3, b3) = split_bisect_pool(b2);
+    assert_eq!(a3.len(), 1);
+    assert_eq!(b3.len(), 1);
+}
+
 #[cfg(test)]
 #[test]
 fn merges_options_txt_keys_safely() {

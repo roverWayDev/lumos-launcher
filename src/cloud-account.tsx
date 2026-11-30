@@ -2,6 +2,7 @@ import {useEffect,useState} from 'react';
 import type {Session,SupabaseClient} from '@supabase/supabase-js';
 import {useI18n} from './i18n';
 import {Icon} from './icons';
+import {LegalModal} from './legal';
 import {cloudError,getCloud,isNetworkError,type CloudProfile,cloudConfig,validateCloud} from './cloud';
 
 export function CloudAccount({settings,onSignedIn}:{settings:Record<string,string>;onSignedIn?:(username:string)=>void}){
@@ -20,6 +21,7 @@ export function CloudAccount({settings,onSignedIn}:{settings:Record<string,strin
  const [error,setError]=useState('');
  const [notice,setNotice]=useState('');
  const [loading,setLoading]=useState(true);
+ const [legalTab,setLegalTab]=useState<'terms'|'privacy'|null>(null);
 
  useEffect(()=>{
   let active=true,unsubscribe:(()=>void)|undefined;
@@ -136,10 +138,15 @@ export function CloudAccount({settings,onSignedIn}:{settings:Record<string,strin
      {mode==='forgot'&&recoverySent&&<button type="button" className="text-button" onClick={()=>{setRecoverySent(false);setError('');setNotice('')}}>{t('Указать другую почту','Use a different email')}</button>}
     </div>
     <p className="form-hint">{t('Сессия сохраняется в зашифрованном хранилище Windows. Аккаунт Lumos не заменяет лицензию Minecraft.','Session stays in encrypted Windows storage. A Lumos account does not replace a Minecraft license.')}</p>
+    <div className="account-secondary-actions">
+     <button type="button" className="text-button" onClick={()=>setLegalTab('terms')}>{t('Пользовательское соглашение','Terms of Use')}</button>
+     <button type="button" className="text-button" onClick={()=>setLegalTab('privacy')}>{t('Политика конфиденциальности','Privacy Policy')}</button>
+    </div>
    </>}
   </>}
   {notice&&<p className="account-notice" role="status">{notice}</p>}
   {error&&<p className="inline-error" role="alert">{error}</p>}
+  {legalTab&&<LegalModal initialTab={legalTab} onClose={()=>setLegalTab(null)}/>}
  </section>;
 }
 

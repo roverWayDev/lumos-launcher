@@ -50,16 +50,16 @@ fn main() {
         curseforge::curseforge_status,curseforge::curseforge_connect,curseforge::curseforge_search,curseforge::curseforge_install,content::search_content,content::plan_content,content::install_content,content::install_datapack,content::installed_content,content::open_project,content::project_detail,content::install_modpack,content::instance_files,content::decorated_files,content::check_content_updates,content::update_all_content,content::toggle_content,content::remove_content,content::list_update_snapshots,content::rollback_update_snapshot,content::project_versions,content::switch_content_version,content::verify_content_integrity,
         servers::ping_servers,servers::global_search_items,
         skins::list_skins,skins::import_skin,skins::read_skin,skins::save_skin,skins::export_skin,skins::import_default_skin,skins::apply_skin,skins::connect_skin_service,skins::skin_diagnostics,skins::import_skin_from_url,skins::import_skin_by_nickname,skins::delete_skin,skins::import_wallpaper,skins::read_wallpaper,loaders::loader_versions,
-        diagnostics::save_runtime,diagnostics::save_java_profile,diagnostics::read_game_options,diagnostics::save_game_options,diagnostics::mod_conflicts,diagnostics::clear_memory_override,diagnostics::adaptive_settings,diagnostics::apply_adaptive,diagnostics::audit_instance,diagnostics::crash_doctor,diagnostics::optimize_instance,
+        diagnostics::save_runtime,diagnostics::save_java_profile,diagnostics::read_game_options,diagnostics::save_game_options,diagnostics::mod_conflicts,diagnostics::clear_memory_override,diagnostics::adaptive_settings,diagnostics::apply_adaptive,diagnostics::audit_instance,diagnostics::crash_doctor,diagnostics::optimize_instance,diagnostics::mod_bisect_status,diagnostics::mod_bisect_start,diagnostics::mod_bisect_step,diagnostics::mod_bisect_reset,
         local_content::import_local_content,local_content::list_worlds,local_content::open_world,local_content::import_world,local_content::backup_world,local_content::list_world_backups,local_content::restore_world_backup,local_content::list_screenshots,local_content::read_screenshot,local_content::open_screenshots_folder,
         links::pending_share_link,links::pending_import_file,links::register_share_protocol,links::create_share_link,links::preview_share_link,links::import_share_link,
         sources::link_preview,sources::link_install,
-        launcher_import::scan_launchers,launcher_import::import_launcher_instance,launcher_import::pick_launcher_folder,
-        sharing::duplicate_instance,sharing::export_instance,sharing::export_mrpack,sharing::import_instance,sharing::import_instance_file,
+        launcher_import::scan_launchers,launcher_import::pick_scan_folder,launcher_import::import_launcher_instance,launcher_import::pick_launcher_folder,
+        sharing::duplicate_instance,sharing::export_instance,sharing::export_mrpack,sharing::export_server_pack,sharing::import_instance,sharing::import_instance_file,
         rooms::detect_lan_worlds,
         updater::check_for_updates,updater::install_update,
         storage_tools::storage_overview,storage_tools::cleanup_storage,storage_tools::deduplicate_mod_pool,storage_tools::apply_instance_preset,
-        crash::analyze_crash,crash::playtime_stats
+        crash::analyze_crash,crash::upload_mclogs,crash::playtime_stats
     ]).run(tauri::generate_context!()).expect("Не удалось запустить Lumos Launcher");
 }
 

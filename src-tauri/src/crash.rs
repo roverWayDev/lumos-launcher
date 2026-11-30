@@ -93,6 +93,39 @@ pub async fn playtime_stats(s:tauri::State<'_,Store>,id:Option<String>)->Result<
  let spark:Vec<f32>=week_totals.iter().map(|v|*v as f32).collect();
  Ok(json!({"totalSeconds":total,"sessions":sessions,"weeks":min_week,"heatmap":heatmap,"weekly":spark,"maxWeek":week_totals.iter().copied().fold(1,i64::max)}))
 }
+pub fn redact_sensitive_log(raw:&str)->String{
+ let mut cleaned=raw.to_string();
+ if let Ok(user)=std::env::var("USERNAME"){
+  if !user.is_empty(){
+   cleaned=cleaned.replace(&format!("C:\\Users\\{user}"), "C:\\Users\\<USER>");
+   cleaned=cleaned.replace(&format!("C:/Users/{user}"), "C:/Users/<USER>");
+  }
+ }
+ cleaned.lines().map(|line|{
+  if line.contains("--accessToken"){
+   line.split("--accessToken").next().unwrap_or(line).to_string()+"--accessToken <REDACTED>"
+  }else if line.contains("(Session ID is "){
+   line.split("(Session ID is ").next().unwrap_or(line).to_string()+"(Session ID is <REDACTED>)"
+  }else{line.to_string()}
+ }).collect::<Vec<_>>().join("\n")
+}
+#[tauri::command]
+pub async fn upload_mclogs(s:tauri::State<'_,Store>,content:String)->Result<Value>{
+ let trimmed=content.trim();
+ if trimmed.is_empty(){return Err("Лог пуст".into());}
+ let redacted=redact_sensitive_log(trimmed);
+ let truncated:String=redacted.chars().rev().take(120_000).collect::<String>().chars().rev().collect();
+ let res:Value=s.client.post("https://api.mclo.gs/1/log")
+  .form(&[("content",truncated)])
+  .timeout(std::time::Duration::from_secs(15))
+  .send().await.map_err(err)?
+  .error_for_status().map_err(err)?
+  .json().await.map_err(err)?;
+ if res["success"]!=true{
+  return Err(res["error"].as_str().unwrap_or("Сервис mclo.gs отклонил лог").to_string());
+ }
+ Ok(json!({"id":res["id"],"url":res["url"],"raw":res["raw"]}))
+}
 #[cfg(test)]
 mod tests{
  use super::*;
@@ -100,5 +133,12 @@ mod tests{
   let codes:std::collections::HashSet<_>=builtin_rules().into_iter().map(|(_,code,_,_,_)|code).collect();
   assert_eq!(codes.len(),builtin_rules().len());
   assert!(builtin_rules().iter().all(|(_,_,summary,fixes,_)|!summary.is_empty()&&fixes.iter().all(|f|!f.action.is_empty())));
+ }
+ #[test]fn redacts_sensitive_paths_and_tokens(){
+  let sample="Setting user: Player\n(Session ID is token:abc123:def)\njava --accessToken secret_jwt_value --version 1.21.4";
+  let cleaned=redact_sensitive_log(sample);
+  assert!(!cleaned.contains("abc123"));
+  assert!(!cleaned.contains("secret_jwt_value"));
+  assert!(cleaned.contains("<REDACTED>"));
  }
 }

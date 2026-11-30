@@ -278,40 +278,59 @@ pub async fn cleanup_storage(app: tauri::AppHandle, target: String, java_name: O
 }
 
 #[tauri::command]
-pub async fn apply_instance_preset(app: tauri::AppHandle, id: String, preset: String) -> Result<Value> {
+pub async fn apply_instance_preset(app: tauri::AppHandle, id: String, preset: String, extra_mods: Option<Vec<String>>) -> Result<Value> {
     let s = app.state::<Store>();
     let i = s.instance(&id)?;
     let is_forge = i.loader == "forge";
     let is_neo = i.loader == "neoforge";
-    let projects: Vec<(&str, Option<&str>)> = match preset.as_str() {
+    let mut projects: Vec<(String, Option<String>)> = match preset.as_str() {
         "maxfps" => {
-            if is_forge { vec![("embeddium", None), ("ferritecore", None), ("entityculling", None), ("immediatelyfast", None)] }
-            else if is_neo { vec![("sodium", Some("embeddium")), ("ferrite-core", Some("ferritecore")), ("entityculling", None), ("immediatelyfast", None)] }
-            else { vec![("sodium", None), ("lithium", None), ("ferrite-core", None), ("entityculling", None), ("immediatelyfast", None)] }
+            if is_forge { vec![("embeddium".into(), None), ("ferritecore".into(), None), ("entityculling".into(), None), ("immediatelyfast".into(), None)] }
+            else if is_neo { vec![("sodium".into(), Some("embeddium".into())), ("ferrite-core".into(), Some("ferritecore".into())), ("entityculling".into(), None), ("immediatelyfast".into(), None)] }
+            else { vec![("sodium".into(), None), ("lithium".into(), None), ("ferrite-core".into(), None), ("entityculling".into(), None), ("immediatelyfast".into(), None)] }
         }
         "shaders" => {
-            // Iris / Oculus automatically resolve their exact compatible Sodium / Embeddium version.
-            if is_forge { vec![("oculus", None), ("ferritecore", None), ("entityculling", None)] }
-            else if is_neo { vec![("iris", Some("oculus")), ("ferrite-core", Some("ferritecore")), ("entityculling", None)] }
-            else { vec![("iris", None), ("lithium", None), ("ferrite-core", None)] }
+            if is_forge { vec![("oculus".into(), None), ("ferritecore".into(), None), ("entityculling".into(), None)] }
+            else if is_neo { vec![("iris".into(), Some("oculus".into())), ("ferrite-core".into(), Some("ferritecore".into())), ("entityculling".into(), None)] }
+            else { vec![("iris".into(), None), ("lithium".into(), None), ("ferrite-core".into(), None)] }
         }
         "vanilla-plus" => {
-            if is_forge { vec![("embeddium", None), ("ferritecore", None), ("appleskin", None), ("jade", None), ("jei", None)] }
-            else if is_neo { vec![("sodium", Some("embeddium")), ("ferrite-core", None), ("appleskin", None), ("jade", None), ("jei", None)] }
-            else { vec![("sodium", None), ("lithium", None), ("modmenu", None), ("appleskin", None), ("jade", None), ("zoomify", None)] }
+            if is_forge { vec![("embeddium".into(), None), ("ferritecore".into(), None), ("appleskin".into(), None), ("jade".into(), None), ("jei".into(), None)] }
+            else if is_neo { vec![("sodium".into(), Some("embeddium".into())), ("ferrite-core".into(), None), ("appleskin".into(), None), ("jade".into(), None), ("jei".into(), None)] }
+            else { vec![("sodium".into(), None), ("lithium".into(), None), ("modmenu".into(), None), ("appleskin".into(), None), ("jade".into(), None), ("zoomify".into(), None)] }
         }
         "coop" => {
-            if is_forge { vec![("embeddium", None), ("ferritecore", None), ("simple-voice-chat", None), ("jei", None)] }
-            else if is_neo { vec![("sodium", Some("embeddium")), ("ferrite-core", None), ("simple-voice-chat", None), ("jei", None)] }
-            else { vec![("sodium", None), ("lithium", None), ("ferrite-core", None), ("simple-voice-chat", None), ("modmenu", None)] }
+            if is_forge { vec![("embeddium".into(), None), ("ferritecore".into(), None), ("mcwifipnp".into(), Some("simple-voice-chat".into())), ("jei".into(), None)] }
+            else if is_neo { vec![("sodium".into(), Some("embeddium".into())), ("ferrite-core".into(), None), ("mcwifipnp".into(), None), ("simple-voice-chat".into(), None), ("jei".into(), None)] }
+            else { vec![("sodium".into(), None), ("lithium".into(), None), ("ferrite-core".into(), None), ("mcwifipnp".into(), None), ("simple-voice-chat".into(), None), ("modmenu".into(), None)] }
         }
         "rpg" => {
-            if is_forge { vec![("embeddium", None), ("ferritecore", None), ("jade", None), ("appleskin", None), ("xaeros-minimap", None), ("jei", None)] }
-            else if is_neo { vec![("sodium", Some("embeddium")), ("ferrite-core", None), ("jade", None), ("appleskin", None), ("xaeros-minimap", None), ("jei", None)] }
-            else { vec![("sodium", None), ("lithium", None), ("ferrite-core", None), ("jade", None), ("appleskin", None), ("xaeros-minimap", None), ("modmenu", None)] }
+            if is_forge { vec![("embeddium".into(), None), ("ferritecore".into(), None), ("jade".into(), None), ("appleskin".into(), None), ("xaeros-minimap".into(), None), ("jei".into(), None)] }
+            else if is_neo { vec![("sodium".into(), Some("embeddium".into())), ("ferrite-core".into(), None), ("jade".into(), None), ("appleskin".into(), None), ("xaeros-minimap".into(), None), ("jei".into(), None)] }
+            else { vec![("sodium".into(), None), ("lithium".into(), None), ("ferrite-core".into(), None), ("jade".into(), None), ("appleskin".into(), None), ("xaeros-minimap".into(), None), ("modmenu".into(), None)] }
         }
-        _ => return Ok(json!({ "installed": [], "failed": [] })),
+        _ => Vec::new(),
     };
+    const ALLOWED_EXTRA: [&str; 13] = [
+        "mcwifipnp", "e4all", "modmenu", "simple-voice-chat", "xaeros-minimap", "xaeros-world-map",
+        "jei", "roughly-enough-items", "jade", "appleskin", "zoomify", "sodium", "iris",
+    ];
+    if let Some(extras) = extra_mods {
+        for slug in extras {
+            let clean = slug.trim().to_ascii_lowercase();
+            if ALLOWED_EXTRA.contains(&clean.as_str()) && !projects.iter().any(|(p, _)| p == &clean) {
+                let fallback = match clean.as_str() {
+                    "sodium" if is_forge => Some("embeddium".into()),
+                    "iris" if is_forge => Some("oculus".into()),
+                    _ => None,
+                };
+                projects.push((clean, fallback));
+            }
+        }
+    }
+    if projects.is_empty() {
+        return Ok(json!({ "installed": [], "failed": [] }));
+    }
     if i.loader == "vanilla" {
         let failed: Vec<Value> = projects.iter().map(|(p, _)| json!({ "project": p, "reason": "Сборка Vanilla не поддерживает моды" })).collect();
         return Ok(json!({ "installed": [], "failed": failed }));
@@ -319,12 +338,12 @@ pub async fn apply_instance_preset(app: tauri::AppHandle, id: String, preset: St
     let mut installed = Vec::new();
     let mut failed = Vec::new();
     for (primary, fallback) in projects {
-        match crate::content::install_content(app.clone(), id.clone(), primary.to_string(), "mod".into()).await {
-            Ok(()) => installed.push(primary.to_string()),
+        match crate::content::install_content(app.clone(), id.clone(), primary.clone(), "mod".into()).await {
+            Ok(()) => installed.push(primary),
             Err(reason) => {
                 if let Some(fb) = fallback {
-                    match crate::content::install_content(app.clone(), id.clone(), fb.to_string(), "mod".into()).await {
-                        Ok(()) => installed.push(fb.to_string()),
+                    match crate::content::install_content(app.clone(), id.clone(), fb.clone(), "mod".into()).await {
+                        Ok(()) => installed.push(fb),
                         Err(fb_err) => failed.push(json!({ "project": primary, "reason": fb_err })),
                     }
                 } else {

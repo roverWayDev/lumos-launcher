@@ -38,6 +38,14 @@ fn parse_sha256_sums(body: &str, asset_name: &str) -> Option<String> {
 
 #[tauri::command]
 pub async fn check_for_updates(s: tauri::State<'_, Store>) -> Result<Value> {
+    if s.setting("offlineMode").as_deref() == Some("on") {
+        return Ok(json!({
+            "currentVersion": env!("CARGO_PKG_VERSION"),
+            "latestVersion": env!("CARGO_PKG_VERSION"),
+            "hasUpdate": false,
+            "offline": true
+        }));
+    }
     trusted(RELEASES_LATEST)?;
     let release: Value = s
         .client

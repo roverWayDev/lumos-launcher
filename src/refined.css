@@ -15,6 +15,11 @@
 #root .app.monochrome.visual-moon:not(.theme-light){--canvas:#08090c!important;--surface:#12151b!important;--control:#1c2028!important}
 #root .app.monochrome.visual-pulsar:not(.theme-light){--canvas:#060607!important;--surface:#111113!important;--control:#242429!important;--edge:#ffffff24!important}
 #root .app.monochrome.visual-spongebob:not(.theme-light){--canvas:#11100f!important;--surface:#1b1917!important;--control:#25221e!important}
+#root .app.monochrome.visual-emerald:not(.theme-light){--canvas:#08100c!important;--surface:#101d16!important;--panel:#122119!important;--control:#192c22!important;--popup:#122119!important;--accent:#9dd9b8!important;--edge:#9dd9b822!important}
+#root .app.monochrome.visual-nordic:not(.theme-light){--canvas:#080d14!important;--surface:#111926!important;--panel:#121d2a!important;--control:#182637!important;--popup:#121d2a!important;--accent:#9ec5e8!important;--edge:#9ec5e824!important}
+#root .app.monochrome.visual-sakura:not(.theme-light){--canvas:#120b10!important;--surface:#1e131b!important;--panel:#21151d!important;--control:#2a1b25!important;--popup:#21151d!important;--accent:#eab8cb!important;--edge:#eab8cb24!important}
+#root .app.monochrome.visual-amber:not(.theme-light){--canvas:#120e08!important;--surface:#1e170d!important;--panel:#211a10!important;--control:#2b2214!important;--popup:#211a10!important;--accent:#e8c682!important;--edge:#e8c68224!important}
+#root .app.monochrome.visual-void:not(.theme-light){--canvas:#0b0914!important;--surface:#141023!important;--panel:#161226!important;--control:#1f1935!important;--popup:#161226!important;--accent:#c3b5ee!important;--edge:#c3b5ee24!important}
 #root .app.monochrome :is(button,input,select,textarea){font-size:14px;accent-color:var(--ink)}
 #root .app.monochrome :is(.muted,.form-hint,small,.card-meta,.recent-info small,.recent-info>span){font-size:13px!important;color:var(--secondary)!important}
 #root .app.monochrome :is(.page-heading h1,.home-play-info h1){font-size:28px!important;font-weight:650;letter-spacing:-.025em;line-height:1.2}
@@ -57,7 +62,7 @@
 #root .app.monochrome .settings-nav button{justify-content:flex-start;width:100%;font-size:14px;min-height:40px;padding:9px 12px}
 #root .app.monochrome .settings-body{padding:24px!important}
 #root .app.monochrome .theme-real-preview{height:52px!important;object-fit:cover}
-#root .app.monochrome .visual-theme-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#root .app.monochrome .visual-theme-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:9px}
 #root .app.monochrome .visual-theme-grid button{padding:7px;min-height:0}
 #root .app.monochrome .visual-theme-grid small{font-size:13px!important}
 #root .app.monochrome .wallpaper-grid img{height:64px}
@@ -128,6 +133,11 @@
 #root .app.monochrome.visual-moon.theme-light{--canvas:#edf0f5!important;--surface:#fafcff!important;--control:#e4e9f2!important}
 #root .app.monochrome.visual-pulsar.theme-light{--canvas:#fff!important;--surface:#f7f7f8!important;--control:#e5e5e9!important;--edge:#16161b30!important}
 #root .app.monochrome.visual-spongebob.theme-light{--canvas:#f4f0eb!important;--surface:#fdfbf7!important;--control:#e9e3da!important}
+#root .app.monochrome.visual-emerald.theme-light{--canvas:#ebf3ee!important;--surface:#f8fcfa!important;--control:#dceae2!important;--edge:#1f513726!important}
+#root .app.monochrome.visual-nordic.theme-light{--canvas:#ecf2f8!important;--surface:#f8fbff!important;--control:#dee8f2!important;--edge:#1d426826!important}
+#root .app.monochrome.visual-sakura.theme-light{--canvas:#f6eef2!important;--surface:#fffafc!important;--control:#ecdee6!important;--edge:#6d284626!important}
+#root .app.monochrome.visual-amber.theme-light{--canvas:#f5efe6!important;--surface:#fffcf6!important;--control:#ebe0cf!important;--edge:#6c4c1826!important}
+#root .app.monochrome.visual-void.theme-light{--canvas:#efedf8!important;--surface:#fbfaff!important;--control:#e2def2!important;--edge:#3b2d7a26!important}
 
 @media(max-width:1050px){
  #root .app.monochrome .sidebar{width:72px!important;padding:12px 8px!important;left:12px!important;right:auto!important}
