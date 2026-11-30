@@ -16,7 +16,7 @@
 [![License](https://img.shields.io/github/license/roverWayDev/lumos-launcher?style=flat-square&color=5f7a58)](LICENSE)
 [![Boosty](https://img.shields.io/badge/Support-Boosty_%E2%9D%A4-f15f2c?style=flat-square)](https://boosty.to/lumos.launcher/donate)
 
-[**Download Installer (.exe)**](https://github.com/roverWayDev/lumos-launcher/releases/latest) · [**Live Website**](https://roverwaydev.github.io/lumos-launcher/) · [**💛 Support on Boosty**](https://boosty.to/lumos.launcher/donate) · [**Skin Mod**](mod) · [**Security & SignPath**](SECURITY.md) · [**Русский**](README.ru.md) · [**Build Guide**](BUILD.md)
+[**Download Installer (.exe)**](https://github.com/roverWayDev/lumos-launcher/releases/latest) · [**Live Website**](https://roverwaydev.github.io/lumos-launcher/) · [**💛 Support on Boosty**](https://boosty.to/lumos.launcher/donate) · [**TikTok**](https://www.tiktok.com/@lumos_launcher) · [**Skin Mod**](mod) · [**Security & SignPath**](SECURITY.md) · [**Русский**](README.ru.md) · [**Build Guide**](BUILD.md)
 
 </div>
 

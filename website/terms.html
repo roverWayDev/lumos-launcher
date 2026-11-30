@@ -1,33 +1,85 @@
 <!doctype html>
 <html lang="ru" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="dark light">
-  <title>Пользовательское соглашение — Lumos Launcher</title>
-  <link rel="icon" href="assets/owl-welcome.webp">
-  <link rel="stylesheet" href="style.css?v=20261201">
-  <script src="site-i18n.js" defer></script>
-  <script src="site.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Пользовательское соглашение Lumos Launcher.">
+<title>Пользовательское соглашение — Lumos Launcher</title>
+<link rel="icon" href="assets/owl-welcome.webp">
+<link rel="stylesheet" href="style.css?v=20261201">
+<script src="site-i18n.js" defer></script>
+<script src="site.js" defer></script>
 </head>
 <body>
-<header class="header"><a href="index.html" class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m20 3 4 12 13 5-13 4-4 13-5-13L3 20l12-5Z"/></svg>Lumos</a><nav><a href="index.html">Главная</a><a href="download.html">Скачать</a><a href="roadmap.html">Перспективы</a><a href="https://github.com/roverWayDev/lumos-launcher" target="_blank" rel="noopener">GitHub ↗</a></nav><button class="theme-toggle" type="button" aria-label="Включить светлую тему" aria-pressed="false"><span>Светлая тема</span></button></header>
-<main id="main" style="padding-block:48px 80px;">
-  <article class="glass-doc">
-    <p class="release"><span class="release-dot"></span> Правовой документ · Lumos Launcher</p>
-    <h1 style="margin-bottom:14px;">Пользовательское соглашение</h1>
-    <p class="lead" style="margin-bottom:26px;">Редакция от 30 ноября 2026 года. Используя сайт, установщик или приложение Lumos Launcher, вы соглашаетесь с настоящими условиями.</p>
-    <h2>1. Лицензия и статус проекта</h2>
-    <p>Lumos Launcher является бесплатным программным обеспечением с открытым исходным кодом под лицензией MIT и предоставляется по принципу «как есть» (AS IS). Проект не является официальным продуктом Minecraft, Mojang AB или Microsoft Corporation.</p>
-    <h2>2. Использование приложения и сборок</h2>
-    <p>Пользователь самостоятельно отвечает за сохранность своих миров, выбор модификаций и соблюдение правил сторонних игровых серверов. Локальные профили работают автономно без обязательной регистрации.</p>
-    <h2>3. Облачный аккаунт и раздел «Друзья»</h2>
-    <p>Регистрация в облачном сервисе Lumos добровольна. Запрещается рассылка спама, оскорбления участников, публикация вредоносных ссылок и попытки несанкционированного доступа к чужим аккаунтам или комнатам.</p>
-    <h2>4. Сторонние ресурсы</h2>
-    <p>Клиенты игры, Java и дополнения загружаются напрямую с официальных серверов Mojang, Fabric, Forge, NeoForge, Quilt, Modrinth и CurseForge. Лаунчер не хранит и не перепродаёт сторонние файлы.</p>
-    <p style="margin-top:26px;"><a class="button primary" href="download.html">Перейти к скачиванию ↓</a> <a class="hero-secondary" href="privacy.html">Политика конфиденциальности →</a></p>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="header"><a href="index.html" class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m20 3 4 12 13 5-13 4-4 13-5-13L3 20l12-5Z"/></svg>Lumos</a><nav aria-label="Навигация сайта"><a href="index.html">Главная</a><a href="download.html">Скачать</a><a href="roadmap.html">Перспективы</a><a href="https://github.com/roverWayDev/lumos-launcher" target="_blank" rel="noopener">GitHub ↗</a></nav><button class="theme-toggle" type="button" aria-label="Включить светлую тему" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>Светлая тема</span></button></header>
+<main id="main" class="glass-doc">
+  <p class="release"><span class="release-dot"></span> Официальный документ · Lumos Project</p>
+  <h1>Пользовательское соглашение</h1>
+  <div class="legal-meta">
+    <span><strong>Редакция:</strong> № 1.1 от 01.12.2026</span>
+    <span><strong>Продукт:</strong> Lumos Launcher (v0.2.2) и сайт проекта</span>
+    <span><strong>Лицензия кода:</strong> MIT License (Open Source)</span>
+  </div>
+
+  <nav class="legal-toc" aria-label="Содержание документа">
+    <strong>Содержание документа</strong>
+    <ol>
+      <li><a href="#art-1">Статья 1. Общие положения и предмет Соглашения</a></li>
+      <li><a href="#art-2">Статья 2. Условия использования, открытый код и права на игру</a></li>
+      <li><a href="#art-3">Статья 3. Сборки, модификации и внешние платформы</a></li>
+      <li><a href="#art-4">Статья 4. Облачная учётная запись Lumos, друзья и кооп-комнаты</a></li>
+      <li><a href="#art-5">Статья 5. Ограничение ответственности</a></li>
+      <li><a href="#art-6">Статья 6. Заключительные положения и контакты</a></li>
+    </ol>
+  </nav>
+
+  <article class="legal-card" id="art-1">
+    <h2>Статья 1. Общие положения и предмет Соглашения</h2>
+    <p><strong>1.1.</strong> Настоящее Пользовательское соглашение (далее — «Соглашение») регулирует порядок использования настольного программного обеспечения <strong>Lumos Launcher</strong>, его установщика для Windows, встроенного модуля <strong>Lumos Skins</strong> и официального веб-сайта проекта (далее совместно — «ПО Lumos»).</p>
+    <p><strong>1.2.</strong> Устанавливая, запуская ПО Lumos либо регистрируя облачную учётную запись Lumos, Пользователь подтверждает, что ознакомился с условиями настоящего Соглашения и <a href="privacy.html">Политикой конфиденциальности</a> и принимает их в полном объёме.</p>
+    <p><strong>1.3.</strong> ПО Lumos является независимым проектом с открытым исходным кодом и <strong>не является официальным продуктом Mojang AB или Microsoft Corporation</strong>.</p>
   </article>
+
+  <article class="legal-card" id="art-2">
+    <h2>Статья 2. Условия использования, открытый код и права на игру</h2>
+    <p><strong>2.1.</strong> Исходный код ПО Lumos распространяется бесплатно на условиях открытой лицензии <strong>MIT License</strong> (опубликован в репозитории <code>github.com/roverWayDev/lumos-launcher</code>).</p>
+    <p><strong>2.2.</strong> Пользователь вправе использовать локальные профили (без обязательной регистрации) либо подключать официальную учётную запись Microsoft при наличии лицензионной копии Minecraft: Java Edition.</p>
+    <p><strong>2.3.</strong> Обязанность по соблюдению лицензионного соглашения конечного пользователя Minecraft (EULA) и правил игровых серверов лежит исключительно на Пользователе.</p>
+  </article>
+
+  <article class="legal-card" id="art-3">
+    <h2>Статья 3. Сборки, модификации и внешние платформы</h2>
+    <p><strong>3.1.</strong> ПО Lumos загружает игровые файлы, среды исполнения Java (Eclipse Temurin), загрузчики (Fabric, Forge, NeoForge, Quilt) и дополнения напрямую с публичных сервисов (Mojang, Modrinth, CurseForge).</p>
+    <p><strong>3.2.</strong> Все права на сторонние модификации, шейдеры, ресурспаки и карты принадлежат их правообладателям.</p>
+    <p><strong>3.3.</strong> Пользователь самостоятельно несёт ответственность за состав устанавливаемых сборок, сторонних модов и локальных файлов.</p>
+  </article>
+
+  <article class="legal-card" id="art-4">
+    <h2>Статья 4. Облачная учётная запись Lumos, друзья и кооп-комнаты</h2>
+    <p><strong>4.1.</strong> Создание учётной записи Lumos (вкладка «Друзья» или на сайте) является добровольным и необходимо только для списка друзей, личной переписки, обмена изображениями в чате, совместных комнат и публикации скина.</p>
+    <p><strong>4.2.</strong> При использовании облачных функций запрещается: спам, массовые рассылки, публикация вредоносного или противоправного контента, оскорбления, выдача себя за администрацию и попытки несанкционированного доступа к API.</p>
+    <p><strong>4.3.</strong> При нарушении пункта 4.2 доступ учётной записи к облачным функциям может быть ограничен или прекращён без предварительного уведомления.</p>
+  </article>
+
+  <article class="legal-card" id="art-5">
+    <h2>Статья 5. Ограничение ответственности</h2>
+    <p><strong>5.1.</strong> В соответствии с лицензией MIT ПО Lumos предоставляется по принципу <strong>«КАК ЕСТЬ» (AS IS)</strong> без каких-либо явных или подразумеваемых гарантий пригодности для конкретной цели или бесперебойной работы.</p>
+    <p><strong>5.2.</strong> Разработчики проекта не несут ответственности за сбои в работе сторонних игровых серверов, несовместимость сторонних модов, а также за потерю данных, вызванную действиями Пользователя или стороннего ПО (рекомендуется использовать встроенное резервное копирование миров).</p>
+  </article>
+
+  <article class="legal-card" id="art-6">
+    <h2>Статья 6. Заключительные положения и контакты</h2>
+    <p><strong>6.1.</strong> Актуальная редакция Соглашения публикуется на данной странице и внутри приложения в разделе «Настройки → О приложении».</p>
+    <p><strong>6.2.</strong> По вопросам безопасности, правообладания и работы проекта: раздел Issues репозитория <code>github.com/roverWayDev/lumos-launcher</code>.</p>
+  </article>
+
+  <div class="hero-actions" style="margin-top:28px">
+    <a class="button primary" href="download.html">Перейти к скачиванию ↓</a>
+    <a class="hero-secondary" href="privacy.html">Политика конфиденциальности →</a>
+  </div>
 </main>
-<footer><a class="brand" href="index.html">Lumos<span aria-hidden="true">✦</span></a><p><a href="terms.html">Соглашение</a> · <a href="privacy.html">Конфиденциальность</a></p><small>Lumos Project · MIT Open Source</small></footer>
+<footer><a class="brand" href="index.html">Lumos<span aria-hidden="true">✦</span></a><p>Создано для ваших миров.</p><p class="footer-legal"><a href="terms.html">Пользовательское соглашение</a><a href="privacy.html">Политика конфиденциальности</a><a href="https://boosty.to/lumos.launcher/donate" target="_blank" rel="noopener">Поддержать (Boosty)</a></p><p class="credit">Lumos Project · MIT Open Source</p><small>Не является официальным продуктом Minecraft.<br>Minecraft принадлежит Mojang и Microsoft.</small></footer>
 </body>
 </html>

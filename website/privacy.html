@@ -1,33 +1,86 @@
 <!doctype html>
 <html lang="ru" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="dark light">
-  <title>Политика конфиденциальности — Lumos Launcher</title>
-  <link rel="icon" href="assets/owl-welcome.webp">
-  <link rel="stylesheet" href="style.css?v=20261201">
-  <script src="site-i18n.js" defer></script>
-  <script src="site.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Политика конфиденциальности Lumos Launcher.">
+<title>Политика конфиденциальности — Lumos Launcher</title>
+<link rel="icon" href="assets/owl-welcome.webp">
+<link rel="stylesheet" href="style.css?v=20261201">
+<script src="site-i18n.js" defer></script>
+<script src="site.js" defer></script>
 </head>
 <body>
-<header class="header"><a href="index.html" class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m20 3 4 12 13 5-13 4-4 13-5-13L3 20l12-5Z"/></svg>Lumos</a><nav><a href="index.html">Главная</a><a href="download.html">Скачать</a><a href="roadmap.html">Перспективы</a><a href="https://github.com/roverWayDev/lumos-launcher" target="_blank" rel="noopener">GitHub ↗</a></nav><button class="theme-toggle" type="button" aria-label="Включить светлую тему" aria-pressed="false"><span>Светлая тема</span></button></header>
-<main id="main" style="padding-block:48px 80px;">
-  <article class="glass-doc">
-    <p class="release"><span class="release-dot"></span> Приватность · Lumos Launcher</p>
-    <h1 style="margin-bottom:14px;">Политика конфиденциальности</h1>
-    <p class="lead" style="margin-bottom:26px;">Редакция от 30 ноября 2026 года. Мы придерживаемся принципа минимальных данных и прозрачности открытого кода.</p>
-    <h2>1. Отсутствие скрытого сбора данных и рекламы</h2>
-    <p>Lumos Launcher не содержит рекламных модулей, скрытой телеметрии, майнеров или систем профилирования. Сайт также не использует сторонние рекламные трекеры.</p>
-    <h2>2. Локальные данные на вашем компьютере</h2>
-    <p>Все сборки, миры, настройки, скины и локальные профили хранятся только на вашем диске в папке данных приложения (<code>%APPDATA%\app.lumos.launcher</code>).</p>
-    <h2>3. Добровольный облачный аккаунт (Supabase)</h2>
-    <p>При регистрации аккаунта в разделе «Друзья» сохраняются только ваш email, никнейм, необязательный скин и переписка с друзьями/комнатами. Вы можете выйти или удалить свои данные в любой момент.</p>
-    <h2>4. Обращения к внешним API</h2>
-    <p>Запросы к Mojang, Modrinth, CurseForge и <code>mclo.gs</code> (при нажатии кнопки отправки лога) выполняются напрямую с вашего устройства исключительно по вашей команде.</p>
-    <p style="margin-top:26px;"><a class="button primary" href="download.html">Перейти к скачиванию ↓</a> <a class="hero-secondary" href="terms.html">Пользовательское соглашение →</a></p>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="header"><a href="index.html" class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m20 3 4 12 13 5-13 4-4 13-5-13L3 20l12-5Z"/></svg>Lumos</a><nav aria-label="Навигация сайта"><a href="index.html">Главная</a><a href="download.html">Скачать</a><a href="roadmap.html">Перспективы</a><a href="https://github.com/roverWayDev/lumos-launcher" target="_blank" rel="noopener">GitHub ↗</a></nav><button class="theme-toggle" type="button" aria-label="Включить светлую тему" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>Светлая тема</span></button></header>
+<main id="main" class="glass-doc">
+  <p class="release"><span class="release-dot"></span> Официальный документ · Lumos Project</p>
+  <h1>Политика конфиденциальности</h1>
+  <div class="legal-meta">
+    <span><strong>Редакция:</strong> № 1.1 от 01.12.2026</span>
+    <span><strong>Принцип:</strong> Минимизация данных и 0 скрытой телеметрии</span>
+    <span><strong>Проверка:</strong> Открытый исходный код (MIT)</span>
+  </div>
+
+  <nav class="legal-toc" aria-label="Содержание документа">
+    <strong>Содержание документа</strong>
+    <ol>
+      <li><a href="#priv-1">Статья 1. Общие положения и область применения</a></li>
+      <li><a href="#priv-2">Статья 2. Отсутствие скрытого сбора данных и рекламы</a></li>
+      <li><a href="#priv-3">Статья 3. Данные, хранимые локально на устройстве Пользователя</a></li>
+      <li><a href="#priv-4">Статья 4. Данные добровольной облачной учётной записи (Supabase)</a></li>
+      <li><a href="#priv-5">Статья 5. Внешние сетевые запросы и безопасность логов</a></li>
+      <li><a href="#priv-6">Статья 6. Права Пользователя и удаление данных</a></li>
+    </ol>
+  </nav>
+
+  <article class="legal-card" id="priv-1">
+    <h2>Статья 1. Общие положения и область применения</h2>
+    <p><strong>1.1.</strong> Настоящая Политика конфиденциальности определяет порядок обработки и защиты информации при использовании настольного приложения <strong>Lumos Launcher</strong> и его веб-сайта.</p>
+    <p><strong>1.2.</strong> Весь код взаимодействия с сетью и локальным хранилищем открыт для аудита в репозитории проекта на GitHub.</p>
   </article>
+
+  <article class="legal-card" id="priv-2">
+    <h2>Статья 2. Отсутствие скрытого сбора данных и рекламы</h2>
+    <p><strong>2.1.</strong> Lumos Launcher не содержит рекламных SDK, скрытой аналитики, поведенческих трекеров или модулей фонового сбора информации.</p>
+    <p><strong>2.2.</strong> Веб-сайт проекта не использует сторонние рекламные cookies и системы ретаргетинга; в <code>localStorage</code> браузера сохраняются только выбранная тема оформления и язык интерфейса.</p>
+  </article>
+
+  <article class="legal-card" id="priv-3">
+    <h2>Статья 3. Данные, хранимые локально на устройстве Пользователя</h2>
+    <p><strong>3.1.</strong> Сборки, миры Minecraft, модификации, локальные скины, настройки интерфейса, кэш изображений и база SQLite хранятся исключительно на ПК Пользователя в каталоге данных приложения (<code>%APPDATA%\app.lumos.launcher</code>).</p>
+    <p><strong>3.2.</strong> Токены сессий хранятся на устройстве с использованием системных механизмов защиты Windows и не передаются третьим лицам.</p>
+  </article>
+
+  <article class="legal-card" id="priv-4">
+    <h2>Статья 4. Данные добровольной облачной учётной записи (Supabase)</h2>
+    <p><strong>4.1.</strong> При самостоятельной регистрации в разделе «Друзья» или на сайте в облачной БД Supabase сохраняется только минимальный набор данных:</p>
+    <ul>
+      <li>адрес электронной почты (для входа и восстановления пароля) и игровой ник Lumos;</li>
+      <li>хэш загруженного скина (при публикации) и индикатор статуса присутствия;</li>
+      <li>список друзей, чёрный список, сообщения (включая сжатые вложения) и открытые кооп-комнаты.</li>
+    </ul>
+    <p><strong>4.2.</strong> Указанные данные не продаются и не передаются рекламным или аналитическим компаниям.</p>
+  </article>
+
+  <article class="legal-card" id="priv-5">
+    <h2>Статья 5. Внешние сетевые запросы и безопасность логов</h2>
+    <p><strong>5.1.</strong> Сетевые запросы к внешним сервисам (Mojang, Fabric/Quilt/Forge/NeoForge, Modrinth, CurseForge, Eclipse Adoptium, GitHub Releases) выполняются напрямую с устройства Пользователя по его действиям.</p>
+    <p><strong>5.2.</strong> Отправка лога сбоя на <code>mclo.gs</code> происходит только после явного нажатия кнопки Пользователем; перед отправкой приложение автоматически скрывает локальное имя пользователя Windows и токены авторизации.</p>
+  </article>
+
+  <article class="legal-card" id="priv-6">
+    <h2>Статья 6. Права Пользователя и удаление данных</h2>
+    <p><strong>6.1.</strong> Локальные данные могут быть полностью удалены Пользователем в любой момент путём удаления каталога данных лаунчера.</p>
+    <p><strong>6.2.</strong> Пользователь вправе выйти из облачного аккаунта, удалить друзей, комнаты или запросить удаление учётной записи через репозиторий <code>github.com/roverWayDev/lumos-launcher</code>.</p>
+  </article>
+
+  <div class="hero-actions" style="margin-top:28px">
+    <a class="button primary" href="download.html">Перейти к скачиванию ↓</a>
+    <a class="hero-secondary" href="terms.html">Пользовательское соглашение →</a>
+  </div>
 </main>
-<footer><a class="brand" href="index.html">Lumos<span aria-hidden="true">✦</span></a><p><a href="terms.html">Соглашение</a> · <a href="privacy.html">Конфиденциальность</a></p><small>Lumos Project · MIT Open Source</small></footer>
+<footer><a class="brand" href="index.html">Lumos<span aria-hidden="true">✦</span></a><p>Создано для ваших миров.</p><p class="footer-legal"><a href="terms.html">Пользовательское соглашение</a><a href="privacy.html">Политика конфиденциальности</a><a href="https://boosty.to/lumos.launcher/donate" target="_blank" rel="noopener">Поддержать (Boosty)</a></p><p class="credit">Lumos Project · MIT Open Source</p><small>Не является официальным продуктом Minecraft.<br>Minecraft принадлежит Mojang и Microsoft.</small></footer>
 </body>
 </html>
