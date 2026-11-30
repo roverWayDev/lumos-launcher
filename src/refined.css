@@ -150,3 +150,8 @@
  #root .app.monochrome .profile-button>span:not(.avatar){display:none}
 }
 #root .app.monochrome .instance-card:has(.instance-menu-popup){position:relative;z-index:12}
+#root .app.monochrome .chat-image{display:block;max-width:260px;max-height:220px;border-radius:10px;margin-bottom:6px;cursor:zoom-in;object-fit:cover;border:1px solid var(--edge)}
+#root .app.monochrome .chat-attach-preview{display:inline-flex;align-items:center;gap:10px;margin:0 0 8px;padding:6px 10px;border-radius:10px;border:1px solid var(--edge);background:var(--control)}
+#root .app.monochrome .chat-attach-preview img{width:48px;height:48px;border-radius:6px;object-fit:cover}
+#root .app.monochrome .chat-lightbox{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.82);display:grid;place-items:center;padding:24px;cursor:zoom-out}
+#root .app.monochrome .chat-lightbox img{max-width:90vw;max-height:85vh;border-radius:14px;border:1px solid rgba(255,255,255,.18)}

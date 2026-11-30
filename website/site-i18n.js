@@ -34,7 +34,7 @@
   ['Максимум FPS','Max FPS'],['1.20.1 + Lumos Skins','1.20.1 + Lumos Skins'],['Шейдеры Iris','Iris Shaders'],['Кооп с друзьями','Co-op & Voice'],['Приключения Forge','Adventure Forge'],
   ['Максимум FPS Pack','Max FPS Pack'],['Чистая производительность без лишних модов — для высокого FPS и стабильного времени кадра.','Pure performance with zero bloat — smooth frame times and high FPS out of the box.'],
   ['Нативный установщик (50.8 МБ · приложение 37.4 МБ, ядро Rust ~47 МБ ОЗУ) опубликован на GitHub. Никаких лишних сервисов — Java и файлы игры Lumos скачает сам.','Native Windows installer (50.8 MB · 37.4 MB app, ~47 MB Rust core RAM) published on GitHub. Zero adware — Lumos fetches Java and game files automatically.'],
-  ['Пользовательское соглашение','Terms of Use'],['Политика конфиденциальности','Privacy Policy'],
+  ['Пользовательское соглашение','Terms of Use'],['Политика конфиденциальности','Privacy Policy'],['💛 Поддержать на Boosty ↗','💛 Support on Boosty ↗'],['Поддержать (Boosty)','Support (Boosty)'],
   ['Копировать','Copy'],['Посмотреть лаунчер ','Explore Launcher '],['Скачать с GitHub ','Download from GitHub '],
   ['Аккаунт Lumos','Lumos Account'],['Для друзей и общих скинов.','For friends and shared skins.'],['Регистрация','Create account'],['Ник Lumos','Lumos username'],['Почта','Email'],['Пароль','Password']
  ]);
