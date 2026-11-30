@@ -1,12 +1,19 @@
 import {useState} from 'react';
 import {api} from '../api';
+import {useI18n} from '../i18n';
 import {AsciiBox,Typewriter,Spinner} from './ascii/primitives';
 import {Icon} from '../icons';
 type Fix={title:string;action:string;settingKey?:string;settingValue?:string};
 type Analysis={causeCode:string;summary:string;details:string;fixes:Fix[];confidence:number;reportFile:string};
-const STEPS=['Читаю последний отчёт…','Определяю загрузчик и версию…','Разбираю стек исключений…','Ищу совпадения с правилами…'];
 // Анализатор крашей: лог разбора печатается построчно, результат в рамке с действиями.
 export function CrashPanel({id,notify,onFixMemory}:{id:string;notify:(m:string,e?:boolean)=>void;onFixMemory:()=>void}){
+ const {t}=useI18n();
+ const STEPS=[
+  t('Читаю последний отчёт…','Reading latest crash report…'),
+  t('Определяю загрузчик и версию…','Detecting loader and version…'),
+  t('Разбираю стек исключений…','Parsing exception stack trace…'),
+  t('Ищу совпадения с правилами…','Matching against known rules…'),
+ ];
  const [analysis,setAnalysis]=useState<Analysis|null>(null);
  const [busy,setBusy]=useState(false);
  const [step,setStep]=useState(0);
@@ -28,23 +35,23 @@ export function CrashPanel({id,notify,onFixMemory}:{id:string;notify:(m:string,e
   finally{setBusy(false)}
  };
  return <div className="detail-section crash-panel">
-  <h3>Анализатор крашей</h3>
-  <p className="muted">Разбирает последний crash-reports/*.txt и предлагает исправление. Правила можно пополнять файлом crash-rules.json.</p>
-  <Button2 onClick={()=>void run()} disabled={busy}>{busy?'Разбираем…':'Проанализировать краш'}</Button2>
+  <h3>{t('Анализатор крашей','Crash analyzer')}</h3>
+  <p className="muted">{t('Разбирает последний crash-reports/*.txt и предлагает исправление. Правила можно пополнять файлом crash-rules.json.','Inspects the latest crash-reports/*.txt and suggests fixes. Custom rules can be added via crash-rules.json.')}</p>
+  <Button2 onClick={()=>void run()} disabled={busy}>{busy?t('Разбираем…','Analyzing…'):t('Проанализировать краш','Analyze crash')}</Button2>
   {(doneSteps.length>0||busy)&&<div className="crash-log" aria-live="polite">
    {doneSteps.map((line,i)=><div key={i}><span className="crash-log-mark">{line.slice(0,line.indexOf(']')+1)}</span><Typewriter text={line.slice(line.indexOf(']')+1).trim()} speed={22}/></div>)}
-   {busy&&<div className="crash-log-working"><Spinner label="Подбираю исправление…"/> подбираю исправление…</div>}
+   {busy&&<div className="crash-log-working"><Spinner label={t('Подбираю исправление…','Looking up fix…')}/> {t('подбираю исправление…','looking up fix…')}</div>}
   </div>}
-  {analysis&&<AsciiBox title={`Причина · ${analysis.causeCode}`} className="crash-result" width={52}>
+  {analysis&&<AsciiBox title={`${t('Причина','Cause')} · ${analysis.causeCode}`} className="crash-result" width={52}>
    <p><strong>{analysis.summary}</strong></p>
    {analysis.details&&<pre className="crash-details">{analysis.details}</pre>}
    <ul className="crash-fixes">
     {analysis.fixes.map((fix,i)=><li key={i}>
      <span><strong>{fix.title}</strong> — {fix.action}</span>
-     {fix.settingKey==='memory'&&fix.settingValue===''&&<button type="button" className="text-button" onClick={onFixMemory}>Вернуть автоподбор</button>}
+     {fix.settingKey==='memory'&&fix.settingValue===''&&<button type="button" className="text-button" onClick={onFixMemory}>{t('Вернуть автоподбор','Reset to auto')}</button>}
     </li>)}
    </ul>
-   {analysis.confidence<0.5&&<p className="crash-low-confidence">Уверенность разбора низкая — причина может быть другой.</p>}
+   {analysis.confidence<0.5&&<p className="crash-low-confidence">{t('Уверенность разбора низкая — причина может быть другой.','Low match confidence — the root cause may differ.')}</p>}
   </AsciiBox>}
  </div>;
 }

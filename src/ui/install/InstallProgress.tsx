@@ -1,10 +1,12 @@
 import {useEffect,useRef,useState} from 'react';
-import {useInstall,stageText} from './useInstall';
+import {useInstall,stageLabel} from './useInstall';
+import {useI18n} from '../../i18n';
 import {Icon} from '../../icons';
 const SPINNER='⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏';
 const WIDTH=18;
 // Строка вида [▓▓▓░░░░░░░] 42% ⠹ — плавная интерполяция к последнему значению.
 export function InstallProgress({id,onCancel,onRetry}:{id:string;onCancel?:()=>void;onRetry?:()=>void}){
+ const {lang,t}=useI18n();
  const state=useInstall(id);
  const [shown,setShown]=useState(0);
  const [frame,setFrame]=useState(0);
@@ -34,18 +36,18 @@ export function InstallProgress({id,onCancel,onRetry}:{id:string;onCancel?:()=>v
  const bar='▓'.repeat(Math.min(WIDTH,Math.max(0,filled)))+'░'.repeat(Math.max(0,WIDTH-filled));
  if(state.status==='error'){
   return <div className="install-progress error" role="alert">
-   <code>{bar}</code><span className="install-error-text">{state.message||'Не удалось установить'}</span>
-   {onRetry&&<button type="button" className="text-button" onClick={onRetry}>Повторить</button>}
+   <code>{bar}</code><span className="install-error-text">{state.message||t('Не удалось установить','Install failed')}</span>
+   {onRetry&&<button type="button" className="text-button" onClick={onRetry}>{t('Повторить','Retry')}</button>}
   </div>;
  }
  if(state.status==='done'){
-  return <div className="install-progress done" role="status"><code>{bar}</code><span className="install-done-mark">✓</span><span>{stageText.Done}</span></div>;
+  return <div className="install-progress done" role="status"><code>{bar}</code><span className="install-done-mark">✓</span><span>{stageLabel('Done',lang)}</span></div>;
  }
  return <div className="install-progress running" role="status">
   <code>{bar}</code>
   <span className="install-percent">{Math.round(shown)}%</span>
   <span className="install-spinner" aria-hidden="true">{SPINNER[frame%SPINNER.length]}</span>
-  <span className="install-stage">{stageText[state.stage]}</span>
-  {onCancel&&<button type="button" className="icon-button" aria-label="Отменить установку" title="Отменить установку" onClick={onCancel}><Icon name="close" size={15}/></button>}
+  <span className="install-stage">{stageLabel(state.stage,lang)}</span>
+  {onCancel&&<button type="button" className="icon-button" aria-label={t('Отменить установку','Cancel install')} title={t('Отменить установку','Cancel install')} onClick={onCancel}><Icon name="close" size={15}/></button>}
  </div>;
 }

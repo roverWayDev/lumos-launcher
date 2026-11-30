@@ -129,7 +129,7 @@ Lumos grew out of a simple idea: build an honest, quiet launcher free of ad bann
 
 ## Source & Security
 
-Lumos is fully open-source under the [MIT License](LICENSE): inspectable networking, DPAPI session encryption, `SHA-256` / `SHA-512` verification, and allowlisted HTTPS endpoints.
+Lumos is fully open-source under the [MIT License](LICENSE): inspectable networking, DPAPI session encryption, `SHA-256` / `SHA-512` verification, allowlisted HTTPS endpoints, and our [SignPath code signing & security policy](SECURITY.md).
 
 ```text
 lumos-launcher/
@@ -153,7 +153,7 @@ powershell -ExecutionPolicy Bypass -File installer\build.ps1  # installer
 See [BUILD.md](BUILD.md) for the full verification checklist (`npm run check`, `cargo test`, `qa-v02.mjs`).
 
 > **Note about Windows SmartScreen**  
-> As an independent open-source project without a paid EV certificate yet (applying for free OSS signing via **SignPath Foundation**), Windows may show a SmartScreen prompt on first launch. Verify `SHA-256` from `SHA256SUMS.txt` on the release page or build directly from source.
+> As an independent open-source project without a paid EV certificate yet (see [SECURITY.md](SECURITY.md) for our **SignPath Foundation** open-source signing policy), Windows may show a SmartScreen prompt on first launch. Verify `SHA-256` from `SHA256SUMS.txt` on the release page or build directly from source.
 
 <div align="center">
 

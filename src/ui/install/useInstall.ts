@@ -1,11 +1,18 @@
 import {useSyncExternalStore} from 'react';
 import {listen} from '@tauri-apps/api/event';
 import {desktop} from '../../api';
+import type {Lang} from '../../i18n';
 export type InstallStatus='idle'|'running'|'done'|'error';
 export type InstallStageName='Client'|'Libraries'|'Loader'|'Verify'|'Done';
 export const stageText:Record<InstallStageName,string>={
  Client:'Скачивание клиента',Libraries:'Загрузка библиотек',Loader:'Установка загрузчика',Verify:'Проверка файлов',Done:'Готово',
 };
+export const stageTextEn:Record<InstallStageName,string>={
+ Client:'Downloading client',Libraries:'Downloading libraries',Loader:'Installing loader',Verify:'Verifying files',Done:'Done',
+};
+export function stageLabel(stage:InstallStageName,lang:Lang='ru'):string{
+ return lang==='en'?stageTextEn[stage]:stageText[stage];
+}
 export interface InstallState{status:InstallStatus;stage:InstallStageName;percent:number;bytesDone:number;bytesTotal:number;message?:string}
 const states=new Map<string,InstallState>();
 const listeners=new Set<()=>void>();

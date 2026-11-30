@@ -1,5 +1,6 @@
 import {useEffect,useState} from 'react';
 import {api} from './api';
+import {useI18n} from './i18n';
 import {Icon} from './icons';
 
 type Runtime={
@@ -17,6 +18,7 @@ type JavaCandidate={path:string;major:number};
 type JavaCheck={ok:boolean;configuredPath:string;detectedMajor:number|null;requiredMajor:number;warning:string|null};
 
 export function RuntimeControls({id,notify}:{id:string;notify:(s:string,e?:boolean)=>void}){
+ const {t}=useI18n();
  const [data,setData]=useState<Runtime|null>(null);
  const [memory,setMemory]=useState(4096);
  const [distance,setDistance]=useState(12);
@@ -51,7 +53,7 @@ export function RuntimeControls({id,notify}:{id:string;notify:(s:string,e?:boole
 
  useEffect(()=>{void load().catch(e=>notify(String(e),true))},[id]);
 
- if(!data)return <div className="runtime-editor">{loadError?<><p role="alert">{loadError}</p><button className="button" onClick={()=>void load().catch(e=>notify(String(e),true))}>Повторить загрузку</button></>:<><span className="spinner"/> Загружаем параметры запуска…</>}</div>;
+ if(!data)return <div className="runtime-editor">{loadError?<><p role="alert">{loadError}</p><button className="button" onClick={()=>void load().catch(e=>notify(String(e),true))}>{t('Повторить загрузку','Retry')}</button></>:<><span className="spinner"/> {t('Загружаем параметры запуска…','Loading launch settings…')}</>}</div>;
  const max=Math.min(32768,Math.floor(data.totalMb/256)*256);
 
  const saveJava=async(nextPath=javaPath,nextPreset=jvmPreset,nextArgs=jvmArgs)=>{
@@ -60,64 +62,64 @@ export function RuntimeControls({id,notify}:{id:string;notify:(s:string,e?:boole
    await api('save_java_profile',{id,javaPath:nextPath,jvmPreset:nextPreset,jvmArgs:nextArgs});
    const check=await api<JavaCheck>('check_instance_java',{id});
    setJavaCheck(check);
-   notify(check.warning?`Профиль Java сохранён с предупреждением: ${check.warning}`:'Профиль Java и флаги JVM сохранены');
+   notify(check.warning?t(`Профиль Java сохранён с предупреждением: ${check.warning}`,`Java profile saved with warning: ${check.warning}`):t('Профиль Java и флаги JVM сохранены','Java profile & JVM flags saved'));
   }catch(e){notify(String(e),true)}
   finally{setJavaSaving(false)}
  };
 
  return <section className="runtime-editor health-card" id={'runtime-'+id}>
   <div className="runtime-heading">
-   <div><h2>Параметры этой сборки</h2><p>Приоритет: память сборки, затем глобальная настройка, затем автоматический подбор.</p></div>
-   <span className="runtime-chip">{data.memorySource==='instance'?'Память сборки':data.memorySource==='global'?'Глобальная память':'Автоподбор памяти'}</span>
+   <div><h2>{t('Параметры этой сборки','Instance runtime settings')}</h2><p>{t('Приоритет: память сборки, затем глобальная настройка, затем автоматический подбор.','Priority: instance memory override, then global setting, then automatic sizing.')}</p></div>
+   <span className="runtime-chip">{data.memorySource==='instance'?t('Память сборки','Instance memory'):data.memorySource==='global'?t('Глобальная память','Global memory'):t('Автоподбор памяти','Auto memory')}</span>
   </div>
-  <form onChange={()=>setSaved(false)} onSubmit={e=>{e.preventDefault();setSaving(true);void api('save_runtime',{id,memoryMb:memory,renderDistance:distance,preferIpv4:ipv4}).then(()=>{setData(d=>d?{...d,currentMemoryMb:memory,memorySource:'instance'}:d);setSaved(true);notify('Параметры сохранены. Применятся при следующем запуске игры.')}).catch(e=>notify(String(e),true)).finally(()=>setSaving(false))}}>
+  <form onChange={()=>setSaved(false)} onSubmit={e=>{e.preventDefault();setSaving(true);void api('save_runtime',{id,memoryMb:memory,renderDistance:distance,preferIpv4:ipv4}).then(()=>{setData(d=>d?{...d,currentMemoryMb:memory,memorySource:'instance'}:d);setSaved(true);notify(t('Параметры сохранены. Применятся при следующем запуске игры.','Settings saved. Applied on next game launch.'))}).catch(e=>notify(String(e),true)).finally(()=>setSaving(false))}}>
    <div className="runtime-fields">
-    <label><span>Память Java <strong>{(memory/1024).toFixed(1)} ГБ</strong></span><input type="range" aria-label="Память сборки" min={1024} max={max} step={256} value={memory} onChange={e=>setMemory(Number(e.target.value))}/><div className="runtime-number"><input type="number" aria-label="Память сборки в МБ" min={1024} max={32768} step={256} required value={memory} onChange={e=>setMemory(Number(e.target.value))}/><small>МБ · рекомендация {data.memoryMb} МБ</small></div></label>
-    <label><span>Дальность прорисовки <strong>{distance} чанков</strong></span><input type="range" aria-label="Дальность прорисовки" min={2} max={32} value={distance} onChange={e=>setDistance(Number(e.target.value))}/><div className="runtime-number"><input type="number" aria-label="Прорисовка в чанках" min={2} max={32} required value={distance} onChange={e=>setDistance(Number(e.target.value))}/><small>Рекомендация {data.renderDistance} чанков</small></div></label>
+    <label><span>{t('Память Java','Java memory')} <strong>{(memory/1024).toFixed(1)} {t('ГБ','GB')}</strong></span><input type="range" aria-label={t('Память сборки','Instance memory')} min={1024} max={max} step={256} value={memory} onChange={e=>setMemory(Number(e.target.value))}/><div className="runtime-number"><input type="number" aria-label={t('Память сборки в МБ','Instance memory in MB')} min={1024} max={32768} step={256} required value={memory} onChange={e=>setMemory(Number(e.target.value))}/><small>{t('МБ · рекомендация','MB · recommended')} {data.memoryMb} {t('МБ','MB')}</small></div></label>
+    <label><span>{t('Дальность прорисовки','Render distance')} <strong>{distance} {t('чанков','chunks')}</strong></span><input type="range" aria-label={t('Дальность прорисовки','Render distance')} min={2} max={32} value={distance} onChange={e=>setDistance(Number(e.target.value))}/><div className="runtime-number"><input type="number" aria-label={t('Прорисовка в чанках','Render distance in chunks')} min={2} max={32} required value={distance} onChange={e=>setDistance(Number(e.target.value))}/><small>{t('Рекомендация','Recommended')} {data.renderDistance} {t('чанков','chunks')}</small></div></label>
    </div>
-   {memory>data.totalMb-2048&&<p className="runtime-warning">Для Windows и других программ останется мало памяти. Снизьте значение или закройте лишние приложения.</p>}
+   {memory>data.totalMb-2048&&<p className="runtime-warning">{t('Для Windows и других программ останется мало памяти. Снизьте значение или закройте лишние приложения.','Very little RAM will remain for Windows and other apps. Lower this value or close background apps.')}</p>}
    {data.networkIssue&&<p className="runtime-warning" role="status">{data.networkIssue}</p>}
-   <label className="runtime-ipv4"><input type="checkbox" checked={ipv4} onChange={e=>setIpv4(e.target.checked)}/><span>Использовать IPv4 для Java<small>Использовать для Java только IPv4. Не изменяет настройки Windows и не заменяет проверку локального канала NIO.</small></span></label>
+   <label className="runtime-ipv4"><input type="checkbox" checked={ipv4} onChange={e=>setIpv4(e.target.checked)}/><span>{t('Использовать IPv4 для Java','Prefer IPv4 for Java')}<small>{t('Использовать для Java только IPv4. Не изменяет настройки Windows и не заменяет проверку локального канала NIO.','Forces IPv4 stack inside Java only. Does not alter Windows settings or NIO local channel checks.')}</small></span></label>
    <div className="runtime-actions">
-    <button className="button primary" type="submit" disabled={saving}><Icon name="check" size={16}/>{saving?'Сохраняем…':'Сохранить параметры'}</button>
-    <button className="button" type="button" onClick={()=>{setMemory(data.memoryMb);setDistance(data.renderDistance);setSaved(false)}}>Подставить рекомендацию</button>
-    {data.memorySource==='instance'&&<button className="button" type="button" disabled={saving} onClick={()=>{setSaving(true);void api('clear_memory_override',{id}).then(()=>load()).then(()=>notify('Память сборки будет использовать глобальное значение или автоподбор.')).catch(e=>notify(String(e),true)).finally(()=>setSaving(false))}}>Использовать общую настройку</button>}
-    <button className="button" type="button" disabled={saving} onClick={()=>{setSaving(true);void api<string>('test_java_network',{id}).then(m=>notify(m)).catch(e=>notify(String(e),true)).finally(()=>setSaving(false))}}>Проверить Java</button>
-    <button className="text-button" type="button" onClick={()=>void load().catch(e=>notify(String(e),true))}>Отменить изменения</button>
-    {saved&&<span role="status">Сохранено</span>}
+    <button className="button primary" type="submit" disabled={saving}><Icon name="check" size={16}/>{saving?t('Сохраняем…','Saving…'):t('Сохранить параметры','Save settings')}</button>
+    <button className="button" type="button" onClick={()=>{setMemory(data.memoryMb);setDistance(data.renderDistance);setSaved(false)}}>{t('Подставить рекомендацию','Use recommended')}</button>
+    {data.memorySource==='instance'&&<button className="button" type="button" disabled={saving} onClick={()=>{setSaving(true);void api('clear_memory_override',{id}).then(()=>load()).then(()=>notify(t('Память сборки будет использовать глобальное значение или автоподбор.','Instance will now use global or automatic memory.'))).catch(e=>notify(String(e),true)).finally(()=>setSaving(false))}}>{t('Использовать общую настройку','Use global setting')}</button>}
+    <button className="button" type="button" disabled={saving} onClick={()=>{setSaving(true);void api<string>('test_java_network',{id}).then(m=>notify(m)).catch(e=>notify(String(e),true)).finally(()=>setSaving(false))}}>{t('Проверить Java','Test Java')}</button>
+    <button className="text-button" type="button" onClick={()=>void load().catch(e=>notify(String(e),true))}>{t('Отменить изменения','Revert changes')}</button>
+    {saved&&<span role="status">{t('Сохранено','Saved')}</span>}
    </div>
   </form>
 
   <div className="detail-section java-profile-section">
-   <h3>Профиль Java и аргументы JVM</h3>
+   <h3>{t('Профиль Java и аргументы JVM','Java profile & JVM arguments')}</h3>
    <div className="java-profile-grid">
-    <label className="field">Найденные JDK
+    <label className="field">{t('Найденные JDK','Detected JDKs')}
      <select value={javas.some(j=>j.path===javaPath)?javaPath:''} onChange={e=>setJavaPath(e.target.value)}>
-      <option value="">Автоподбор под версию Minecraft ({javaCheck?`нужна Java ${javaCheck.requiredMajor}`:'авто'})</option>
+      <option value="">{t(`Автоподбор под версию Minecraft (${javaCheck?`нужна Java ${javaCheck.requiredMajor}`:'авто'})`,`Auto-select for Minecraft (${javaCheck?`needs Java ${javaCheck.requiredMajor}`:'auto'})`)}</option>
       {javas.map((j,i)=><option key={i} value={j.path}>Java {j.major} · {j.path}</option>)}
      </select>
     </label>
-    <label className="field">Путь к java.exe (для этой сборки)
-     <input value={javaPath} onChange={e=>setJavaPath(e.target.value)} placeholder="Пусто — автоподбор / глобальная Java"/>
+    <label className="field">{t('Путь к java.exe (для этой сборки)','Path to java.exe (instance override)')}
+     <input value={javaPath} onChange={e=>setJavaPath(e.target.value)} placeholder={t('Пусто — автоподбор / глобальная Java','Empty — auto / global Java')}/>
     </label>
-    <label className="field">Пресет флагов GC
+    <label className="field">{t('Пресет флагов GC','GC flag preset')}
      <select value={jvmPreset} onChange={e=>setJvmPreset(e.target.value as 'default'|'aikar'|'zgc'|'shenandoah')}>
-      <option value="default">Стандартные флаги</option>
-      <option value="aikar">Aikar (G1GC для модов)</option>
-      <option value="zgc">ZGC (низкие задержки)</option>
+      <option value="default">{t('Стандартные флаги','Standard flags')}</option>
+      <option value="aikar">{t('Aikar (G1GC для модов)','Aikar (G1GC for modpacks)')}</option>
+      <option value="zgc">{t('ZGC (низкие задержки)','ZGC (low latency)')}</option>
       <option value="shenandoah">Shenandoah GC</option>
      </select>
     </label>
-    <label className="field">Дополнительные флаги JVM
-     <input value={jvmArgs} onChange={e=>setJvmArgs(e.target.value)} placeholder="Например, -XX:+UseStringDeduplication"/>
+    <label className="field">{t('Дополнительные флаги JVM','Extra JVM flags')}
+     <input value={jvmArgs} onChange={e=>setJvmArgs(e.target.value)} placeholder={t('Например, -XX:+UseStringDeduplication','e.g. -XX:+UseStringDeduplication')}/>
     </label>
    </div>
    {javaCheck?.warning&&<p className="runtime-warning" role="alert">{javaCheck.warning}</p>}
    <div className="runtime-actions">
-    <button className="button" type="button" disabled={javaSaving} onClick={()=>void saveJava()}><Icon name="check" size={16}/>{javaSaving?'Сохраняем…':'Сохранить профиль Java'}</button>
-    {javaPath&&<button className="text-button" type="button" disabled={javaSaving} onClick={()=>{setJavaPath('');void saveJava('',jvmPreset,jvmArgs)}}>Сбросить на автоподбор</button>}
+    <button className="button" type="button" disabled={javaSaving} onClick={()=>void saveJava()}><Icon name="check" size={16}/>{javaSaving?t('Сохраняем…','Saving…'):t('Сохранить профиль Java','Save Java profile')}</button>
+    {javaPath&&<button className="text-button" type="button" disabled={javaSaving} onClick={()=>{setJavaPath('');void saveJava('',jvmPreset,jvmArgs)}}>{t('Сбросить на автоподбор','Reset to auto-select')}</button>}
    </div>
   </div>
-  <p className="form-hint">Закройте игру перед сохранением. Предыдущий options.txt сохраняется в резервную папку.</p>
+  <p className="form-hint">{t('Закройте игру перед сохранением. Предыдущий options.txt сохраняется в резервную папку.','Close the game before saving. Your previous options.txt is backed up automatically.')}</p>
  </section>;
 }

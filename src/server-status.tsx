@@ -14,7 +14,7 @@ type PingResult={
  error?:string;
 };
 
-export function ServerStatusPanel({lang='ru',savedServers,onSaveServers,notify}:{lang?:Lang;savedServers:string;onSaveServers:(next:string)=>Promise<void>;notify:(m:string,e?:boolean)=>void}){
+export function ServerStatusPanel({lang='ru',savedServers,onSaveServers,notify,onJoin,canJoin=false}:{lang?:Lang;savedServers:string;onSaveServers:(next:string)=>Promise<void>;notify:(m:string,e?:boolean)=>void;onJoin?:(addr:string)=>void;canJoin?:boolean}){
  const t=(ru:string,en:string)=>tr(lang,ru,en);
  const list=savedServers.split(',').map(s=>s.trim()).filter(Boolean);
  const [statuses,setStatuses]=useState<PingResult[]>([]);
@@ -48,7 +48,7 @@ export function ServerStatusPanel({lang='ru',savedServers,onSaveServers,notify}:
   <div className="home-servers-head">
    <div>
     <strong>{t('Серверы Minecraft','Minecraft Servers')}</strong>
-    <small>{t('Пинг и онлайн прямо на главной','Live ping & player count on Home')}</small>
+    <small>{t('Пинг, онлайн и быстрый вход в один клик','Live ping, player count & 1-click join')}</small>
    </div>
    <div className="home-servers-actions">
     {!list.length&&<button type="button" className="button" onClick={()=>void onSaveServers('mc.hypixel.net,play.funtime.su')}>{t('Добавить примеры','Add examples')}</button>}
@@ -71,6 +71,7 @@ export function ServerStatusPanel({lang='ru',savedServers,onSaveServers,notify}:
       </div>
      </div>
      <div className="server-ping-btns">
+      {onJoin&&<button type="button" className="button" disabled={!canJoin} title={canJoin?t('Запустить выбранную сборку и сразу зайти на сервер','Launch selected instance and connect to server'):t('Выберите установленную сборку','Select an installed instance first')} onClick={()=>onJoin(addr)}><Icon name="play" size={13}/>{t('Войти','Join')}</button>}
       <button type="button" className="icon-button" title={t('Скопировать адрес','Copy address')} aria-label={`Copy ${addr}`} onClick={()=>{void navigator.clipboard.writeText(addr).then(()=>notify(t(`Адрес ${addr} скопирован`,`Copied ${addr}`))).catch(()=>{})}}><Icon name="external" size={14}/></button>
       <button type="button" className="icon-button" title={t('Удалить сервер','Remove server')} aria-label={`Remove ${addr}`} onClick={()=>removeServer(addr)}><Icon name="close" size={14}/></button>
      </div>

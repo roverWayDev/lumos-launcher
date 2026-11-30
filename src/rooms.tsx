@@ -2,6 +2,7 @@ import {useEffect,useState} from 'react';
 import type {SupabaseClient} from '@supabase/supabase-js';
 import {api,desktop,type Instance} from './api';
 import {cloudError,type CloudProfile} from './cloud';
+import {useI18n} from './i18n';
 import {Icon} from './icons';
 import {AsciiScene} from './ui/ascii/AsciiScene';
 
@@ -17,13 +18,14 @@ function makeCode(){
 }
 
 export function RoomsPanel({client,uid,instances,selected,onImportShareLink,notify}:{client:SupabaseClient;uid:string;instances:Instance[];selected?:Instance;onImportShareLink:(link:string)=>void;notify:(m:string,e?:boolean)=>void}){
+ const {t}=useI18n();
  const [rooms,setRooms]=useState<Room[]>([]);
  const [active,setActive]=useState<Room|null>(null);
  const [members,setMembers]=useState<RoomMember[]>([]);
  const [profiles,setProfiles]=useState<Record<string,CloudProfile>>({});
  const [joinCode,setJoinCode]=useState('');
  const [instanceId,setInstanceId]=useState(selected?.id||instances[0]?.id||'');
- const [title,setTitle]=useState(selected?`Мир · ${selected.name}`:'Совместный мир');
+ const [title,setTitle]=useState(selected?`${t('Мир','World')} · ${selected.name}`:t('Совместный мир','Co-op world'));
  const [address,setAddress]=useState('');
  const [attachPack,setAttachPack]=useState(true);
  const [lan,setLan]=useState<LanInfo|null>(null);
@@ -78,14 +80,14 @@ export function RoomsPanel({client,uid,instances,selected,onImportShareLink,noti
    const res=await api<LanInfo>('detect_lan_worlds');
    setLan(res);
    if(res.worlds[0]&&!address.trim()){setAddress(res.worlds[0].address)}
-   if(!res.worlds.length)notify(`Локальный IP: ${res.localIp}. Откройте мир для сети (Open to LAN) в Minecraft, чтобы подставить порт автоматически.`);
+   if(!res.worlds.length)notify(t(`Локальный IP: ${res.localIp}. Откройте мир для сети (Open to LAN) в Minecraft, чтобы подставить порт автоматически.`,`Local IP: ${res.localIp}. Open a world to LAN in Minecraft to auto-fill its port.`));
   }catch(e){setError(String(e))}
   finally{setBusy('')}
  };
 
  const createRoom=async()=>{
   const inst=instances.find(i=>i.id===instanceId);
-  if(!inst){setError('Сначала создайте сборку Minecraft.');return}
+  if(!inst){setError(t('Сначала создайте сборку Minecraft.','Create a Minecraft instance first.'));return}
   setBusy('create');setError('');
   try{
    let shareLink='';
@@ -100,7 +102,7 @@ export function RoomsPanel({client,uid,instances,selected,onImportShareLink,noti
    const room=data as Room;
    await client.from('lumos_room_members').upsert({room_id:room.id,user_id:uid});
    setActive(room);
-   notify(`Комната ${room.code} создана`);
+   notify(t(`Комната ${room.code} создана`,`Room ${room.code} created`));
    await loadRooms();
   }catch(e){setError(cloudError(e))}
   finally{setBusy('')}
@@ -113,12 +115,12 @@ export function RoomsPanel({client,uid,instances,selected,onImportShareLink,noti
   try{
    const {data,error}=await client.from('lumos_rooms').select('*').eq('code',code).eq('is_open',true).maybeSingle();
    if(error)throw error;
-   if(!data){setError('Комната с таким кодом не найдена или уже закрыта.');return}
+   if(!data){setError(t('Комната с таким кодом не найдена или уже закрыта.','Room not found or already closed.'));return}
    const room=data as Room;
    const {error:memErr}=await client.from('lumos_room_members').upsert({room_id:room.id,user_id:uid});
    if(memErr)throw memErr;
    setActive(room);setJoinCode('');
-   notify(`Вы вошли в комнату ${room.code}`);
+   notify(t(`Вы вошли в комнату ${room.code}`,`Joined room ${room.code}`));
   }catch(e){setError(cloudError(e))}
   finally{setBusy('')}
  };
@@ -129,10 +131,10 @@ export function RoomsPanel({client,uid,instances,selected,onImportShareLink,noti
   try{
    if(active.host_id===uid){
     await client.from('lumos_rooms').update({is_open:false}).eq('id',active.id);
-    notify('Комната закрыта');
+    notify(t('Комната закрыта','Room closed'));
    }else{
     await client.from('lumos_room_members').delete().eq('room_id',active.id).eq('user_id',uid);
-    notify('Вы вышли из комнаты');
+    notify(t('Вы вышли из комнаты','Left the room'));
    }
    setActive(null);setMembers([]);await loadRooms();
   }catch(e){setError(cloudError(e))}
@@ -143,17 +145,17 @@ export function RoomsPanel({client,uid,instances,selected,onImportShareLink,noti
   <div className="rooms-grid">
    <div className="room-card">
     <div className="room-card-head">
-     <div><h2>Войти по коду</h2><p className="muted">Введите код комнаты от друга — увидите версию, адрес подключения и состав сборки.</p></div>
+     <div><h2>{t('Войти по коду','Join by code')}</h2><p className="muted">{t('Введите код комнаты от друга — увидите версию, адрес подключения и состав сборки.','Enter a friend’s room code to see its Minecraft version, server address, and modpack link.')}</p></div>
      <span className="room-beacon" aria-hidden="true"><AsciiScene scene="comet" cols={18} rows={3} cell={6}/></span>
     </div>
     <form className="room-join-form" onSubmit={e=>{e.preventDefault();void joinByCode(joinCode)}}>
-     <input value={joinCode} onChange={e=>setJoinCode(e.target.value.toUpperCase())} placeholder="Код, например LUMO7A" maxLength={10} required/>
-     <button className="button primary" type="submit" disabled={!!busy||!joinCode.trim()}>{busy==='join'?'Входим…':'Войти в комнату'}</button>
+     <input value={joinCode} onChange={e=>setJoinCode(e.target.value.toUpperCase())} placeholder={t('Код, например LUMO7A','Code, e.g. LUMO7A')} maxLength={10} required/>
+     <button className="button primary" type="submit" disabled={!!busy||!joinCode.trim()}>{busy==='join'?t('Входим…','Joining…'):t('Войти в комнату','Join room')}</button>
     </form>
     {rooms.length>0&&<div className="room-list">
-     <h3>Открытые комнаты · {rooms.length}</h3>
+     <h3>{t('Открытые комнаты','Open rooms')} · {rooms.length}</h3>
      {rooms.map(r=><button type="button" key={r.id} className={`room-row ${active?.id===r.id?'active':''}`} onClick={()=>void joinByCode(r.code)}>
-      <div><strong>{r.title}</strong><small>{profiles[r.host_id]?.username||'Хост'} · Minecraft {r.mc_version} ({r.loader})</small></div>
+      <div><strong>{r.title}</strong><small>{profiles[r.host_id]?.username||t('Хост','Host')} · Minecraft {r.mc_version} ({r.loader})</small></div>
       <code>{r.code}</code>
      </button>)}
     </div>}
@@ -161,46 +163,46 @@ export function RoomsPanel({client,uid,instances,selected,onImportShareLink,noti
 
    <div className="room-card">
     <div className="room-card-head">
-     <div><h2>Создать комнату</h2><p className="muted">Поделитесь кодом и адресом (LAN / Radmin / ZeroTier / сервер), чтобы друзья зашли в один клик.</p></div>
+     <div><h2>{t('Создать комнату','Create room')}</h2><p className="muted">{t('Поделитесь кодом и адресом (LAN / Radmin / ZeroTier / сервер), чтобы друзья зашли в один клик.','Share a room code and address (LAN / Radmin / ZeroTier / server) so friends can join fast.')}</p></div>
      <span className="room-beacon" aria-hidden="true"><AsciiScene scene="lantern" cols={12} rows={5} cell={6}/></span>
     </div>
     <form className="room-create-form" onSubmit={e=>{e.preventDefault();void createRoom()}}>
-     <label className="field">Сборка<select value={instanceId} onChange={e=>{const id=e.target.value;setInstanceId(id);const found=instances.find(i=>i.id===id);if(found)setTitle(`Мир · ${found.name}`)}}>
-      {instances.length?instances.map(i=><option key={i.id} value={i.id}>{i.name} · {i.version} ({i.loader})</option>):<option value="">Нет сборок</option>}
+     <label className="field">{t('Сборка','Instance')}<select value={instanceId} onChange={e=>{const id=e.target.value;setInstanceId(id);const found=instances.find(i=>i.id===id);if(found)setTitle(`${t('Мир','World')} · ${found.name}`)}}>
+      {instances.length?instances.map(i=><option key={i.id} value={i.id}>{i.name} · {i.version} ({i.loader})</option>):<option value="">{t('Нет сборок','No instances')}</option>}
      </select></label>
-     <label className="field">Название комнаты<input value={title} onChange={e=>setTitle(e.target.value)} maxLength={80} required/></label>
+     <label className="field">{t('Название комнаты','Room title')}<input value={title} onChange={e=>setTitle(e.target.value)} maxLength={80} required/></label>
      <div className="room-address-row">
-      <label className="field">Адрес / IP:порт (опционально)<input value={address} onChange={e=>setAddress(e.target.value)} maxLength={160} placeholder={lan?.localIp?`${lan.localIp}:25565`:'Например, 26.14.88.10:51234'}/></label>
-      {desktop&&<button type="button" className="button" disabled={!!busy} onClick={()=>void scanLan()}>{busy==='lan'?'Ищем…':'Найти LAN-мир'}</button>}
+      <label className="field">{t('Адрес / IP:порт (опционально)','Address / IP:port (optional)')}<input value={address} onChange={e=>setAddress(e.target.value)} maxLength={160} placeholder={lan?.localIp?`${lan.localIp}:25565`:t('Например, 26.14.88.10:51234','e.g. 26.14.88.10:51234')}/></label>
+      {desktop&&<button type="button" className="button" disabled={!!busy} onClick={()=>void scanLan()}>{busy==='lan'?t('Ищем…','Scanning…'):t('Найти LAN-мир','Detect LAN world')}</button>}
      </div>
-     {lan&&lan.worlds.length>0&&<div className="lan-detected">{lan.worlds.map(w=><button type="button" key={w.port} className="text-button" onClick={()=>setAddress(w.address)}>Подставить: {w.motd} ({w.address})</button>)}</div>}
-     <label className="checkbox-field"><input type="checkbox" checked={attachPack} onChange={e=>setAttachPack(e.target.checked)}/>Приложить ссылку на моды сборки (lumos://pack/…)</label>
-     <button className="button primary" type="submit" disabled={!!busy||!instances.length}><Icon name="plus" size={17}/>{busy==='create'?'Создаём…':'Открыть комнату'}</button>
+     {lan&&lan.worlds.length>0&&<div className="lan-detected">{lan.worlds.map(w=><button type="button" key={w.port} className="text-button" onClick={()=>setAddress(w.address)}>{t('Подставить:','Use:')} {w.motd} ({w.address})</button>)}</div>}
+     <label className="checkbox-field"><input type="checkbox" checked={attachPack} onChange={e=>setAttachPack(e.target.checked)}/>{t('Приложить ссылку на моды сборки (lumos://pack/…)','Attach shareable modpack link (lumos://pack/…)')}</label>
+     <button className="button primary" type="submit" disabled={!!busy||!instances.length}><Icon name="plus" size={17}/>{busy==='create'?t('Создаём…','Creating…'):t('Открыть комнату','Open room')}</button>
     </form>
    </div>
   </div>
 
-  {active&&<section className="room-active-card" aria-label="Текущая комната">
+  {active&&<section className="room-active-card" aria-label={t('Текущая комната','Active room')}>
    <header>
     <div>
      <span className="room-code-pill">{active.code}</span>
      <h3>{active.title}</h3>
-     <small>Minecraft {active.mc_version} · {active.loader} · Хост: {profiles[active.host_id]?.username||'Игрок'}</small>
+     <small>Minecraft {active.mc_version} · {active.loader} · {t('Хост:','Host:')} {profiles[active.host_id]?.username||t('Игрок','Player')}</small>
     </div>
     <div className="heading-actions">
-     <button type="button" className="button" onClick={()=>{void navigator.clipboard.writeText(active.code).then(()=>notify('Код комнаты скопирован')).catch(()=>{})}}>Скопировать код</button>
-     <button type="button" className="button danger subtle" disabled={!!busy} onClick={()=>void closeOrLeave()}>{active.host_id===uid?'Закрыть комнату':'Выйти'}</button>
+     <button type="button" className="button" onClick={()=>{void navigator.clipboard.writeText(active.code).then(()=>notify(t('Код комнаты скопирован','Room code copied'))).catch(()=>{})}}>{t('Скопировать код','Copy code')}</button>
+     <button type="button" className="button danger subtle" disabled={!!busy} onClick={()=>void closeOrLeave()}>{active.host_id===uid?t('Закрыть комнату','Close room'):t('Выйти','Leave')}</button>
     </div>
    </header>
    <div className="room-details-grid">
     <div>
-     <h4>Подключение</h4>
-     {active.address?<div className="room-address-copy"><code>{active.address}</code><button type="button" className="button" onClick={()=>{void navigator.clipboard.writeText(active.address).then(()=>notify('Адрес скопирован для «Прямого подключения» в Minecraft')).catch(()=>{})}}>Скопировать IP</button></div>:<p className="muted">Хост ещё не указал IP/порт. Уточните адрес в переписке.</p>}
-     {active.share_link&&<button type="button" className="button primary" onClick={()=>onImportShareLink(active.share_link)}><Icon name="download" size={16}/>Установить сборку комнаты</button>}
+     <h4>{t('Подключение','Connection')}</h4>
+     {active.address?<div className="room-address-copy"><code>{active.address}</code><button type="button" className="button" onClick={()=>{void navigator.clipboard.writeText(active.address).then(()=>notify(t('Адрес скопирован для «Прямого подключения» в Minecraft','Address copied for Direct Connect in Minecraft'))).catch(()=>{})}}>{t('Скопировать IP','Copy IP')}</button></div>:<p className="muted">{t('Хост ещё не указал IP/порт. Уточните адрес в переписке.','Host has not entered an IP/port yet. Ask in chat.')}</p>}
+     {active.share_link&&<button type="button" className="button primary" onClick={()=>onImportShareLink(active.share_link)}><Icon name="download" size={16}/>{t('Установить сборку комнаты','Install room modpack')}</button>}
     </div>
     <div>
-     <h4>Участники · {members.length}</h4>
-     <ul className="room-members">{members.map(m=><li key={m.user_id}><span>{profiles[m.user_id]?.username||'Игрок'}</span>{m.user_id===active.host_id&&<small>хост</small>}</li>)}</ul>
+     <h4>{t('Участники','Members')} · {members.length}</h4>
+     <ul className="room-members">{members.map(m=><li key={m.user_id}><span>{profiles[m.user_id]?.username||t('Игрок','Player')}</span>{m.user_id===active.host_id&&<small>{t('хост','host')}</small>}</li>)}</ul>
     </div>
    </div>
   </section>}

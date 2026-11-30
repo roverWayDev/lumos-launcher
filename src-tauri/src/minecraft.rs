@@ -228,7 +228,20 @@ pub async fn check_instance_java(app:tauri::AppHandle,id:String)->Result<Value>{
         Ok(json!({"ok":true,"configuredPath":"","detectedMajor":auto_match.as_ref().and_then(|p|java_major(p)),"requiredMajor":required,"warning":Value::Null}))
     }).await.map_err(err)?
 }
-#[tauri::command]pub async fn launch_instance(app:tauri::AppHandle,id:String,profile_id:String)->Result<()> {
+fn server_join_args(mc_version:&str,raw:&str)->Result<Vec<String>>{
+ let clean=raw.trim();
+ if clean.is_empty(){return Ok(Vec::new());}
+ let (host,port)=crate::servers::parse_host_port(clean).ok_or("Некорректный адрес сервера")?;
+ let mut parts=mc_version.split('.').filter_map(|p|p.parse::<u64>().ok());
+ let major=parts.next().unwrap_or(1);
+ let minor=parts.next().unwrap_or(0);
+ if major>=2||(major==1&&minor>=20){
+  Ok(vec!["--quickPlayMultiplayer".into(),format!("{host}:{port}")])
+ }else{
+  Ok(vec!["--server".into(),host,"--port".into(),port.to_string()])
+ }
+}
+#[tauri::command]pub async fn launch_instance(app:tauri::AppHandle,id:String,profile_id:String,server_address:Option<String>)->Result<()> {
     let s=app.state::<Store>();let _busy=Busy::acquire(&s)?;if s.running.lock().map_err(err)?.contains(&id){return Err("Minecraft этой сборки уже запущен".into());}let instance=s.instance(&id)?;if !instance.installed{return Err("Сначала установите файлы сборки".into());}
     let identity=crate::microsoft_auth::ensure_launch_identity(&s,&profile_id).await?;
     let folder=s.folder(&id)?;let meta:Value=serde_json::from_slice(&std::fs::read(folder.join("version.json")).map_err(err)?).map_err(err)?;
@@ -273,6 +286,9 @@ pub async fn check_instance_java(app:tauri::AppHandle,id:String)->Result<Value>{
     if jvm.is_empty(){arguments.extend([format!("-Djava.library.path={}",folder.join("natives").display()),"-cp".into(),cp.join(";")]);}else{arguments.extend(jvm);}
     arguments.push(string(&meta["mainClass"])?.into());
     if let Some(legacy)=meta["minecraftArguments"].as_str(){arguments.extend(legacy.split_whitespace().map(|a|expand(a,&vars)));}else{arguments.extend(args(&meta["arguments"]["game"],&vars));}
+    if let Some(addr)=server_address.as_deref().filter(|s|!s.trim().is_empty()){
+        arguments.extend(server_join_args(&instance.version,addr)?);
+    }
     if arguments.iter().any(|a|a.contains("${")){return Err("Эта версия требует пока неподдерживаемых аргументов запуска".into());}
     let sig=format!("{}:{}",instance.version,instance.loader);
     if let Some(prev)=s.setting(&format!("lastLaunchedSignature:{id}")){
@@ -344,4 +360,4 @@ pub async fn check_instance_java(app:tauri::AppHandle,id:String)->Result<Value>{
     }
     Ok(json!({"issues":issues,"scope":"Проверены метаданные, client.jar, библиотеки и их контрольные суммы SHA-1."}))
 }
-#[cfg(test)]mod tests{use super::*;#[test]fn platform_rules(){assert!(allowed(&json!({})));assert!(!allowed(&json!({"rules":[{"action":"allow","os":{"name":"linux"}}]})));assert!(allowed(&json!({"rules":[{"action":"allow","os":{"name":"windows"}}]})));}#[test]fn maven_coordinates(){assert_eq!(maven_path("net.fabricmc:fabric-loader:0.16.9").unwrap(),"net/fabricmc/fabric-loader/0.16.9/fabric-loader-0.16.9.jar");assert!(maven_path("bad").is_err());}}
+#[cfg(test)]mod tests{use super::*;#[test]fn platform_rules(){assert!(allowed(&json!({})));assert!(!allowed(&json!({"rules":[{"action":"allow","os":{"name":"linux"}}]})));assert!(allowed(&json!({"rules":[{"action":"allow","os":{"name":"windows"}}]})));}#[test]fn maven_coordinates(){assert_eq!(maven_path("net.fabricmc:fabric-loader:0.16.9").unwrap(),"net/fabricmc/fabric-loader/0.16.9/fabric-loader-0.16.9.jar");assert!(maven_path("bad").is_err());}#[test]fn builds_server_join_args_for_modern_and_legacy_mc(){assert_eq!(server_join_args("1.21.4","mc.hypixel.net").unwrap(),vec!["--quickPlayMultiplayer","mc.hypixel.net:25565"]);assert_eq!(server_join_args("1.19.4","play.example.org:25575").unwrap(),vec!["--server","play.example.org","--port","25575"]);}}

@@ -1,9 +1,11 @@
 import {useEffect,useState} from 'react';
 import type {Session,SupabaseClient} from '@supabase/supabase-js';
+import {useI18n} from './i18n';
 import {Icon} from './icons';
 import {cloudError,getCloud,isNetworkError,type CloudProfile,cloudConfig,validateCloud} from './cloud';
 
 export function CloudAccount({settings,onSignedIn}:{settings:Record<string,string>;onSignedIn?:(username:string)=>void}){
+ const {t}=useI18n();
  const [client,setClient]=useState<SupabaseClient|null>(null);
  const [session,setSession]=useState<Session|null>(null);
  const [profile,setProfile]=useState<CloudProfile|null>(null);
@@ -59,21 +61,21 @@ export function CloudAccount({settings,onSignedIn}:{settings:Record<string,strin
     const {data,error}=await client.auth.signUp({email:email.trim(),password,options:{data:{username:username.trim()}}});
     if(error)throw error;
     setPassword('');
-    setNotice(data.session?'Аккаунт создан.':'Письмо отправлено. Подтвердите почту, затем вернитесь и войдите в Lumos.');
+    setNotice(data.session?t('Аккаунт создан.','Account created.'):t('Письмо отправлено. Подтвердите почту, затем вернитесь и войдите в Lumos.','Confirmation email sent. Verify your email, then return to sign in.'));
     if(!data.session)setMode('login');
    }else if(mode==='forgot'){
     if(!recoverySent){
      const {error}=await client.auth.resetPasswordForEmail(email.trim());
      if(error)throw error;
      setRecoverySent(true);
-     setNotice('Письмо восстановления отправлено на указанную почту. Если в письме есть одноразовый код — введите его ниже вместе с новым паролем.');
+     setNotice(t('Письмо восстановления отправлено на указанную почту. Если в письме есть одноразовый код — введите его ниже вместе с новым паролем.','Password reset email sent. Enter the one-time code from the email below along with your new password.'));
     }else{
      const {error:verifyErr}=await client.auth.verifyOtp({email:email.trim(),token:recoveryToken.trim(),type:'recovery'});
      if(verifyErr)throw verifyErr;
      const {error:updErr}=await client.auth.updateUser({password:newPassword});
      if(updErr)throw updErr;
      setRecoveryToken('');setNewPassword('');setRecoverySent(false);setMode('login');
-     setNotice('Пароль обновлён. Вы вошли в аккаунт Lumos.');
+     setNotice(t('Пароль обновлён. Вы вошли в аккаунт Lumos.','Password updated. You are signed in to Lumos.'));
     }
    }else{
     const {error}=await client.auth.signInWithPassword({email:email.trim(),password});
@@ -84,56 +86,56 @@ export function CloudAccount({settings,onSignedIn}:{settings:Record<string,strin
   finally{setBusy(false)}
  };
 
- if(loading)return <div className="account-loading" role="status"><span className="spinner"/>Проверяем вход…</div>;
+ if(loading)return <div className="account-loading" role="status"><span className="spinner"/>{t('Проверяем вход…','Checking session…')}</div>;
 
  return <section className="cloud-account">
   {session?<>
    <div className="signed-in-profile">
     <span className="account-avatar">{(profile?.username||'L')[0]}</span>
     <div>
-     <strong>{profile?.username||'Аккаунт Lumos'}</strong>
+     <strong>{profile?.username||t('Аккаунт Lumos','Lumos Account')}</strong>
      <p>{session.user.email}</p>
-     <small>Друзья, переписка и общий скин</small>
+     <small>{t('Друзья, переписка и общий скин','Friends, chat, and synced skin')}</small>
     </div>
    </div>
-   <button className="button" disabled={busy} onClick={()=>{setBusy(true);void client?.auth.signOut({scope:'local'}).then(({error})=>{if(error)throw error}).catch(e=>setError(cloudError(e))).finally(()=>setBusy(false))}}>Выйти из аккаунта</button>
+   <button className="button" disabled={busy} onClick={()=>{setBusy(true);void client?.auth.signOut({scope:'local'}).then(({error})=>{if(error)throw error}).catch(e=>setError(cloudError(e))).finally(()=>setBusy(false))}}>{t('Выйти из аккаунта','Sign out')}</button>
   </>:<>
    <div className="account-hero">
     <img src="/art/states/owl-welcome.webp" alt=""/>
     <div>
-     <h3>Вместе интереснее</h3>
-     <p>Аккаунт Lumos объединяет друзей, сообщения и скин. Играть офлайн можно без регистрации.</p>
+     <h3>{t('Вместе интереснее','Better together')}</h3>
+     <p>{t('Аккаунт Lumos объединяет друзей, сообщения и скин. Играть офлайн можно без регистрации.','A Lumos account connects friends, chat, and skins. Offline play needs no account.')}</p>
     </div>
    </div>
    {!client?<div className="account-service-note">
     <Icon name="clock" size={18}/>
     <div>
-     <strong>Сервер Lumos ещё не подключён</strong>
-     <p>Регистрация и переписка появятся после настройки общего проекта. Локальные профили уже доступны.</p>
+     <strong>{t('Сервер Lumos ещё не подключён','Lumos server not connected yet')}</strong>
+     <p>{t('Регистрация и переписка появятся после настройки общего проекта. Локальные профили уже доступны.','Sign-up and chat appear once a backend project is configured. Local profiles work offline right now.')}</p>
     </div>
    </div>:<>
-    <div className="account-mode" role="group" aria-label="Вход в Lumos">
-     {([['login','Войти'],['register','Создать аккаунт']] as const).map(([id,label])=><button type="button" aria-pressed={mode===id} key={id} onClick={()=>{setMode(id);setError('');setNotice('');setRecoverySent(false)}}>{label}</button>)}
+    <div className="account-mode" role="group" aria-label={t('Вход в Lumos','Lumos sign in')}>
+     {([['login',t('Войти','Sign in')],['register',t('Создать аккаунт','Create account')]] as const).map(([id,label])=><button type="button" aria-pressed={mode===id} key={id} onClick={()=>{setMode(id);setError('');setNotice('');setRecoverySent(false)}}>{label}</button>)}
     </div>
     <form className="account-form" onSubmit={e=>{e.preventDefault();void submit()}}>
-     {mode==='register'&&<label className="field">Ник Lumos<input autoComplete="username" value={username} onChange={e=>setUsername(e.target.value)} minLength={3} maxLength={16} pattern="[A-Za-z0-9_]{3,16}" required placeholder="Как вас найдут друзья"/></label>}
-     <label className="field">Почта<input type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} maxLength={254} required placeholder="you@example.com" disabled={mode==='forgot'&&recoverySent}/></label>
-     {mode!=='forgot'&&<label className="field">Пароль<input type="password" autoComplete={mode==='register'?'new-password':'current-password'} value={password} onChange={e=>setPassword(e.target.value)} minLength={8} maxLength={128} required placeholder="Не меньше 8 символов"/></label>}
+     {mode==='register'&&<label className="field">{t('Ник Lumos','Lumos username')}<input autoComplete="username" value={username} onChange={e=>setUsername(e.target.value)} minLength={3} maxLength={16} pattern="[A-Za-z0-9_]{3,16}" required placeholder={t('Как вас найдут друзья','How friends find you')}/></label>}
+     <label className="field">{t('Почта','Email')}<input type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} maxLength={254} required placeholder="you@example.com" disabled={mode==='forgot'&&recoverySent}/></label>
+     {mode!=='forgot'&&<label className="field">{t('Пароль','Password')}<input type="password" autoComplete={mode==='register'?'new-password':'current-password'} value={password} onChange={e=>setPassword(e.target.value)} minLength={8} maxLength={128} required placeholder={t('Не меньше 8 символов','At least 8 characters')}/></label>}
      {mode==='forgot'&&recoverySent&&<>
-      <label className="field">Код из письма<input value={recoveryToken} onChange={e=>setRecoveryToken(e.target.value)} minLength={6} maxLength={16} required placeholder="6–8 символов из письма" autoComplete="one-time-code"/></label>
-      <label className="field">Новый пароль<input type="password" autoComplete="new-password" value={newPassword} onChange={e=>setNewPassword(e.target.value)} minLength={8} maxLength={128} required placeholder="Не меньше 8 символов"/></label>
+      <label className="field">{t('Код из письма','Recovery code')}<input value={recoveryToken} onChange={e=>setRecoveryToken(e.target.value)} minLength={6} maxLength={16} required placeholder={t('6–8 символов из письма','6–8 chars from email')} autoComplete="one-time-code"/></label>
+      <label className="field">{t('Новый пароль','New password')}<input type="password" autoComplete="new-password" value={newPassword} onChange={e=>setNewPassword(e.target.value)} minLength={8} maxLength={128} required placeholder={t('Не меньше 8 символов','At least 8 characters')}/></label>
      </>}
      <button className="button primary" type="submit" disabled={busy}>
-      {busy?<><span className="spinner"/>Подождите…</>:mode==='register'?'Создать аккаунт Lumos':mode==='forgot'?(recoverySent?'Подтвердить и сменить пароль':'Отправить письмо для сброса'):'Войти в Lumos'}
+      {busy?<><span className="spinner"/>{t('Подождите…','Please wait…')}</>:mode==='register'?t('Создать аккаунт Lumos','Create Lumos Account'):mode==='forgot'?(recoverySent?t('Подтвердить и сменить пароль','Confirm & reset password'):t('Отправить письмо для сброса','Send reset email')):t('Войти в Lumos','Sign in to Lumos')}
       <Icon name="arrow" size={17}/>
      </button>
     </form>
     <div className="account-secondary-actions">
-     {mode==='login'&&<button type="button" className="text-button" onClick={()=>{setMode('forgot');setRecoverySent(false);setError('');setNotice('')}}>Забыли пароль?</button>}
-     {mode==='forgot'&&<button type="button" className="text-button" onClick={()=>{setMode('login');setRecoverySent(false);setError('');setNotice('')}}>Вернуться ко входу</button>}
-     {mode==='forgot'&&recoverySent&&<button type="button" className="text-button" onClick={()=>{setRecoverySent(false);setError('');setNotice('')}}>Указать другую почту</button>}
+     {mode==='login'&&<button type="button" className="text-button" onClick={()=>{setMode('forgot');setRecoverySent(false);setError('');setNotice('')}}>{t('Забыли пароль?','Forgot password?')}</button>}
+     {mode==='forgot'&&<button type="button" className="text-button" onClick={()=>{setMode('login');setRecoverySent(false);setError('');setNotice('')}}>{t('Вернуться ко входу','Back to sign in')}</button>}
+     {mode==='forgot'&&recoverySent&&<button type="button" className="text-button" onClick={()=>{setRecoverySent(false);setError('');setNotice('')}}>{t('Указать другую почту','Use a different email')}</button>}
     </div>
-    <p className="form-hint">Сессия сохраняется в зашифрованном хранилище Windows. Аккаунт Lumos не заменяет лицензию Minecraft.</p>
+    <p className="form-hint">{t('Сессия сохраняется в зашифрованном хранилище Windows. Аккаунт Lumos не заменяет лицензию Minecraft.','Session stays in encrypted Windows storage. A Lumos account does not replace a Minecraft license.')}</p>
    </>}
   </>}
   {notice&&<p className="account-notice" role="status">{notice}</p>}
@@ -160,12 +162,13 @@ export function CloudPresence({settings,activity}:{settings:Record<string,string
 }
 
 export function ServerSetup({settings,save}:{settings:Record<string,string>;save:(key:string,value:string)=>Promise<void>}){
+ const {t}=useI18n();
  const config=cloudConfig(settings),[url,setUrl]=useState(config.url),[key,setKey]=useState(config.key),[error,setError]=useState(''),[busy,setBusy]=useState(false);
  return <form className="server-setup" onSubmit={e=>{e.preventDefault();setError('');try{validateCloud(url,key);setBusy(true);void save('socialUrl',new URL(url).origin).then(()=>save('socialKey',key.trim())).catch(e=>setError(cloudError(e))).finally(()=>setBusy(false))}catch(e){setError(cloudError(e))}}}>
-  <p>Подготовьте проект миграцией Lumos, затем укажите его публичное подключение. Пароль PostgreSQL и service_role здесь не используются.</p>
-  <label className="field">URL проекта<input type="url" value={url} onChange={e=>setUrl(e.target.value)} required placeholder="https://project.supabase.co"/></label>
-  <label className="field">Публичный publishable / anon key<input value={key} onChange={e=>setKey(e.target.value)} required maxLength={2048} autoComplete="off"/></label>
+  <p>{t('Подготовьте проект миграцией Lumos, затем укажите его публичное подключение. Пароль PostgreSQL и service_role здесь не используются.','Initialize your project with the Lumos migration, then enter its public connection info. Postgres passwords and service_role keys are never used here.')}</p>
+  <label className="field">{t('URL проекта','Project URL')}<input type="url" value={url} onChange={e=>setUrl(e.target.value)} required placeholder="https://project.supabase.co"/></label>
+  <label className="field">{t('Публичный publishable / anon key','Public publishable / anon key')}<input value={key} onChange={e=>setKey(e.target.value)} required maxLength={2048} autoComplete="off"/></label>
   {error&&<p className="inline-error" role="alert">{error}</p>}
-  <button className="button" type="submit" disabled={busy}>Сохранить подключение</button>
+  <button className="button" type="submit" disabled={busy}>{t('Сохранить подключение','Save connection')}</button>
  </form>;
 }
