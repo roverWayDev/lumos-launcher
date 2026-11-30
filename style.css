@@ -145,7 +145,9 @@ html[data-theme=light]{--sage:#4f6b49}
 /* Liquid Glass surfaces & legal pages */
 :root{--glass-bg:linear-gradient(160deg,color-mix(in srgb,var(--ink) 8%,transparent),color-mix(in srgb,var(--bg) 68%,transparent));--glass-line:color-mix(in srgb,var(--ink) 16%,transparent);--glass-shine:inset 0 1px 0 color-mix(in srgb,var(--ink) 18%,transparent),0 24px 64px -20px #00000070}
 .header{backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--ink) 8%,transparent)}
-.hero-stat-pill,.quick-benefits div,.discover-card,.template-detail,.release-panel,.care,.steps-grid li,.status-columns article,.sysreq-card,.legal-card,dialog{background:var(--glass-bg);border-color:var(--glass-line);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);box-shadow:var(--glass-shine)}
+.hero-stat-pill,.discover-card,.template-detail,.release-panel,.care,.steps-grid li,.status-columns article,.sysreq-card,.legal-card,dialog{background:var(--glass-bg);border-color:var(--glass-line);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);box-shadow:var(--glass-shine)}
+.quick-benefits{background:linear-gradient(155deg,color-mix(in srgb,var(--ink) 10%,transparent),color-mix(in srgb,var(--bg) 52%,transparent))!important;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent)!important;backdrop-filter:blur(28px) saturate(185%)!important;-webkit-backdrop-filter:blur(28px) saturate(185%)!important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 22%,transparent),0 24px 64px -18px rgba(0,0,0,.72)!important}
+.quick-benefits div{background:transparent!important;border-top:0!important;border-bottom:0!important;border-left:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0!important}
 .hero-product{background:linear-gradient(165deg,color-mix(in srgb,var(--ink) 10%,transparent),color-mix(in srgb,var(--bg) 62%,transparent));border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:18px;padding:10px;backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 20%,transparent),0 36px 90px #00000066}
 .launcher-specs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
 .launcher-spec-card{padding:22px;border-radius:18px;border:1px solid var(--glass-line);background:var(--glass-bg);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);box-shadow:var(--glass-shine);transition:transform .25s ease,border-color .25s ease}
@@ -192,3 +194,16 @@ html[data-theme=light] .button.boosty-cta{color:#7c2d12!important;background:lin
 .status-columns li:last-child{border-bottom:0!important}
 @media(max-width:900px){.header{gap:12px!important;padding-inline:18px!important}.header nav{gap:14px!important}.account-open,.site-lang-toggle,.theme-toggle{padding:7px 11px!important;font-size:12px!important}}
 @media(max-width:700px){.header{top:8px!important;height:62px!important;padding-inline:14px!important}.status-columns article{padding:22px!important}}
+
+/* True Liquid Glass ambient light orbs behind glass sections & smooth animations */
+main{position:relative;isolation:isolate;overflow-x:clip}
+.product,.walkthrough,.discover,.launcher-specs,.release-panel,.care{position:relative}
+.product::before,.discover::before,.launcher-specs::before,.release-panel::before{content:'';position:absolute;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(72px);opacity:.52;animation:glass-orb-float 14s ease-in-out infinite alternate}
+.product::before{width:460px;height:320px;left:-80px;top:40px;background:radial-gradient(circle,rgba(157,217,184,.28),transparent 70%)}
+.discover::before{width:520px;height:340px;right:-60px;top:60px;background:radial-gradient(circle,rgba(94,234,212,.22),transparent 70%);animation-delay:-4s}
+.launcher-specs::before{width:480px;height:300px;left:22%;top:20px;background:radial-gradient(circle,rgba(147,197,253,.20),transparent 70%);animation-delay:-7s}
+.release-panel::before{width:420px;height:260px;right:6%;top:-20px;background:radial-gradient(circle,rgba(157,217,184,.28),transparent 70%);animation-delay:-2s}
+.walk-grid img,.compare-frame,.checksum-card,.launcher-frame{border-radius:24px!important}
+.launcher-spec-card,.discover-card,.release-panel,.care,.status-columns article,.template-detail,.steps-grid li{transition:transform .32s cubic-bezier(.2,.8,.2,1),border-color .32s ease,box-shadow .32s ease!important}
+.launcher-spec-card:hover,.discover-card:hover,.status-columns article:hover,.steps-grid li:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--ink) 32%,transparent)!important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 26%,transparent),0 28px 70px -16px rgba(0,0,0,.78)!important}
+@keyframes glass-orb-float{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(24px,-18px,0) scale(1.08)}}
