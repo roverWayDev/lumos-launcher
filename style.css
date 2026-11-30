@@ -136,10 +136,33 @@ html[data-theme=light]{--sage:#4f6b49}
 .template-detail-top code{padding:3px 9px;border-radius:99px;border:1px solid color-mix(in srgb,var(--sage) 45%,transparent);color:var(--sage);font-size:12px}
 .template-mods{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
 .template-mods span{padding:4px 10px;border-radius:8px;background:var(--soft);border:1px solid var(--line);font-size:12px;color:var(--ink)}
-.checksum-card{margin-top:20px;display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 75%,transparent);max-width:100%}
-.checksum-card small{color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.04em}
-.checksum-card code{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--ink);overflow-wrap:anywhere}
-.copy-hash-btn{padding:6px 11px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:12px;font-weight:600;transition:border-color 150ms,background 150ms}
-.copy-hash-btn:hover{border-color:var(--ink)}
+.checksum-card{margin-top:20px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);background:linear-gradient(155deg,color-mix(in srgb,var(--ink) 9%,transparent),color-mix(in srgb,var(--bg) 72%,transparent));backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 14%,transparent);max-width:100%}
+.checksum-card small{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.06em;white-space:nowrap}
+.checksum-card code{font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.45;color:var(--ink);word-break:break-all;min-width:0}
+.copy-hash-btn{padding:7px 13px;border-radius:9px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink);font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;transition:border-color 150ms,background 150ms}
+.copy-hash-btn:hover{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 16%,transparent)}
+
+/* Liquid Glass surfaces & legal pages */
+:root{--glass-bg:linear-gradient(160deg,color-mix(in srgb,var(--ink) 8%,transparent),color-mix(in srgb,var(--bg) 68%,transparent));--glass-line:color-mix(in srgb,var(--ink) 16%,transparent);--glass-shine:inset 0 1px 0 color-mix(in srgb,var(--ink) 18%,transparent),0 24px 64px -20px #00000070}
+.header{backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--ink) 8%,transparent)}
+.hero-stat-pill,.quick-benefits div,.discover-card,.template-detail,.release-panel,.care,.steps-grid li,.status-columns article,.sysreq-card,.legal-card,dialog{background:var(--glass-bg);border-color:var(--glass-line);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);box-shadow:var(--glass-shine)}
+.hero-product{background:linear-gradient(165deg,color-mix(in srgb,var(--ink) 10%,transparent),color-mix(in srgb,var(--bg) 62%,transparent));border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:18px;padding:10px;backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 20%,transparent),0 36px 90px #00000066}
+.launcher-specs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.launcher-spec-card{padding:22px;border-radius:18px;border:1px solid var(--glass-line);background:var(--glass-bg);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);box-shadow:var(--glass-shine);transition:transform .25s ease,border-color .25s ease}
+.launcher-spec-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
+.launcher-spec-card strong{display:block;font-size:26px;letter-spacing:-.02em;margin-bottom:6px;color:var(--ink)}
+.launcher-spec-card span{display:block;font-size:13px;font-weight:600;color:var(--sage);margin-bottom:6px}
+.launcher-spec-card p{margin:0;font-size:13px;line-height:1.55;color:var(--muted)}
+.footer-legal{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:6px 0}
+.footer-legal a,.legal-links-inline a{color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.footer-legal a:hover,.legal-links-inline a:hover{color:var(--ink)}
+.legal-links-inline{margin-top:8px;font-size:12px;color:var(--muted);line-height:1.5}
+.glass-doc{max-width:860px;margin:56px auto 96px;padding:0 24px}
+.glass-doc h1{font-size:clamp(30px,4.6vw,44px);margin:10px 0 12px;letter-spacing:-.03em}
+.legal-card{border:1px solid var(--glass-line);border-radius:22px;padding:28px;margin-top:22px}
+.legal-card h2{font-size:20px;margin:0 0 10px}
+.legal-card p,.legal-card li{color:var(--muted);line-height:1.7;font-size:15px}
+.legal-card ul{margin:10px 0 0;padding-left:20px}
+@media(max-width:980px){.launcher-specs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:850px){.templates-showcase{grid-template-columns:1fr}}
-@media(max-width:700px){.header{gap:10px}.site-lang-toggle{padding:7px 9px}}
+@media(max-width:700px){.header{gap:10px}.site-lang-toggle{padding:7px 9px}.checksum-card{grid-template-columns:minmax(0,1fr);align-items:start}.launcher-specs-grid{grid-template-columns:1fr}}
