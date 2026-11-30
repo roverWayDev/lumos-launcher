@@ -22,6 +22,7 @@ export function CloudAccount({settings,onSignedIn}:{settings:Record<string,strin
  const [notice,setNotice]=useState('');
  const [loading,setLoading]=useState(true);
  const [legalTab,setLegalTab]=useState<'terms'|'privacy'|null>(null);
+ const [agreed,setAgreed]=useState(false);
 
  useEffect(()=>{
   let active=true,unsubscribe:(()=>void)|undefined;
@@ -127,7 +128,8 @@ export function CloudAccount({settings,onSignedIn}:{settings:Record<string,strin
       <label className="field">{t('Код из письма','Recovery code')}<input value={recoveryToken} onChange={e=>setRecoveryToken(e.target.value)} minLength={6} maxLength={16} required placeholder={t('6–8 символов из письма','6–8 chars from email')} autoComplete="one-time-code"/></label>
       <label className="field">{t('Новый пароль','New password')}<input type="password" autoComplete="new-password" value={newPassword} onChange={e=>setNewPassword(e.target.value)} minLength={8} maxLength={128} required placeholder={t('Не меньше 8 символов','At least 8 characters')}/></label>
      </>}
-     <button className="button primary" type="submit" disabled={busy}>
+     {mode==='register'&&<label className="checkbox-field"><input type="checkbox" checked={agreed} onChange={e=>setAgreed(e.target.checked)} required/><span>{t('Я принимаю Пользовательское соглашение и Политику конфиденциальности, и понимаю, что аккаунт Lumos не является лицензией Minecraft.','I accept the Terms of Use & Privacy Policy and understand a Lumos account is not a Minecraft license.')}</span></label>}
+     <button className="button primary" type="submit" disabled={busy||(mode==='register'&&!agreed)}>
       {busy?<><span className="spinner"/>{t('Подождите…','Please wait…')}</>:mode==='register'?t('Создать аккаунт Lumos','Create Lumos Account'):mode==='forgot'?(recoverySent?t('Подтвердить и сменить пароль','Confirm & reset password'):t('Отправить письмо для сброса','Send reset email')):t('Войти в Lumos','Sign in to Lumos')}
       <Icon name="arrow" size={17}/>
      </button>

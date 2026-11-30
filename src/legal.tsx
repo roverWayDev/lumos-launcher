@@ -52,11 +52,13 @@ export function LegalModal({
               {t('2.1. Пользователь самостоятельно отвечает за устанавливаемые сборки, моды и соблюдение правил игровых серверов и Minecraft EULA.', '2.1. Users are solely responsible for installed modpacks, mods, server rules, and compliance with the Minecraft EULA.')}<br />
               {t('2.2. Файлы игры, Java и моды загружаются напрямую с публичных сервисов (Mojang, Modrinth, CurseForge, Adoptium).', '2.2. Game files, Java, and mods are fetched directly from public platforms (Mojang, Modrinth, CurseForge, Adoptium).')}
             </p>
-            <p><strong>{t('Статья 3. Облачная учётная запись и комнаты', 'Article 3. Cloud Account & Co-op Rooms')}</strong><br />
-              {t('3.1. При использовании аккаунта Lumos запрещены спам, оскорбления, выдача себя за других и попытки обхода ограничений доступа.', '3.1. When using a Lumos cloud account, spam, abuse, impersonation, and unauthorized access attempts are prohibited.')}
+            <p><strong>{t('Статья 3. Облачная учётная запись (НЕ лицензия Minecraft)', 'Article 3. Cloud Account (NOT a Minecraft License)')}</strong><br />
+              {t('3.1. Аккаунт Lumos бесплатен и предназначен только для друзей, чата, комнат и скинов Lumos. Он НЕ является аккаунтом Mojang/Microsoft и НЕ даёт доступа к лицензионным серверам (online-mode=true) без собственной лицензии Minecraft.', '3.1. A Lumos Account is free and only provides friends, chat, rooms, and Lumos skins. It is NOT a Mojang/Microsoft account and grants NO access to official/licensed servers (online-mode=true) without your own Minecraft license.')}<br />
+              {t('3.2. Запрещены спам, оскорбления, вредоносный контент и попытки взлома API.', '3.2. Spam, abuse, harmful content, and unauthorized API attempts are prohibited.')}
             </p>
-            <p><strong>{t('Статья 4. Ограничение ответственности', 'Article 4. Limitation of Liability')}</strong><br />
-              {t('4.1. Согласно лицензии MIT ПО предоставляется «КАК ЕСТЬ» (AS IS) без каких-либо гарантий.', '4.1. Under the MIT License, the software is provided "AS IS" without warranty of any kind.')}
+            <p><strong>{t('Статья 4. Ограничение ответственности и отказ от претензий', 'Article 4. Limitation of Liability')}</strong><br />
+              {t('4.1. ПО предоставляется бесплатно «КАК ЕСТЬ» (AS IS) по лицензии MIT. Добровольные донаты (Boosty и др.) не являются покупкой игровой лицензии или услуг.', '4.1. Software is provided free "AS IS" under MIT. Voluntary donations (Boosty, etc.) do not purchase a game license or paid service.')}<br />
+              {t('4.2. Разработчики не несут ответственности за отказ в доступе на лицензионные или сторонние серверы, блокировки и потерю локальных данных.', '4.2. Developers assume no liability for denied access to licensed or third-party servers, bans, or data loss.')}
             </p>
           </div>
         ) : (
