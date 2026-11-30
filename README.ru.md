@@ -1,13 +1,13 @@
 <div align="center">
 
 <a href="https://roverwaydev.github.io/lumos-launcher/">
-  <img src="docs/img/lumos-banner.svg" alt="Lumos Launcher — v0.2.0" width="100%">
+  <img src="docs/img/lumos-banner.svg" alt="Lumos Launcher — v0.2.4" width="100%">
 </a>
 
 <br>
 <br>
 
-**Быстрый, изолированный и честный лаунчер Minecraft: Java Edition для Windows**
+**Быстрый, изолированный и честный лаунчер Minecraft: Java Edition для Windows (~47 МБ ОЗУ)**
 
 [![Release](https://img.shields.io/github/v/release/roverWayDev/lumos-launcher?style=flat-square&color=8fb983&label=Релиз)](https://github.com/roverWayDev/lumos-launcher/releases/latest)
 [![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011-4f6b49?style=flat-square)](https://github.com/roverWayDev/lumos-launcher/releases/latest)
@@ -16,9 +16,19 @@
 [![License](https://img.shields.io/github/license/roverWayDev/lumos-launcher?style=flat-square&color=5f7a58)](LICENSE)
 [![Boosty](https://img.shields.io/badge/%D0%9F%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D1%82%D1%8C-Boosty_%F0%9F%92%9B-f15f2c?style=flat-square)](https://boosty.to/lumos.launcher/donate)
 
-[**Скачать установщик (.exe)**](https://github.com/roverWayDev/lumos-launcher/releases/latest) · [**Сайт проекта**](https://roverwaydev.github.io/lumos-launcher/) · [**💛 Поддержать на Boosty**](https://boosty.to/lumos.launcher/donate) · [**TikTok**](https://www.tiktok.com/@lumos_launcher) · [**Мод скинов**](mod) · [**Безопасность и SignPath**](SECURITY.md) · [**English**](README.md) · [**Build Guide**](BUILD.md)
+[**Скачать установщик (.exe)**](https://github.com/roverWayDev/lumos-launcher/releases/latest) · [**Сайт проекта**](https://roverwaydev.github.io/lumos-launcher/) · [**💛 Поддержать на Boosty**](https://boosty.to/lumos.launcher/donate) · [**TikTok**](https://www.tiktok.com/@lumos_launcher) · [**Соглашение**](https://roverwaydev.github.io/lumos-launcher/terms.html) · [**Конфиденциальность**](https://roverwaydev.github.io/lumos-launcher/privacy.html) · [**English**](README.md) · [**Build Guide**](BUILD.md)
 
 </div>
+
+---
+
+### Почему именно Lumos?
+- **Нативное ядро на Rust (~47 МБ ОЗУ):** Tauri 2 + Rust + React 19 — никакой тяжести Electron, рекламы и скрытой телеметрии.
+- **Изоляция сборок и NTFS hardlinks:** одинаковые `.jar` модов переиспользуются без дублирования гигабайтов на диске.
+- **Каталог Modrinth и CurseForge:** кэширование иконок и скриншотов через Rust, проверка SHA-512, автоподбор зависимостей и откат модов в 1 клик.
+- **Краш-доктор и бисекция:** автопоиск проблемного мода при вылетах, отправка лога на `mclo.gs` с очисткой путей и токенов.
+- **3D-гардероб и друзья:** встроенный мод `Lumos Skins`, локальные и облачные профили, чат с фото (`Ctrl+V`) и кооп-комнаты.
+- **Прозрачная сборка:** каждый релиз собирается через GitHub Actions с `SHA256SUMS.txt` и прямой ссылкой на проверку VirusTotal.
 
 ---
 

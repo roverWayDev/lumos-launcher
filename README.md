@@ -1,13 +1,13 @@
 <div align="center">
 
 <a href="https://roverwaydev.github.io/lumos-launcher/">
-  <img src="docs/img/lumos-banner.svg" alt="Lumos Launcher — v0.2.0" width="100%">
+  <img src="docs/img/lumos-banner.svg" alt="Lumos Launcher — v0.2.4" width="100%">
 </a>
 
 <br>
 <br>
 
-**Fast, clean, isolated Minecraft: Java Edition launcher for Windows**
+**Fast, clean, isolated Minecraft: Java Edition launcher for Windows (~47 MB idle RAM)**
 
 [![Release](https://img.shields.io/github/v/release/roverWayDev/lumos-launcher?style=flat-square&color=8fb983&label=Release)](https://github.com/roverWayDev/lumos-launcher/releases/latest)
 [![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011-4f6b49?style=flat-square)](https://github.com/roverWayDev/lumos-launcher/releases/latest)
@@ -16,9 +16,19 @@
 [![License](https://img.shields.io/github/license/roverWayDev/lumos-launcher?style=flat-square&color=5f7a58)](LICENSE)
 [![Boosty](https://img.shields.io/badge/Support-Boosty_%E2%9D%A4-f15f2c?style=flat-square)](https://boosty.to/lumos.launcher/donate)
 
-[**Download Installer (.exe)**](https://github.com/roverWayDev/lumos-launcher/releases/latest) · [**Live Website**](https://roverwaydev.github.io/lumos-launcher/) · [**💛 Support on Boosty**](https://boosty.to/lumos.launcher/donate) · [**TikTok**](https://www.tiktok.com/@lumos_launcher) · [**Skin Mod**](mod) · [**Security & SignPath**](SECURITY.md) · [**Русский**](README.ru.md) · [**Build Guide**](BUILD.md)
+[**Download Installer (.exe)**](https://github.com/roverWayDev/lumos-launcher/releases/latest) · [**Live Website**](https://roverwaydev.github.io/lumos-launcher/) · [**💛 Support on Boosty**](https://boosty.to/lumos.launcher/donate) · [**TikTok**](https://www.tiktok.com/@lumos_launcher) · [**Terms**](https://roverwaydev.github.io/lumos-launcher/terms.html) · [**Privacy**](https://roverwaydev.github.io/lumos-launcher/privacy.html) · [**Русский**](README.ru.md) · [**Build Guide**](BUILD.md)
 
 </div>
+
+---
+
+### Why Lumos?
+- **Native Rust Core (~47 MB RAM):** Built with Tauri 2 + Rust + React 19 — no heavy Electron bloat, zero ads, zero hidden telemetry.
+- **Isolated Instances & NTFS Hardlinks:** Share identical `.jar` mods across packs without duplicating gigabytes on disk.
+- **Modrinth & CurseForge Catalog:** Rust-cached mod/shader icons & gallery previews, SHA-512 verification, automatic dependency resolution, and 1-click mod rollback.
+- **Crash Doctor & Bisection:** Automatic crash triage, `mclo.gs` log upload with path/token redaction, and binary mod bisection.
+- **3D Skin Studio & Social:** Bundled `Lumos Skins` + CustomSkinLoader, local & optional Supabase cloud profiles, friends chat with photo attachments (`Ctrl+V`), and co-op rooms.
+- **Verifiable Builds:** Every release is built in GitHub Actions with `SHA256SUMS.txt` and a direct VirusTotal check link.
 
 ---
 
