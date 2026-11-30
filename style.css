@@ -166,3 +166,23 @@ html[data-theme=light]{--sage:#4f6b49}
 @media(max-width:980px){.launcher-specs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:850px){.templates-showcase{grid-template-columns:1fr}}
 @media(max-width:700px){.header{gap:10px}.site-lang-toggle{padding:7px 9px}.checksum-card{grid-template-columns:minmax(0,1fr);align-items:start}.launcher-specs-grid{grid-template-columns:1fr}}
+
+/* 2026 Liquid Glass overhaul: rounded capsules, ambient depth, no boxy corners */
+body{background:radial-gradient(ellipse 65% 520px at 78% 12%,rgba(157,217,184,.16),transparent 65%),radial-gradient(ellipse 55% 420px at 15% 42%,rgba(94,234,212,.09),transparent 65%),radial-gradient(ellipse 60% 480px at 50% 85%,rgba(125,211,252,.07),transparent 70%),var(--bg)!important}
+html[data-theme=light] body{background:radial-gradient(ellipse 65% 520px at 78% 12%,rgba(79,107,73,.12),transparent 65%),radial-gradient(ellipse 55% 420px at 15% 42%,rgba(59,130,246,.07),transparent 65%),var(--bg)!important}
+.hero-stars{opacity:.28!important;mask-image:radial-gradient(ellipse at 55% 45%,#000 12%,transparent 62%)!important;-webkit-mask-image:radial-gradient(ellipse at 55% 45%,#000 12%,transparent 62%)!important}
+.header{background:color-mix(in srgb,var(--bg) 68%,transparent)!important;backdrop-filter:blur(28px) saturate(180%)!important;-webkit-backdrop-filter:blur(28px) saturate(180%)!important;border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.account-open,.site-lang-toggle,.theme-toggle{border-radius:999px!important;padding:9px 16px!important;border:1px solid color-mix(in srgb,var(--ink) 16%,transparent)!important;background:linear-gradient(155deg,color-mix(in srgb,var(--ink) 9%,transparent),color-mix(in srgb,var(--bg) 55%,transparent))!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 14%,transparent);transition:border-color 180ms,transform 180ms}
+.account-open:hover,.site-lang-toggle:hover,.theme-toggle:hover{border-color:color-mix(in srgb,var(--ink) 36%,transparent)!important;transform:translateY(-1px)}
+.button,.hero-secondary,.release-badge{border-radius:999px!important}
+.button.boosty-cta{border-radius:999px!important;border:1px solid rgba(252,211,77,.45)!important;background:linear-gradient(135deg,rgba(252,211,77,.20),rgba(241,95,44,.16))!important;color:#fef3c7!important;backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 28px -8px rgba(241,95,44,.38);padding:14px 22px;min-height:52px;gap:10px;text-decoration:none;font-weight:700}
+html[data-theme=light] .button.boosty-cta{color:#7c2d12!important;background:linear-gradient(135deg,rgba(252,211,77,.38),rgba(241,95,44,.22))!important;border-color:rgba(217,119,6,.45)!important}
+.button.boosty-cta:hover{transform:translateY(-2px);border-color:rgba(252,211,77,.78)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.36),0 16px 36px -6px rgba(241,95,44,.48)}
+.hero-product{border-radius:26px!important;padding:12px!important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 24%,transparent),0 36px 96px -12px rgba(0,0,0,.78),0 0 80px -24px rgba(157,217,184,.25)!important}
+.hero-product img{border-radius:18px!important}
+.quick-benefits,.launcher-frame,.discover-card,.launcher-spec-card,.release-panel,.care,.steps-grid li,.status-columns article,.template-detail,.legal-card,.real-gallery-grid button{border-radius:26px!important}
+.screen-tabs{border-radius:999px!important;padding:6px!important}
+.screen-tabs button{border-radius:999px!important}
+.template-pills button{border-radius:999px!important}
+.hero-stat-pill{border-radius:999px!important}
+@media(max-width:900px){.header{gap:12px!important;padding-inline:20px!important}.header nav{gap:14px!important}.account-open,.site-lang-toggle,.theme-toggle{padding:7px 11px!important;font-size:12px!important}}
