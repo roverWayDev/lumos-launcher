@@ -185,4 +185,10 @@ html[data-theme=light] .button.boosty-cta{color:#7c2d12!important;background:lin
 .screen-tabs button{border-radius:999px!important}
 .template-pills button{border-radius:999px!important}
 .hero-stat-pill{border-radius:999px!important}
-@media(max-width:900px){.header{gap:12px!important;padding-inline:20px!important}.header nav{gap:14px!important}.account-open,.site-lang-toggle,.theme-toggle{padding:7px 11px!important;font-size:12px!important}}
+.header{top:12px!important;height:68px!important;margin-top:12px;border-radius:999px!important;padding-inline:24px!important;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent)!important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 16%,transparent),0 18px 48px -18px rgba(0,0,0,.65)!important}
+.status{padding-top:96px!important;padding-bottom:96px!important}
+.status-columns{gap:24px!important}
+.status-columns article{padding:32px!important;border:1px solid var(--glass-line)!important;border-radius:26px!important}
+.status-columns li:last-child{border-bottom:0!important}
+@media(max-width:900px){.header{gap:12px!important;padding-inline:18px!important}.header nav{gap:14px!important}.account-open,.site-lang-toggle,.theme-toggle{padding:7px 11px!important;font-size:12px!important}}
+@media(max-width:700px){.header{top:8px!important;height:62px!important;padding-inline:14px!important}.status-columns article{padding:22px!important}}
