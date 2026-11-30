@@ -28,21 +28,8 @@
     ctx.globalAlpha=tw>.4?.9:.55;
     ctx.fillText(tw>.62?'+':sb[i]?'*':'·',x*cell+cell/2,y*cell*2+cell);
    }
-   // Серп луны: диск минус смещённый внутренний
-   const cx=Math.round(cols*.52),cy=Math.round(rows*.42),rad=rows*.44;
-   ctx.globalAlpha=.85;
-   for(let y=0;y<rows-1;y++)for(let x=0;x<cols;x++){
-    const dx=(x-cx)/rad,dy=(y-cy)/(rad*2);
-    const d1=dx*dx+dy*dy;
-    if(d1>1)continue;
-    const px=x-rad*.45,dy2=(y-cy)/(rad*2);
-    const d2=(px-cx)/rad*((px-cx)/rad)+dy2*dy2;
-    if(d2<=1)continue;
-    ctx.fillStyle=d1>.72?'#6e7c5c':'#97a681';
-    ctx.fillText('▓',x*cell+cell/2,y*cell*2+cell);
+    ctx.globalAlpha=1;
    }
-   ctx.globalAlpha=1;
-  }
   if(reduced){start=0;requestAnimationFrame(t=>{start=t-800;frame(t);cancelAnimationFrame(raf)});return}
   const io=new IntersectionObserver(es=>{es.forEach(e=>{visible=e.isIntersecting;if(visible&&!raf){start=performance.now()-((start&&performance.now()-start)||0);raf=requestAnimationFrame(frame)}else if(!visible&&raf){cancelAnimationFrame(raf);raf=0}})},{threshold:.05});
   io.observe(canvas);
