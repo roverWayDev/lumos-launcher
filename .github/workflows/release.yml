@@ -45,11 +45,14 @@ jobs:
           powershell -ExecutionPolicy Bypass -File installer\build.ps1 -Output "installer\build\Lumos-Setup-$tag.exe"
 
       - name: Optional Authenticode signing
-        if: ${{ secrets.WINDOWS_PFX_BASE64 != '' }}
         env:
           WINDOWS_PFX_BASE64: ${{ secrets.WINDOWS_PFX_BASE64 }}
           WINDOWS_PFX_PASSWORD: ${{ secrets.WINDOWS_PFX_PASSWORD }}
         run: |
+          if ([string]::IsNullOrWhiteSpace($env:WINDOWS_PFX_BASE64)) {
+            Write-Host "No WINDOWS_PFX_BASE64 secret configured; skipping Authenticode signing."
+            exit 0
+          }
           $tag = "${{ github.ref_name }}".TrimStart('v')
           $pfx = "$env:TEMP\lumos-sign.pfx"
           [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:WINDOWS_PFX_BASE64))
