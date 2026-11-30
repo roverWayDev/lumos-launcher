@@ -194,3 +194,86 @@ pub fn backup_worlds_after_game(app: &tauri::AppHandle, id: &str) {
     })();
     if let Err(error) = result { log(app, &format!("Автоматическое копирование миров: {error}")); }
 }
+
+fn screenshot_mime(name: &str) -> Option<&'static str> {
+    let lower = name.to_ascii_lowercase();
+    if lower.ends_with(".png") {
+        Some("image/png")
+    } else if lower.ends_with(".jpg") || lower.ends_with(".jpeg") {
+        Some("image/jpeg")
+    } else if lower.ends_with(".webp") {
+        Some("image/webp")
+    } else {
+        None
+    }
+}
+
+#[tauri::command]
+pub fn list_screenshots(s: tauri::State<Store>, id: String) -> Result<Value> {
+    s.instance(&id)?;
+    let root = s.folder(&id)?.join("screenshots");
+    let mut list = Vec::new();
+    if let Ok(entries) = std::fs::read_dir(&root) {
+        for entry in entries.flatten() {
+            let path = entry.path();
+            if !path.is_file() {
+                continue;
+            }
+            let name = entry.file_name().to_string_lossy().to_string();
+            if screenshot_mime(&name).is_none() || safe_name(&name).is_err() {
+                continue;
+            }
+            if let Ok(meta) = entry.metadata() {
+                let modified = meta
+                    .modified()
+                    .ok()
+                    .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+                    .map(|d| d.as_secs())
+                    .unwrap_or(0);
+                list.push((modified, json!({"name": name, "size": meta.len(), "modified": modified})));
+            }
+        }
+    }
+    list.sort_by(|a, b| b.0.cmp(&a.0));
+    Ok(json!(list.into_iter().map(|(_, v)| v).collect::<Vec<_>>()))
+}
+
+#[tauri::command]
+pub fn read_screenshot(s: tauri::State<Store>, id: String, name: String) -> Result<String> {
+    use base64::Engine;
+    s.instance(&id)?;
+    safe_name(&name)?;
+    let mime = screenshot_mime(&name).ok_or("Неподдерживаемый формат изображения")?;
+    let folder = s.folder(&id)?.join("screenshots").canonicalize().map_err(err)?;
+    let file = folder.join(&name).canonicalize().map_err(err)?;
+    if file.parent() != Some(folder.as_path()) || !file.is_file() {
+        return Err("Скриншот не найден".into());
+    }
+    let meta = std::fs::metadata(&file).map_err(err)?;
+    if meta.len() > 16 * 1024 * 1024 {
+        return Err("Файл скриншота превышает 16 МБ".into());
+    }
+    let bytes = std::fs::read(&file).map_err(err)?;
+    Ok(format!("data:{mime};base64,{}", base64::engine::general_purpose::STANDARD.encode(bytes)))
+}
+
+#[tauri::command]
+pub fn open_screenshots_folder(s: tauri::State<Store>, id: String) -> Result<()> {
+    s.instance(&id)?;
+    let dir = s.folder(&id)?.join("screenshots");
+    std::fs::create_dir_all(&dir).map_err(err)?;
+    std::process::Command::new("explorer.exe").arg(dir).spawn().map_err(err)?;
+    Ok(())
+}
+
+#[cfg(test)]
+mod screenshot_tests {
+    use super::screenshot_mime;
+
+    #[test]
+    fn filters_supported_screenshot_extensions() {
+        assert_eq!(screenshot_mime("2026-11-30.png"), Some("image/png"));
+        assert_eq!(screenshot_mime("shot.WEBP"), Some("image/webp"));
+        assert_eq!(screenshot_mime("script.ps1"), None);
+    }
+}

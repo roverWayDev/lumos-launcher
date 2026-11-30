@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" width="960" height="220" role="img" aria-label="Lumos Launcher v0.2.0">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111317"/>
+      <stop offset="55%" stop-color="#0b0c0f"/>
+      <stop offset="100%" stop-color="#141815"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="18%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#c5d8bc" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#c5d8bc" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#c5d8bc" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rightGlow" cx="88%" cy="22%" r="40%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="0.9" fill="#ffffff" fill-opacity="0.08"/>
+    </pattern>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="218" rx="18" fill="url(#bg)" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="1" y="1" width="958" height="218" rx="18" fill="url(#grid)"/>
+  <rect x="1" y="1" width="958" height="218" rx="18" fill="url(#glow)"/>
+  <rect x="1" y="1" width="958" height="218" rx="18" fill="url(#rightGlow)"/>
+
+  <!-- Subtle top hairline -->
+  <line x1="24" y1="2" x2="936" y2="2" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+
+  <!-- Lumos Emblem & Orbit -->
+  <g transform="translate(110 110)">
+    <circle r="54" fill="#16191d" stroke="#c5d8bc" stroke-opacity="0.32" stroke-width="1.2"/>
+    <circle r="68" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-dasharray="4 6" stroke-width="1"/>
+    <path d="M0-32 L7-8 L31 0 L7 8 L0 32 L-7 8 L-31 0 L-7-8 Z" fill="#f3f4ee"/>
+    <circle cx="0" cy="0" r="4" fill="#0b0c0f"/>
+    <circle cx="46" cy="-34" r="2.2" fill="#c5d8bc" fill-opacity="0.9"/>
+    <circle cx="-44" cy="36" r="1.6" fill="#ffffff" fill-opacity="0.6"/>
+  </g>
+
+  <!-- Title & Tagline -->
+  <text x="210" y="96" fill="#f5f6f3" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="44" font-weight="700" letter-spacing="-1">LUMOS LAUNCHER</text>
+  <text x="212" y="130" fill="#a7abb4" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400">Clean, isolated Minecraft: Java Edition launcher for Windows</text>
+
+  <!-- Tech Strip -->
+  <g transform="translate(212 152)" font-family="Consolas, ui-monospace, monospace" font-size="12">
+    <rect x="0" y="0" width="92" height="26" rx="7" fill="#c5d8bc" fill-opacity="0.14" stroke="#c5d8bc" stroke-opacity="0.4"/>
+    <text x="46" y="17" text-anchor="middle" fill="#d9e7d2" font-weight="700">v0.2.0</text>
+
+    <rect x="104" y="0" width="166" height="26" rx="7" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="187" y="17" text-anchor="middle" fill="#dcdfe6">RUST · TAURI 2 · REACT</text>
+
+    <rect x="282" y="0" width="128" height="26" rx="7" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="346" y="17" text-anchor="middle" fill="#dcdfe6">EN / RU · MIT</text>
+  </g>
+
+  <!-- Right Constellation Owl -->
+  <g transform="translate(838 72)" fill="#8e9982" font-family="Consolas, ui-monospace, monospace" font-size="14" letter-spacing="0.5">
+    <text x="0" y="18">   ,___,</text>
+    <text x="0" y="38">   (O,O)</text>
+    <text x="0" y="58">   (   )</text>
+    <text x="0" y="78">  --"-"--</text>
+  </g>
+</svg>

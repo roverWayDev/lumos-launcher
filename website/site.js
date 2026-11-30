@@ -23,3 +23,28 @@ const screenDialog=document.querySelector('#screen-dialog'),screenFull=document.
 function showGallery(index){galleryIndex=(index+gallery.length)%gallery.length;const item=gallery[galleryIndex];screenFull.src=item.dataset.gallery;screenFull.alt='Экран Lumos: '+item.dataset.label;screenPosition.textContent=`${item.dataset.label} · ${galleryIndex+1} / ${gallery.length}`}
 document.querySelector('.screen-zoom').addEventListener('click',()=>{galleryIndex=-1;screenNav.hidden=true;screenFull.src=image.src;screenFull.alt=image.alt;screenDialog.showModal()});document.querySelector('.screen-dialog-close').addEventListener('click',()=>screenDialog.close());screenDialog.addEventListener('click',e=>{if(e.target===screenDialog)screenDialog.close()});gallery.forEach((item,index)=>item.addEventListener('click',()=>{screenNav.hidden=false;showGallery(index);screenDialog.showModal()}));document.querySelector('.screen-prev').addEventListener('click',()=>showGallery(galleryIndex-1));document.querySelector('.screen-next').addEventListener('click',()=>showGallery(galleryIndex+1));screenDialog.addEventListener('keydown',e=>{if(galleryIndex<0)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();showGallery(galleryIndex+(e.key==='ArrowRight'?1:-1))}});
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.product,.discover,.care,.art-section,.status,.limits,.release-panel').forEach(el=>{el.classList.add('will-reveal');io.observe(el)})}
+
+const templateData={
+ maxfps:{title:'Максимум FPS Pack',enTitle:'Max FPS Pack',loader:'Fabric · Minecraft 1.21.4',desc:'Чистая производительность без лишних модов — для высокого FPS и стабильного времени кадра.',enDesc:'Pure performance with zero bloat — smooth frame times and high FPS out of the box.',mods:['Sodium','Lithium','FerriteCore','EntityCulling']},
+ skins:{title:'Lumos Skins + Ванилла+',enTitle:'Lumos Skins + Vanilla+',loader:'Fabric · Minecraft 1.20.1',desc:'Автоустановка встроенного мода Lumos Skins (Mojang + Ely.by + Cloud) и базовых QoL-модов.',enDesc:'Includes the bundled Lumos Skins mod (Mojang + Ely.by + Cloud) with clean Vanilla+ QoL tweaks.',mods:['Lumos Skins 0.1.0','Fabric API','AppleSkin','Jade','Zoomify']},
+ shaders:{title:'Шейдеры Iris Ready',enTitle:'Iris Shaders Ready',loader:'Fabric · Minecraft 1.21.4',desc:'Автоматически подобранные совместимые версии Iris и Sodium без конфликтов библиотек.',enDesc:'Automatically matches compatible Iris & Sodium releases with zero dependency mismatches.',mods:['Iris Shaders','Sodium (matched)','Indium / Fabric API','Lithium']},
+ coop:{title:'Кооп с друзьями',enTitle:'Co-op & Voice Pack',loader:'Fabric · Minecraft 1.21.4',desc:'Голосовой чат прямо в игре плюс комнаты совместной игры по коду в интерфейсе Lumos.',enDesc:'Proximity voice chat paired with Lumos 1-click co-op room codes and LAN sharing.',mods:['Simple Voice Chat','Sodium','Lithium','Mod Menu']},
+ rpg:{title:'Приключения Forge',enTitle:'Adventure Forge',loader:'Forge · Minecraft 1.20.1',desc:'Карта мира, рецепты, подсказки блоков и оптимизация Embeddium под классический Forge.',enDesc:'World minimap, tooltips, recipe browser, and Embeddium optimization pre-tuned for Forge.',mods:['Embeddium','Xaero Minimap','Jade','JEI','Oculus']}
+};
+document.querySelectorAll('[data-template]').forEach(btn=>btn.addEventListener('click',()=>{
+ const item=templateData[btn.dataset.template];if(!item)return;
+ const en=document.documentElement.lang==='en';
+ document.querySelectorAll('[data-template]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+ const t=document.querySelector('#tpl-title'),l=document.querySelector('#tpl-loader'),d=document.querySelector('#tpl-desc'),m=document.querySelector('#tpl-mods');
+ if(t)t.textContent=en?item.enTitle:item.title;
+ if(l)l.textContent=item.loader;
+ if(d)d.textContent=en?item.enDesc:item.desc;
+ if(m)m.innerHTML=item.mods.map(x=>`<span>${x}</span>`).join('');
+}));
+document.querySelectorAll('[data-copy-hash]').forEach(btn=>btn.addEventListener('click',()=>{
+ const hash=btn.dataset.copyHash||'';
+ void navigator.clipboard?.writeText(hash).catch(()=>{});
+ const orig=btn.textContent;
+ btn.textContent=document.documentElement.lang==='en'?'Copied ✓':'Скопировано ✓';
+ setTimeout(()=>{btn.textContent=orig},1800);
+}));

@@ -62,12 +62,13 @@ export function ServerStatusPanel({lang='ru',savedServers,onSaveServers,notify,o
   {list.length>0?<div className="home-servers-grid">
    {list.map(addr=>{
     const st=statuses.find(x=>x.address===addr);
-    return <article key={addr} className={`server-ping-card ${st?.online?'is-online':st?'is-offline':''}`}>
+    const latClass=st?.latencyMs!==undefined?(st.latencyMs<80?'lat-good':st.latencyMs<180?'lat-warn':'lat-poor'):'';
+    return <article key={addr} className={`server-ping-card ${st?.online?'is-online':st?'is-offline':''}`} title={st?.motd||addr}>
      <div className="server-ping-main">
       <span className="server-ping-dot" aria-hidden="true"/>
       <div>
-       <strong>{addr}</strong>
-       <small>{loading&&!st?t('Проверяем…','Pinging…'):st?.online?`${st.playersOnline??0}/${st.playersMax??0} ${t('игроков','players')} · ${st.latencyMs} ${t('мс','ms')}${st.version?` · ${st.version}`:''}`:st?.error||t('Не в сети','Offline')}</small>
+       <div className="server-ping-title"><strong>{addr}</strong>{st?.online&&st.latencyMs!==undefined&&<span className={`server-latency-badge ${latClass}`}>{st.latencyMs} {t('мс','ms')}</span>}</div>
+       <small>{loading&&!st?t('Проверяем…','Pinging…'):st?.online?`${st.playersOnline??0}/${st.playersMax??0} ${t('игроков','players')}${st.version?` · ${st.version}`:''}`:st?.error||t('Не в сети','Offline')}</small>
       </div>
      </div>
      <div className="server-ping-btns">

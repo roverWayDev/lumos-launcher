@@ -51,7 +51,7 @@ fn main() {
         servers::ping_servers,servers::global_search_items,
         skins::list_skins,skins::import_skin,skins::read_skin,skins::save_skin,skins::export_skin,skins::import_default_skin,skins::apply_skin,skins::connect_skin_service,skins::skin_diagnostics,skins::import_skin_from_url,skins::import_skin_by_nickname,skins::delete_skin,skins::import_wallpaper,skins::read_wallpaper,loaders::loader_versions,
         diagnostics::save_runtime,diagnostics::save_java_profile,diagnostics::mod_conflicts,diagnostics::clear_memory_override,diagnostics::adaptive_settings,diagnostics::apply_adaptive,diagnostics::audit_instance,diagnostics::crash_doctor,diagnostics::optimize_instance,
-        local_content::import_local_content,local_content::list_worlds,local_content::open_world,local_content::import_world,local_content::backup_world,local_content::list_world_backups,local_content::restore_world_backup,
+        local_content::import_local_content,local_content::list_worlds,local_content::open_world,local_content::import_world,local_content::backup_world,local_content::list_world_backups,local_content::restore_world_backup,local_content::list_screenshots,local_content::read_screenshot,local_content::open_screenshots_folder,
         links::pending_share_link,links::register_share_protocol,links::create_share_link,links::preview_share_link,links::import_share_link,
         sources::link_preview,sources::link_install,
         launcher_import::scan_launchers,launcher_import::import_launcher_instance,launcher_import::pick_launcher_folder,
