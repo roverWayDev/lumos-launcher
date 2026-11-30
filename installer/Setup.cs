@@ -28,7 +28,12 @@ class LumosSetup:Form {
  void CreateShortcut(bool desktop){string menu=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs),"Lumos");Directory.CreateDirectory(menu);CreateLink(Path.Combine(menu,"Lumos.lnk"),"Lumos Launcher.exe");CreateLink(Path.Combine(menu,"Удалить Lumos.lnk"),"Uninstall Lumos.exe");if(desktop)CreateLink(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),"Lumos.lnk"),"Lumos Launcher.exe");}
  void CreateLink(string path,string filename){Type t=Type.GetTypeFromProgID("WScript.Shell");dynamic shell=Activator.CreateInstance(t);dynamic link=shell.CreateShortcut(path);link.TargetPath=Path.Combine(destination,filename);link.WorkingDirectory=destination;link.Description="Lumos Launcher";link.Save();}
 
- void Register(){using(var key=Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\LumosLauncher")){key.SetValue("DisplayName","Lumos Launcher");key.SetValue("DisplayVersion","0.2.0");key.SetValue("Publisher","Lumos Project");key.SetValue("InstallLocation",destination);key.SetValue("UninstallString","\""+Path.Combine(destination,"Uninstall Lumos.exe")+"\"");key.SetValue("NoModify",1);key.SetValue("NoRepair",1);}}
+ void Register(){using(var key=Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\LumosLauncher")){key.SetValue("DisplayName","Lumos Launcher");key.SetValue("DisplayVersion","0.2.0");key.SetValue("Publisher","Lumos Project");key.SetValue("InstallLocation",destination);key.SetValue("UninstallString","\""+Path.Combine(destination,"Uninstall Lumos.exe")+"\"");key.SetValue("NoModify",1);key.SetValue("NoRepair",1);}
+  string exePath=Path.Combine(destination,"Lumos Launcher.exe");
+  using(var ext=Registry.CurrentUser.CreateSubKey(@"Software\Classes\.mrpack")){ext.SetValue("","Lumos.mrpack");}
+  using(var cls=Registry.CurrentUser.CreateSubKey(@"Software\Classes\Lumos.mrpack")){cls.SetValue("","Modrinth Modpack");using(var cmd=cls.CreateSubKey(@"shell\open\command")){cmd.SetValue("","\""+exePath+"\" \"%1\"");}}
+  using(var proto=Registry.CurrentUser.CreateSubKey(@"Software\Classes\lumos")){proto.SetValue("","URL:Lumos Launcher pack");proto.SetValue("URL Protocol","");using(var cmd=proto.CreateSubKey(@"shell\open\command")){cmd.SetValue("","\""+exePath+"\" \"%1\"");}}
+ }
 }
 
 class MonoProgress:Control{int value;public int Value{get{return value;}set{this.value=Math.Max(0,Math.Min(100,value));Invalidate();}}public MonoProgress(){DoubleBuffered=true;}protected override void OnPaint(PaintEventArgs e){e.Graphics.Clear(Color.FromArgb(34,42,34));using(var b=new SolidBrush(Color.FromArgb(197,216,188)))e.Graphics.FillRectangle(b,0,0,Width*value/100,Height);}}

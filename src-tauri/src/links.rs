@@ -13,7 +13,13 @@ fn parse(link:&str)->Result<Definition>{let payload=link.trim().strip_prefix("lu
 }
 #[cfg(test)]mod tests{use super::*;#[test]fn rejects_untrusted_share(){assert!(parse("https://example.com/mod.jar").is_err());assert!(parse("lumos://pack/not-valid").is_err());}#[test]fn round_trip(){let d=Definition{schema:1,name:"Test".into(),game:"1.21.1".into(),loader:"fabric".into(),loader_version:Some("0.16.9".into()),files:vec![]};let link=format!("lumos://pack/{}",URL_SAFE_NO_PAD.encode(serde_json::to_vec(&d).unwrap()));assert_eq!(parse(&link).unwrap().game,"1.21.1");}}
 #[tauri::command]pub fn pending_share_link()->Option<String>{std::env::args().skip(1).find(|a|a.starts_with("lumos://pack/"))}
+#[tauri::command]pub fn pending_import_file()->Option<String>{std::env::args().skip(1).find(|a|{let l=a.to_ascii_lowercase();(l.ends_with(".mrpack")||l.ends_with(".zip"))&&std::path::Path::new(a).is_file()})}
 #[tauri::command]pub fn register_share_protocol()->Result<()>{
- #[cfg(windows)]{use winreg::{RegKey,enums::HKEY_CURRENT_USER};let root=RegKey::predef(HKEY_CURRENT_USER);let(key,_)=root.create_subkey("Software\\Classes\\lumos").map_err(err)?;key.set_value("",&"URL:Lumos Launcher pack").map_err(err)?;key.set_value("URL Protocol",&"").map_err(err)?;let(cmd,_)=key.create_subkey("shell\\open\\command").map_err(err)?;let exe=std::env::current_exe().map_err(err)?;cmd.set_value("",&format!("\"{}\" \"%1\"",exe.display())).map_err(err)?;Ok(())}
+ #[cfg(windows)]{use winreg::{RegKey,enums::HKEY_CURRENT_USER};let root=RegKey::predef(HKEY_CURRENT_USER);let exe=std::env::current_exe().map_err(err)?;
+  let(key,_)=root.create_subkey("Software\\Classes\\lumos").map_err(err)?;key.set_value("",&"URL:Lumos Launcher pack").map_err(err)?;key.set_value("URL Protocol",&"").map_err(err)?;let(cmd,_)=key.create_subkey("shell\\open\\command").map_err(err)?;cmd.set_value("",&format!("\"{}\" \"%1\"",exe.display())).map_err(err)?;
+  let(ext,_)=root.create_subkey("Software\\Classes\\.mrpack").map_err(err)?;ext.set_value("",&"Lumos.mrpack").map_err(err)?;
+  let(cls,_)=root.create_subkey("Software\\Classes\\Lumos.mrpack").map_err(err)?;cls.set_value("",&"Modrinth Modpack").map_err(err)?;
+  let(mcmd,_)=cls.create_subkey("shell\\open\\command").map_err(err)?;mcmd.set_value("",&format!("\"{}\" \"%1\"",exe.display())).map_err(err)?;
+  Ok(())}
  #[cfg(not(windows))]{Err("Регистрация ссылок пока доступна только в Windows".into())}
 }

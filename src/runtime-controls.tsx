@@ -16,6 +16,7 @@ type Runtime={
 };
 type JavaCandidate={path:string;major:number};
 type JavaCheck={ok:boolean;configuredPath:string;detectedMajor:number|null;requiredMajor:number;warning:string|null};
+type GameOptions={fov:number;maxFps:number;guiScale:number;gamma:number;enableVsync:boolean;renderClouds:string;particles:number};
 
 export function RuntimeControls({id,notify}:{id:string;notify:(s:string,e?:boolean)=>void}){
  const {t}=useI18n();
@@ -33,20 +34,24 @@ export function RuntimeControls({id,notify}:{id:string;notify:(s:string,e?:boole
  const [jvmArgs,setJvmArgs]=useState('');
  const [javaCheck,setJavaCheck]=useState<JavaCheck|null>(null);
  const [javaSaving,setJavaSaving]=useState(false);
+ const [opts,setOpts]=useState<GameOptions|null>(null);
+ const [optsSaving,setOptsSaving]=useState(false);
 
  const load=async()=>{
   setLoadError('');
   try{
-   const [d,snap,check]=await Promise.all([
+   const [d,snap,check,gameOpts]=await Promise.all([
     api<Runtime>('adaptive_settings',{id}),
     api<{settings:Record<string,string>}>('snapshot'),
     api<JavaCheck>('check_instance_java',{id}).catch(()=>null),
+    api<GameOptions>('read_game_options',{id}).catch(()=>null),
    ]);
    setData(d);setMemory(d.currentMemoryMb);setDistance(d.currentRenderDistance);setIpv4(d.preferIpv4);setSaved(false);
    setJavaPath(snap.settings[`javaPath:${id}`]||'');
    setJvmPreset((snap.settings[`jvmPreset:${id}`] as 'default'|'aikar'|'zgc'|'shenandoah')||'default');
    setJvmArgs(snap.settings[`jvmArgs:${id}`]||'');
    if(check)setJavaCheck(check);
+   if(gameOpts)setOpts(gameOpts);
    void api<JavaCandidate[]>('detect_java').then(setJavas).catch(()=>{});
   }catch(e){setLoadError(String(e));throw e}
  };
@@ -120,6 +125,42 @@ export function RuntimeControls({id,notify}:{id:string;notify:(s:string,e?:boole
     {javaPath&&<button className="text-button" type="button" disabled={javaSaving} onClick={()=>{setJavaPath('');void saveJava('',jvmPreset,jvmArgs)}}>{t('Сбросить на автоподбор','Reset to auto-select')}</button>}
    </div>
   </div>
+  {opts&&<details className="detail-section options-editor-disclosure">
+   <summary>{t('Графика и параметры игры (options.txt)','Game video & options.txt preset')}</summary>
+   <div className="java-profile-grid">
+    <label className="field">FOV ({opts.fov}°)
+     <input type="range" min={30} max={110} step={1} value={opts.fov} onChange={e=>setOpts(o=>o?{...o,fov:Number(e.target.value)}:o)}/>
+    </label>
+    <label className="field">{t('Лимит FPS','Max FPS')} ({opts.maxFps===260?t('Без лимита','Unlimited'):opts.maxFps})
+     <input type="range" min={30} max={260} step={10} value={opts.maxFps} onChange={e=>setOpts(o=>o?{...o,maxFps:Number(e.target.value)}:o)}/>
+    </label>
+    <label className="field">{t('Масштаб GUI','GUI Scale')}
+     <select value={opts.guiScale} onChange={e=>setOpts(o=>o?{...o,guiScale:Number(e.target.value)}:o)}>
+      <option value={0}>{t('Авто','Auto')}</option><option value={1}>1</option><option value={2}>2</option><option value={3}>3</option><option value={4}>4</option>
+     </select>
+    </label>
+    <label className="field">{t('Яркость (Gamma)','Brightness (Gamma)')} ({Math.round(opts.gamma*100)}%)
+     <input type="range" min={0} max={5} step={0.1} value={opts.gamma} onChange={e=>setOpts(o=>o?{...o,gamma:Number(e.target.value)}:o)}/>
+    </label>
+    <label className="field">{t('Облака','Clouds')}
+     <select value={opts.renderClouds} onChange={e=>setOpts(o=>o?{...o,renderClouds:e.target.value}:o)}>
+      <option value="true">{t('Красиво (Fancy)','Fancy')}</option><option value="fast">{t('Быстро (Fast)','Fast')}</option><option value="false">{t('Выкл','Off')}</option>
+     </select>
+    </label>
+    <label className="field">{t('Частицы','Particles')}
+     <select value={opts.particles} onChange={e=>setOpts(o=>o?{...o,particles:Number(e.target.value)}:o)}>
+      <option value={0}>{t('Все','All')}</option><option value={1}>{t('Меньше','Decreased')}</option><option value={2}>{t('Минимум','Minimal')}</option>
+     </select>
+    </label>
+   </div>
+   <label className="checkbox-field"><input type="checkbox" checked={opts.enableVsync} onChange={e=>setOpts(o=>o?{...o,enableVsync:e.target.checked}:o)}/>{t('Вертикальная синхронизация (VSync)','Enable VSync')}</label>
+   <div className="runtime-actions">
+    <button type="button" className="button" disabled={optsSaving} onClick={()=>{
+     if(!opts)return;setOptsSaving(true);
+     void api('save_game_options',{id,...opts}).then(()=>notify(t('Настройки options.txt сохранены','Saved to options.txt'))).catch(e=>notify(String(e),true)).finally(()=>setOptsSaving(false));
+    }}><Icon name="check" size={16}/>{optsSaving?t('Сохраняем…','Saving…'):t('Сохранить options.txt','Save options.txt')}</button>
+   </div>
+  </details>}
   <p className="form-hint">{t('Закройте игру перед сохранением. Предыдущий options.txt сохраняется в резервную папку.','Close the game before saving. Your previous options.txt is backed up automatically.')}</p>
  </section>;
 }

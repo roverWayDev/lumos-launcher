@@ -124,7 +124,7 @@ powershell -ExecutionPolicy Bypass -File installer\build.ps1    # Нативны
 > [!NOTE]
 > **Windows SmartScreen и проверка SHA-256**  
 > Инсталлятор выпускается независимым open-source проектом и пока не имеет коммерческого EV-сертификата (готовим заявку в **SignPath Foundation**, детали в [SECURITY.md](SECURITY.md)). При первом запуске Windows SmartScreen может показать предупреждение — сверяйте `Lumos-Setup-0.2.0.exe` с `SHA256SUMS.txt` на странице [Releases](https://github.com/roverWayDev/lumos-launcher/releases/latest):  
-> `6be3a56b77296a60b12ac7706e46e525a1efc2173ddf8847cf0f6657b0bef67a`
+> `2a7aa9209a5d2dc6f66adf6fccdd06cb59b8a7a1c1f001e8c00dcfdfcfb2168c`
 
 ---
 

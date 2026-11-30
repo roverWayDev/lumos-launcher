@@ -98,6 +98,95 @@ pub async fn import_path(s:&Store,app:&tauri::AppHandle,path:PathBuf)->Result<In
 #[tauri::command]pub async fn import_instance(app:tauri::AppHandle)->Result<Option<Instance>>{
     let path=tauri::async_runtime::spawn_blocking(||rfd::FileDialog::new().add_filter("Сборки Lumos и Modrinth",&["zip","mrpack"]).pick_file()).await.map_err(err)?;let Some(path)=path else{return Ok(None)};let s=app.state::<Store>();let _busy=Busy::acquire(&s)?;let result=import_path(&s,&app,path).await;finish(&app,&result.as_ref().map(|_|()).map_err(Clone::clone));result.map(Some)
 }
+#[tauri::command]pub async fn import_instance_file(app:tauri::AppHandle,path:String)->Result<Instance>{
+    let path_buf=PathBuf::from(path);
+    if !path_buf.is_file(){return Err("Файл сборки не найден".into());}
+    let s=app.state::<Store>();let _busy=Busy::acquire(&s)?;let result=import_path(&s,&app,path_buf).await;finish(&app,&result.as_ref().map(|_|()).map_err(Clone::clone));result
+}
+fn mrpack_dependencies(instance:&Instance,loader_version:Option<&str>)->Value{
+    let mut deps=serde_json::Map::new();
+    deps.insert("minecraft".into(),json!(instance.version));
+    if instance.loader!="vanilla"{
+        let key=match instance.loader.as_str(){"fabric"=>"fabric-loader","quilt"=>"quilt-loader",other=>other};
+        if let Some(v)=loader_version.filter(|s|!s.is_empty()){deps.insert(key.into(),json!(v));}
+    }
+    Value::Object(deps)
+}
+fn zip_overrides_tree(zip:&mut zip::ZipWriter<std::fs::File>,source:&Path,root:&Path,include_worlds:bool,skipped:&std::collections::HashSet<String>,total:&mut u64,s:&Store,app:&tauri::AppHandle)->Result<()>{
+    for e in std::fs::read_dir(source).map_err(err)?{
+        s.check_cancel()?;let e=e.map_err(err)?;let kind=e.file_type().map_err(err)?;if kind.is_symlink(){continue;}
+        let path=e.path();let relative=path.strip_prefix(root).map_err(err)?;
+        let rel_norm=relative.to_string_lossy().replace('\\',"/");
+        let first=relative.components().next().map(|c|c.as_os_str().to_string_lossy().to_string()).unwrap_or_default();
+        if ["natives","logs","crash-reports","CustomSkinLoader"].contains(&first.as_str())||rel_norm=="version.json"||(!include_worlds&&first=="saves"){continue;}
+        if kind.is_dir(){zip_overrides_tree(zip,&path,root,include_worlds,skipped,total,s,app)?;}
+        else if kind.is_file(){
+            if skipped.contains(&rel_norm){continue;}
+            let size=e.metadata().map_err(err)?.len();
+            if total.saturating_add(size)>20*1024*1024*1024{return Err("Экспорт .mrpack превышает лимит 20 ГБ".into());}
+            zip.start_file(format!("overrides/{rel_norm}"),zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Deflated)).map_err(err)?;
+            let mut input=std::fs::File::open(path).map_err(err)?;
+            let mut last=*total;
+            copy_checked(&mut input,zip,||s.check_cancel(),|n|{*total+=n;if *total-last>=4*1024*1024{progress(app,"Экспорт .mrpack · байт",*total,0,"running");last=*total}})?;
+        }
+    }
+    Ok(())
+}
+#[tauri::command]pub async fn export_mrpack(app:tauri::AppHandle,id:String,include_worlds:bool)->Result<Option<String>>{
+    let s=app.state::<Store>();
+    let _busy=Busy::acquire(&s)?;
+    let i=s.instance(&id)?;
+    if s.running.lock().map_err(err)?.contains(&id){return Err("Закройте игру перед экспортом .mrpack".into());}
+    let default_name=format!("{}.mrpack",i.name.chars().map(|c|if "/\\:<>|\"?*".contains(c){'-'}else{c}).collect::<String>());
+    let dest=tauri::async_runtime::spawn_blocking(move||rfd::FileDialog::new().set_file_name(&default_name).add_filter("Modrinth Modpack",&["mrpack"]).save_file()).await.map_err(err)?;
+    let Some(path)=dest else{return Ok(None)};
+    let records:Vec<(String,String,String,String)>={let db=s.conn()?;let mut q=db.prepare("SELECT project_id,version_id,filename,sha512 FROM content WHERE instance_id=?1 AND project_id NOT LIKE 'curseforge:%'").map_err(err)?;let rows=q.query_map([&id],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?))).map_err(err)?.collect::<std::result::Result<Vec<_>,_>>().map_err(err)?;rows};
+    let folder=s.folder(&id)?;
+    let loader_ver=s.setting(&format!("loaderVersion:{id}"));
+    let mut mrpack_files=Vec::<Value>::new();
+    let mut exported_rel=std::collections::HashSet::<String>::new();
+    progress(&app,"Собираем манифест .mrpack",0,records.len() as u64,"running");
+    for (n,(_,version_id,filename,hash512)) in records.iter().enumerate(){
+        s.check_cancel()?;
+        progress(&app,"Собираем манифест .mrpack",n as u64,records.len() as u64,"running");
+        let mut found_rel=None;
+        for dir in ["mods","resourcepacks","shaderpacks"]{
+            if folder.join(dir).join(filename).is_file(){found_rel=Some(format!("{dir}/{filename}"));break;}
+        }
+        let Some(rel_path)=found_rel else{continue;};
+        if let Ok(ver)=get_json(&s,&format!("https://api.modrinth.com/v2/version/{version_id}")).await{
+            if let Some(file)=ver["files"].as_array().and_then(|arr|arr.iter().find(|f|f["filename"].as_str()==Some(filename.as_str())).or_else(||arr.first())){
+                if let (Some(url),Some(sha1),Some(sha512),Some(size))=(file["url"].as_str(),file["hashes"]["sha1"].as_str(),file["hashes"]["sha512"].as_str(),file["size"].as_u64()){
+                    if sha512.eq_ignore_ascii_case(hash512){
+                        mrpack_files.push(json!({"path":rel_path,"hashes":{"sha1":sha1,"sha512":sha512},"env":{"client":"required","server":"optional"},"downloads":[url],"fileSize":size}));
+                        exported_rel.insert(rel_path);
+                    }
+                }
+            }
+        }
+    }
+    let manifest=json!({"formatVersion":1,"game":"minecraft","versionId":format!("{}-lumos",i.version),"name":i.name,"summary":"Exported from Lumos Launcher","dependencies":mrpack_dependencies(&i,loader_ver.as_deref()),"files":mrpack_files});
+    let app_clone=app.clone();
+    let result=tauri::async_runtime::spawn_blocking(move||{
+        let st=app_clone.state::<Store>();
+        let temp=path.with_extension(format!("{}.mrpack.part",uuid::Uuid::new_v4()));
+        let res=(||{
+            let file=std::fs::File::create(&temp).map_err(err)?;
+            let mut zip=zip::ZipWriter::new(file);
+            zip.start_file("modrinth.index.json",zip::write::SimpleFileOptions::default()).map_err(err)?;
+            zip.write_all(serde_json::to_string_pretty(&manifest).map_err(err)?.as_bytes()).map_err(err)?;
+            zip_overrides_tree(&mut zip,&folder,&folder,include_worlds,&exported_rel,&mut 0,&st,&app_clone)?;
+            st.check_cancel()?;
+            zip.finish().map_err(err)?;
+            replace_export(&temp,&path)?;
+            Ok(Some(path.to_string_lossy().to_string()))
+        })();
+        if res.is_err(){let _=std::fs::remove_file(&temp);}
+        res
+    }).await.map_err(err)?;
+    finish(&app,&result.as_ref().map(|_|()).map_err(Clone::clone));
+    result
+}
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -129,5 +218,11 @@ mod tests {
         {let tx=db.transaction().unwrap();let conflicting=vec![("instanceCover".into(),"moon".into()),("memory".into(),"8192".into())];assert!(write_settings(&tx,"copy",&conflicting).is_err());}
         assert_eq!(db.query_row("SELECT COUNT(*) FROM settings WHERE key='instanceCover:copy'",[],|r|r.get::<_,u32>(0)).unwrap(),0);
         assert_eq!(db.query_row("SELECT value FROM settings WHERE key='memory:original'",[],|r|r.get::<_,String>(0)).unwrap(),"4096");
+    }
+    #[test]fn mrpack_export_uses_standard_dependency_keys(){
+        let i=Instance{id:"x".into(),name:"Test".into(),version:"1.21.4".into(),loader:"fabric".into(),installed:true,created:String::new(),last_played:None};
+        let deps=mrpack_dependencies(&i,Some("0.16.10"));
+        assert_eq!(deps["minecraft"],"1.21.4");
+        assert_eq!(deps["fabric-loader"],"0.16.10");
     }
 }

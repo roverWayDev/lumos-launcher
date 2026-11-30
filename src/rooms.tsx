@@ -8,7 +8,7 @@ import {AsciiScene} from './ui/ascii/AsciiScene';
 
 type Room={id:string;code:string;host_id:string;title:string;mc_version:string;loader:string;address:string;share_link:string;is_open:boolean;created_at:string};
 type RoomMember={room_id:string;user_id:string;joined_at:string};
-type LanInfo={localIp:string;worlds:{motd:string;port:number;address:string}[]};
+type LanInfo={localIp:string;addresses?:{label:string;ip:string}[];worlds:{motd:string;port:number;address:string}[]};
 
 function makeCode(){
  const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -17,7 +17,7 @@ function makeCode(){
  return Array.from(buf,b=>chars[b%chars.length]).join('');
 }
 
-export function RoomsPanel({client,uid,instances,selected,onImportShareLink,notify}:{client:SupabaseClient;uid:string;instances:Instance[];selected?:Instance;onImportShareLink:(link:string)=>void;notify:(m:string,e?:boolean)=>void}){
+export function RoomsPanel({client,uid,instances,selected,onImportShareLink,onJoinAddress,notify}:{client:SupabaseClient;uid:string;instances:Instance[];selected?:Instance;onImportShareLink:(link:string)=>void;onJoinAddress?:(address:string,mcVersion:string)=>void;notify:(m:string,e?:boolean)=>void}){
  const {t}=useI18n();
  const [rooms,setRooms]=useState<Room[]>([]);
  const [active,setActive]=useState<Room|null>(null);
@@ -175,9 +175,13 @@ export function RoomsPanel({client,uid,instances,selected,onImportShareLink,noti
       <label className="field">{t('Адрес / IP:порт (опционально)','Address / IP:port (optional)')}<input value={address} onChange={e=>setAddress(e.target.value)} maxLength={160} placeholder={lan?.localIp?`${lan.localIp}:25565`:t('Например, 26.14.88.10:51234','e.g. 26.14.88.10:51234')}/></label>
       {desktop&&<button type="button" className="button" disabled={!!busy} onClick={()=>void scanLan()}>{busy==='lan'?t('Ищем…','Scanning…'):t('Найти LAN-мир','Detect LAN world')}</button>}
      </div>
+     {lan&&lan.addresses&&lan.addresses.length>0&&<div className="lan-detected">{lan.addresses.map(a=><button type="button" key={a.ip} className="text-button" onClick={()=>setAddress(address.includes(':')?`${a.ip}:${address.split(':')[1]}`:`${a.ip}:25565`)}>{a.label}: {a.ip}</button>)}</div>}
      {lan&&lan.worlds.length>0&&<div className="lan-detected">{lan.worlds.map(w=><button type="button" key={w.port} className="text-button" onClick={()=>setAddress(w.address)}>{t('Подставить:','Use:')} {w.motd} ({w.address})</button>)}</div>}
      <label className="checkbox-field"><input type="checkbox" checked={attachPack} onChange={e=>setAttachPack(e.target.checked)}/>{t('Приложить ссылку на моды сборки (lumos://pack/…)','Attach shareable modpack link (lumos://pack/…)')}</label>
-     <button className="button primary" type="submit" disabled={!!busy||!instances.length}><Icon name="plus" size={17}/>{busy==='create'?t('Создаём…','Creating…'):t('Открыть комнату','Open room')}</button>
+     <div className="heading-actions">
+      <button className="button primary" type="submit" disabled={!!busy||!instances.length}><Icon name="plus" size={17}/>{busy==='create'?t('Создаём…','Creating…'):t('Открыть комнату','Open room')}</button>
+      {desktop&&instanceId&&<button type="button" className="button" disabled={!!busy} title={t('Установить мод e4mc: открывает LAN-мир по публичной ссылке без Radmin и портов','Install e4mc mod to host LAN worlds cleanly without port forwarding or VPN')} onClick={()=>{setBusy('e4mc');void api('install_content',{id:instanceId,project:'e4mc',kind:'mod'}).then(()=>notify(t('Мод e4mc установлен! Откройте мир для сети в игре, чтобы получить адрес.','e4mc installed! Open a world to LAN in-game to get a shareable address.'))).catch(e=>setError(String(e))).finally(()=>setBusy(''))}}><Icon name="download" size={15}/>{busy==='e4mc'?t('Устанавливаем…','Installing…'):t('Установить e4mc (без портов)','Install e4mc (No Port Forward)')}</button>}
+     </div>
     </form>
    </div>
   </div>
@@ -197,7 +201,7 @@ export function RoomsPanel({client,uid,instances,selected,onImportShareLink,noti
    <div className="room-details-grid">
     <div>
      <h4>{t('Подключение','Connection')}</h4>
-     {active.address?<div className="room-address-copy"><code>{active.address}</code><button type="button" className="button" onClick={()=>{void navigator.clipboard.writeText(active.address).then(()=>notify(t('Адрес скопирован для «Прямого подключения» в Minecraft','Address copied for Direct Connect in Minecraft'))).catch(()=>{})}}>{t('Скопировать IP','Copy IP')}</button></div>:<p className="muted">{t('Хост ещё не указал IP/порт. Уточните адрес в переписке.','Host has not entered an IP/port yet. Ask in chat.')}</p>}
+     {active.address?<div className="room-address-copy"><code>{active.address}</code>{onJoinAddress&&<button type="button" className="button primary" onClick={()=>onJoinAddress(active.address,active.mc_version)}><Icon name="play" size={15}/>{t('Войти в мир','Join world')}</button>}<button type="button" className="button" onClick={()=>{void navigator.clipboard.writeText(active.address).then(()=>notify(t('Адрес скопирован для «Прямого подключения» в Minecraft','Address copied for Direct Connect in Minecraft'))).catch(()=>{})}}>{t('Скопировать IP','Copy IP')}</button></div>:<p className="muted">{t('Хост ещё не указал IP/порт. Уточните адрес в переписке.','Host has not entered an IP/port yet. Ask in chat.')}</p>}
      {active.share_link&&<button type="button" className="button primary" onClick={()=>onImportShareLink(active.share_link)}><Icon name="download" size={16}/>{t('Установить сборку комнаты','Install room modpack')}</button>}
     </div>
     <div>

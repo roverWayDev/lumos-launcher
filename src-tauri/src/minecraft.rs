@@ -307,25 +307,35 @@ fn server_join_args(mc_version:&str,raw:&str)->Result<Vec<String>>{
     let _=s.conn().and_then(|db|db.execute("INSERT INTO settings(key,value) VALUES(?1,?2) ON CONFLICT(key) DO UPDATE SET value=excluded.value",rusqlite::params![format!("lastLaunchedSignature:{id}"),sig]).map_err(err));
     crate::skins::sync_local_skins_to_instance(&s,&folder);
     let mut child=hidden(Command::new(java).args(&arguments).current_dir(&folder).stdout(Stdio::piped()).stderr(Stdio::piped())).spawn().map_err(err)?;
+    let child_pid = child.id();
     if identity.is_microsoft{
-        log(&app,&format!("Запуск {}. PID {}. Лицензионный профиль Microsoft ({}).",instance.name,child.id(),identity.nickname));
+        log(&app,&format!("Запуск {}. PID {}. Лицензионный профиль Microsoft ({}).",instance.name,child_pid,identity.nickname));
     }else{
-        log(&app,&format!("Запуск {}. PID {}. Локальный профиль: вход по нику ({}).",instance.name,child.id(),identity.nickname));
+        log(&app,&format!("Запуск {}. PID {}. Локальный профиль: вход по нику ({}).",instance.name,child_pid,identity.nickname));
     }
     s.conn()?.execute("UPDATE instances SET last_played=CURRENT_TIMESTAMP WHERE id=?",[&id]).map_err(err)?;
     s.running.lock().map_err(err)?.insert(id.clone());
+    if let Ok(mut pids)=s.running_pids.lock(){pids.insert(id.clone(), child_pid);}
     let started_at=std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_millis() as u64;
-    let _=app.emit("game://started",json!({"instanceId":id,"pid":child.id(),"startedAt":started_at}));
+    let _=app.emit("game://started",json!({"instanceId":id,"pid":child_pid,"startedAt":started_at}));
     for pipe in [child.stdout.take().map(|p|Box::new(p) as Box<dyn std::io::Read+Send>),child.stderr.take().map(|p|Box::new(p) as Box<dyn std::io::Read+Send>)].into_iter().flatten(){let app=app.clone();std::thread::spawn(move||{for line in BufReader::new(pipe).lines().map_while(std::result::Result::ok){let _=app.emit("game-log-line",&line);log(&app,&line);}});}
     let handle=app.clone();std::thread::spawn(move||{let status = child.wait();
-        if let Ok(mut games)=handle.state::<Store>().running.lock(){games.remove(&id);}
+        {
+            let state = handle.state::<Store>();
+            if let Ok(mut games)=state.running.lock(){games.remove(&id);}
+            if let Ok(mut pids)=state.running_pids.lock(){pids.remove(&id);};
+        }
         let ended_at=std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_millis() as u64;
         let seconds=((ended_at.saturating_sub(started_at))/1000) as i64;
+        let killed = handle.state::<Store>().user_killed.lock().map(|mut k| k.remove(&id)).unwrap_or(false);
         match status {
             Ok(status) => {
                 log(&handle,&format!("Minecraft завершён: {status}"));
                 let _=handle.emit("game://stopped",json!({"instanceId":id,"exitCode":status.code(),"startedAt":started_at,"endedAt":ended_at,"seconds":seconds}));
                 let _=handle.emit("game-exit",status.code());
+                if !killed && !status.success() {
+                    let _=handle.emit("game://crashed",json!({"instanceId":id,"exitCode":status.code()}));
+                }
                 if let Ok(db)=handle.state::<Store>().conn(){
                     let _=db.execute("INSERT INTO play_sessions(instance_id,started_at,ended_at,seconds) VALUES(?1,?2,?3,?4)",rusqlite::params![id,started_at as i64,ended_at as i64,seconds]);
                 }
@@ -333,6 +343,18 @@ fn server_join_args(mc_version:&str,raw:&str)->Result<Vec<String>>{
             }
             Err(e) => log(&handle,&e.to_string()),
         }});
+    Ok(())
+}
+#[tauri::command]
+pub fn kill_instance(s:tauri::State<Store>,app:tauri::AppHandle,id:String)->Result<()>{
+    let pid=s.running_pids.lock().map_err(err)?.get(&id).copied().ok_or("Игра для этой сборки не запущена")?;
+    if let Ok(mut killed)=s.user_killed.lock(){killed.insert(id.clone());}
+    log(&app,&format!("Принудительная остановка процесса Minecraft (PID {pid})."));
+    let out=hidden(Command::new("taskkill").args(["/F","/T","/PID",&pid.to_string()])).output().map_err(err)?;
+    if !out.status.success(){
+        let msg=String::from_utf8_lossy(&out.stderr).trim().to_string();
+        if !msg.is_empty(){return Err(format!("Не удалось завершить процесс: {msg}"));}
+    }
     Ok(())
 }
 #[tauri::command]pub fn system_info()->Value{let mut sys=sysinfo::System::new_all();sys.refresh_memory();json!({"memoryMb":sys.total_memory()/1024/1024,"cpu":sys.cpus().first().map(|c|c.brand()).unwrap_or("Не определён"),"cores":sys.cpus().len(),"os":sysinfo::System::long_os_version()})}

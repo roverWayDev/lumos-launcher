@@ -338,6 +338,103 @@ pub fn crash_doctor(s: tauri::State<Store>, id: String) -> Result<Value> {
     Ok(json!({"title":title,"detail":detail,"source":path.file_name().unwrap_or_default().to_string_lossy()}))
 }
 
+#[tauri::command]
+pub fn read_game_options(s: tauri::State<Store>, id: String) -> Result<Value> {
+    s.instance(&id)?;
+    let path = s.folder(&id)?.join("options.txt");
+    let text = std::fs::read_to_string(path).unwrap_or_default();
+    let mut map = HashMap::<String, String>::new();
+    for line in text.lines() {
+        if let Some((k, v)) = line.split_once(':') {
+            map.insert(k.trim().to_string(), v.trim().to_string());
+        }
+    }
+    let fov = map.get("fov").and_then(|v| v.parse::<f64>().ok()).map(|v| (v * 40.0 + 70.0).round() as i64).unwrap_or(70).clamp(30, 110);
+    let max_fps = map.get("maxFps").and_then(|v| v.parse::<i64>().ok()).unwrap_or(120).clamp(10, 260);
+    let gui_scale = map.get("guiScale").and_then(|v| v.parse::<i64>().ok()).unwrap_or(0).clamp(0, 4);
+    let gamma = map.get("gamma").and_then(|v| v.parse::<f64>().ok()).unwrap_or(0.5).clamp(0.0, 5.0);
+    let vsync = map.get("enableVsync").map(|v| v != "false").unwrap_or(true);
+    let clouds = map.get("renderClouds").cloned().unwrap_or_else(|| "true".into());
+    let particles = map.get("particles").and_then(|v| v.parse::<i64>().ok()).unwrap_or(0).clamp(0, 2);
+    Ok(json!({
+        "fov": fov,
+        "maxFps": max_fps,
+        "guiScale": gui_scale,
+        "gamma": gamma,
+        "enableVsync": vsync,
+        "renderClouds": clouds,
+        "particles": particles
+    }))
+}
+
+fn merge_options_txt(existing: &str, updates: &[(&str, String)]) -> String {
+    let mut keys: Vec<String> = existing.lines().filter(|l| !l.trim().is_empty()).map(str::to_string).collect();
+    for (k, val) in updates {
+        let prefix = format!("{k}:");
+        keys.retain(|line| !line.starts_with(&prefix));
+        keys.push(format!("{prefix}{val}"));
+    }
+    keys.join("\n") + "\n"
+}
+
+#[tauri::command]
+pub fn save_game_options(
+    s: tauri::State<Store>,
+    id: String,
+    fov: i64,
+    max_fps: i64,
+    gui_scale: i64,
+    gamma: f64,
+    enable_vsync: bool,
+    render_clouds: String,
+    particles: i64,
+) -> Result<()> {
+    s.instance(&id)?;
+    if s.running.lock().map_err(err)?.contains(&id) {
+        return Err("Закройте Minecraft перед изменением options.txt".into());
+    }
+    let fov_norm = ((fov.clamp(30, 110) as f64) - 70.0) / 40.0;
+    let clouds = match render_clouds.as_str() {
+        "true" | "fast" | "false" => render_clouds,
+        _ => "true".into(),
+    };
+    let updates = [
+        ("fov", format!("{fov_norm:.4}")),
+        ("maxFps", max_fps.clamp(10, 260).to_string()),
+        ("guiScale", gui_scale.clamp(0, 4).to_string()),
+        ("gamma", format!("{:.2}", gamma.clamp(0.0, 5.0))),
+        ("enableVsync", enable_vsync.to_string()),
+        ("renderClouds", clouds),
+        ("particles", particles.clamp(0, 2).to_string()),
+    ];
+    let folder = s.folder(&id)?;
+    std::fs::create_dir_all(&folder).map_err(err)?;
+    let options = folder.join("options.txt");
+    let existing = std::fs::read_to_string(&options).unwrap_or_default();
+    if options.exists() {
+        let backup = s.root.join("backups").join(format!("options-{}.txt", uuid::Uuid::new_v4()));
+        let _ = std::fs::copy(&options, backup);
+    }
+    let next = merge_options_txt(&existing, &updates);
+    let temp = folder.join(format!("options.lumos.{}.tmp", uuid::Uuid::new_v4()));
+    std::fs::write(&temp, next).map_err(err)?;
+    std::fs::rename(&temp, &options).map_err(|e| {
+        let _ = std::fs::remove_file(&temp);
+        err(e)
+    })
+}
+
+#[cfg(test)]
+#[test]
+fn merges_options_txt_keys_safely() {
+    let raw = "lang:en_us\nmaxFps:60\n";
+    let merged = merge_options_txt(raw, &[("maxFps", "144".into()), ("enableVsync", "false".into())]);
+    assert!(merged.contains("lang:en_us"));
+    assert!(merged.contains("maxFps:144"));
+    assert!(!merged.contains("maxFps:60"));
+    assert!(merged.contains("enableVsync:false"));
+}
+
 #[cfg(test)]
 #[test]
 fn crash_doctor_distinguishes_memory_and_java() {

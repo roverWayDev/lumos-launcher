@@ -58,7 +58,10 @@ export function LogMonitor({launcherLogs,gameLogs,onExport}:{launcherLogs:string
   </div>
   <div className="modal-footer">
    <span className="muted">{t(`Показано строк: ${filtered.length} из ${activeLines.length}`,`Showing ${filtered.length} of ${activeLines.length} lines`)}</span>
-   <button type="button" className="button" onClick={onExport}><Icon name="download" size={16}/>{t('Экспортировать отчёт','Export log report')}</button>
+   <div className="heading-actions">
+    <button type="button" className="button" disabled={!filtered.length} onClick={()=>{void navigator.clipboard?.writeText(filtered.join('\n')).catch(()=>{})}}><Icon name="external" size={16}/>{t('Копировать лог','Copy lines')}</button>
+    <button type="button" className="button" onClick={onExport}><Icon name="download" size={16}/>{t('Экспортировать отчёт','Export log report')}</button>
+   </div>
   </div>
  </div>;
 }

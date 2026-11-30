@@ -126,7 +126,7 @@ See [BUILD.md](BUILD.md) for UI & website test scripts (`scripts/qa-v02.mjs`, `w
 > [!NOTE]
 > **Windows SmartScreen & Checksum Verification**  
 > As an independent open-source project without a commercial EV certificate yet (applying to **SignPath Foundation** per [SECURITY.md](SECURITY.md)), Windows may display a SmartScreen prompt on first launch. Always verify `Lumos-Setup-0.2.0.exe` against `SHA256SUMS.txt` on [Releases](https://github.com/roverWayDev/lumos-launcher/releases/latest):  
-> `6be3a56b77296a60b12ac7706e46e525a1efc2173ddf8847cf0f6657b0bef67a`
+> `2a7aa9209a5d2dc6f66adf6fccdd06cb59b8a7a1c1f001e8c00dcfdfcfb2168c`
 
 ---
 
