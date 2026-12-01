@@ -27,6 +27,18 @@ jobs:
         with:
           gradle-version: '8.8'
 
+      - name: Sync release version from tag
+        run: |
+          $tag = "${{ github.ref_name }}".TrimStart('v')
+          if ($tag -match '^\d+\.\d+\.\d+$') {
+            (Get-Content -Raw "package.json") -replace '"version":\s*"[^"]+"', "`"version`": `"$tag`"" | Set-Content -NoNewline "package.json"
+            (Get-Content -Raw "src-tauri\Cargo.toml") -replace '(?m)^version = "[^"]+"', "version = `"$tag`"" | Set-Content -NoNewline "src-tauri\Cargo.toml"
+            (Get-Content -Raw "src-tauri\tauri.conf.json") -replace '"version":\s*"[^"]+"', "`"version`": `"$tag`"" | Set-Content -NoNewline "src-tauri\tauri.conf.json"
+            (Get-Content -Raw "installer\Setup.cs") -replace 'Launcher \d+\.\d+\.\d+', "Launcher $tag" -replace '"DisplayVersion",\s*"[^"]+"', "`"DisplayVersion`",`"$tag`"" | Set-Content -NoNewline "installer\Setup.cs"
+            (Get-Content -Raw "src\main.tsx") -replace 'Lumos \d+\.\d+\.\d+', "Lumos $tag" -replace 'Lumos Launcher \d+\.\d+\.\d+', "Lumos Launcher $tag" -replace '(?<=setEgg\(true\)\}>)\d+\.\d+\.\d+', $tag | Set-Content -NoNewline "src\main.tsx"
+            (Get-Content -Raw "src\welcome.tsx") -replace 'Lumos \d+\.\d+\.\d+', "Lumos $tag" | Set-Content -NoNewline "src\welcome.tsx"
+          }
+
       - name: Run TypeScript & Rust tests before release
         run: |
           npm run check
