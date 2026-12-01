@@ -21,7 +21,7 @@ try{
  [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive,$brand,'brand/logo.png',[IO.Compression.CompressionLevel]::Optimal)|Out-Null
 }finally{$archive.Dispose()}
 $output=if($Output){[IO.Path]::GetFullPath($Output)}else{Join-Path $build 'Lumos-Setup-0.2.0.exe'}
-& $compiler /nologo /codepage:65001 /target:winexe /platform:x64 /optimize+ /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.IO.Compression.dll /reference:Microsoft.CSharp.dll /win32manifest:"$PSScriptRoot\app.manifest" /win32icon:"$workspace\src-tauri\icons\icon.ico" "/resource:$payload,payload.zip" "/resource:$PSScriptRoot\installer-art-v2.png,art.png" "/resource:$PSScriptRoot\owl.png,owl.png" /out:"$output" "$PSScriptRoot\Setup.cs"
+& $compiler /nologo /codepage:65001 /target:winexe /platform:x64 /optimize+ /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.IO.Compression.dll /reference:Microsoft.CSharp.dll /win32manifest:"$PSScriptRoot\app.manifest" /win32icon:"$workspace\src-tauri\icons\icon.ico" "/resource:$payload,payload.zip" "/resource:$PSScriptRoot\installer-art-v2.png,art.png" "/resource:$PSScriptRoot\owl.png,owl.png" "/resource:$brand,logo.png" /out:"$output" "$PSScriptRoot\Setup.cs"
 if($LASTEXITCODE){throw 'Не удалось собрать установщик'}
 Get-FileHash -LiteralPath $output -Algorithm SHA256 | Format-List
 Get-Item -LiteralPath $output | Select-Object FullName,Length
