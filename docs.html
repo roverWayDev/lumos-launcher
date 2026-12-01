@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Документация Lumos Launcher — быстрый старт, темы и обои, Bisect-режим, Java и проверка SHA-256.">
+<title>Документация — Lumos Launcher</title>
+<link rel="icon" href="assets/owl-welcome.webp">
+<link rel="stylesheet" href="style.css?v=20261201">
+<script src="site-ascii.js" defer></script>
+<script src="site-i18n.js" defer></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="header"><a href="index.html" class="brand" aria-label="Lumos — на главную"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m20 3 4 12 13 5-13 4-4 13-5-13L3 20l12-5Z"/></svg>Lumos</a><nav aria-label="Навигация сайта"><a href="index.html">Главная</a><a href="download.html">Скачать</a><a href="news.html">Новости</a><a href="docs.html" aria-current="page">Документация</a><a href="roadmap.html">Перспективы</a><a href="https://github.com/roverWayDev/lumos-launcher" target="_blank" rel="noopener">GitHub ↗</a></nav><button class="theme-toggle" type="button" aria-label="Включить светлую тему" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>Светлая тема</span></button></header>
+<main id="main">
+<section class="page-hero">
+<p class="section-label">Руководство пользователя</p>
+<h1>Документация Lumos</h1>
+<p class="lead">Всё о настройке сборок, тем, диагностики вылетов и проверке подлинности релизов.</p>
+</section>
+<div class="docs-layout">
+<aside class="docs-toc" aria-label="Содержание">
+<span class="docs-toc-title">Содержание</span>
+<a href="#quickstart">01 · Быстрый старт</a>
+<a href="#instances">02 · Сборки и пресеты</a>
+<a href="#themes">03 · Темы, обои, Blur &amp; Dim</a>
+<a href="#diagnostics">04 · Краш-доктор и Bisect</a>
+<a href="#shortcuts">05 · Ctrl+K и Zero-RAM</a>
+<a href="#security">06 · SHA-256 и SmartScreen</a>
+</aside>
+<div class="docs-body">
+<section class="docs-section" id="quickstart">
+<h2>01 · Быстрый старт</h2>
+<p>Скачайте установщик со страницы <a href="download.html">Скачать</a>. После установки укажите локальный ник (работает без регистрации и интернета) или войдите в аккаунт Lumos / Microsoft.</p>
+<ul>
+<li>Все сборки изолированы в отдельных папках внутри <code>%APPDATA%\app.lumos.launcher</code>.</li>
+<li>Одинаковые <code>.jar</code> моды переиспользуются через NTFS hardlinks — место на диске не дублируется.</li>
+<li>Нужную версию Java (8, 17, 21+) лаунчер подбирает и загружает автоматически из Eclipse Adoptium.</li>
+</ul>
+</section>
+<section class="docs-section" id="instances">
+<h2>02 · Сборки, пресеты и обмен</h2>
+<p>При создании сборки можно выбрать готовый пресет: <strong>Максимум FPS</strong> (Sodium, Lithium, FerriteCore), <strong>Шейдеры Iris</strong>, <strong>Кооп</strong> или <strong>Ванилла+</strong>.</p>
+<ul>
+<li>Поддерживаются импорт/экспорт <code>.mrpack</code> (Modrinth), <code>.zip</code> и ссылки <code>lumos://pack/...</code>.</li>
+<li>При обновлении модов кнопкой «Обновить всё» автоматически создаётся снимок <code>mods/</code> для отката в 1 клик.</li>
+</ul>
+</section>
+<section class="docs-section" id="themes">
+<h2>03 · Темы, обои, Blur &amp; Dim</h2>
+<p>В разделе <strong>Настройки → Внешний вид</strong> доступны светлый и тёмный режимы, встроенные HD-обои и загрузка своих картинок до 50 МБ (включая 4K/8K).</p>
+<ul>
+<li>Ползунки <strong>Видимость</strong>, <strong>Затемнение (Dim)</strong> и <strong>Размытие (Blur)</strong> позволяют адаптировать любой фон.</li>
+<li>Во вкладке <strong>Шрифты и панель</strong> можно включить современный шрифт (Inter / JetBrains Mono) или пиксельный стиль Minecraft.</li>
+<li>Любым оформлением можно поделиться одной строкой формата <code>LUMOS1:...</code>.</li>
+</ul>
+</section>
+<section class="docs-section" id="diagnostics">
+<h2>04 · Краш-доктор и Bisect-режим</h2>
+<p>Если игра вылетает, Краш-доктор разбирает лог и подсвечивает причину (память, версия Java, конфликт модов). Лог можно отправить на <code>mclo.gs</code> с автоматической очисткой путей и токенов.</p>
+<p>Для сложных сборок на 100–200 модов используйте <strong>Bisect-режим</strong>: лаунчер делит моды пополам и за 7–8 запусков находит проблемный файл.</p>
+</section>
+<section class="docs-section" id="shortcuts">
+<h2>05 · Ctrl+K и Спящий режим (Zero-RAM)</h2>
+<p>Нажмите <code>Ctrl+K</code> в любом месте лаунчера: можно мгновенно найти сборку, мод или мир, запустить игру, открыть папку файлов, переключить тему или проверить обновления.</p>
+<p>В <strong>Настройки → Окно и запуск</strong> включите <strong>Спящий режим при запуске</strong>, чтобы лаунчер сворачивался в трей во время игры и возвращался после выхода.</p>
+</section>
+<section class="docs-section" id="security">
+<h2>06 · Проверка подлинности (SHA-256)</h2>
+<p>Перед запуском скачанного установщика сравните его контрольную сумму с файлом <code>SHA256SUMS.txt</code> из релиза:</p>
+<pre class="docs-code">Get-FileHash .\Lumos-Setup-0.2.4.exe -Algorithm SHA256</pre>
+</section>
+</div>
+</div>
+</main>
+<footer><a class="brand" href="index.html">Lumos<span aria-hidden="true">✦</span></a><p>Создано для ваших миров.</p><p class="footer-legal"><a href="terms.html">Пользовательское соглашение</a><a href="privacy.html">Политика конфиденциальности</a><a href="https://boosty.to/lumos.launcher/donate" target="_blank" rel="noopener">Поддержать (Boosty)</a></p><p class="credit">Lumos Project · MIT Open Source</p><small>Не является официальным продуктом Minecraft.<br>Minecraft принадлежит Mojang и Microsoft.</small></footer>
+</body></html>
