@@ -48,3 +48,5 @@ document.querySelectorAll('[data-copy-hash]').forEach(btn=>btn.addEventListener(
  btn.textContent=document.documentElement.lang==='en'?'Copied ✓':'Скопировано ✓';
  setTimeout(()=>{btn.textContent=orig},1800);
 }));
+const featSearch=document.querySelector('#feature-search'),featCount=document.querySelector('#feature-count'),featCards=[...document.querySelectorAll('#feature-grid .matrix-card')];
+if(featSearch&&featCards.length){featSearch.addEventListener('input',()=>{const q=featSearch.value.trim().toLocaleLowerCase('ru');let vis=0;featCards.forEach(c=>{const show=!q||c.textContent.toLocaleLowerCase('ru').includes(q);c.hidden=!show;if(show)vis++});if(featCount)featCount.textContent=`Разделов: ${vis}`})}
