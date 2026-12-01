@@ -10,6 +10,7 @@
 **Fast, clean, isolated Minecraft: Java Edition launcher for Windows (~47 MB idle RAM)**
 
 [![Release](https://img.shields.io/github/v/release/roverWayDev/lumos-launcher?style=flat-square&color=8fb983&label=Release)](https://github.com/roverWayDev/lumos-launcher/releases/latest)
+[![CI](https://github.com/roverWayDev/lumos-launcher/actions/workflows/ci.yml/badge.svg)](https://github.com/roverWayDev/lumos-launcher/actions/workflows/ci.yml)
 [![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011-4f6b49?style=flat-square)](https://github.com/roverWayDev/lumos-launcher/releases/latest)
 [![Stack](https://img.shields.io/badge/Tauri%202-Rust%20%2B%20React-2f3e2c?style=flat-square)](#source--security)
 [![Bilingual](https://img.shields.io/badge/UI-EN%20%2F%20RU-3d483a?style=flat-square)](https://roverwaydev.github.io/lumos-launcher/)
@@ -28,7 +29,7 @@
 - **Modrinth & CurseForge Catalog:** Rust-cached mod/shader icons & gallery previews, SHA-512 verification, automatic dependency resolution, and 1-click mod rollback.
 - **Crash Doctor & Bisection:** Automatic crash triage, `mclo.gs` log upload with path/token redaction, and binary mod bisection.
 - **3D Skin Studio & Social:** Bundled `Lumos Skins` + CustomSkinLoader, local & optional Supabase cloud profiles, friends chat with photo attachments (`Ctrl+V`), and co-op rooms.
-- **Verifiable Builds:** Every release is built in GitHub Actions with `SHA256SUMS.txt` and a direct VirusTotal check link.
+- **Verifiable Builds:** Every release is tested and built in GitHub Actions with `SHA256SUMS.txt` checksums (and VirusTotal scan when `VT_API_KEY` is configured).
 
 ---
 
@@ -136,8 +137,8 @@ See [BUILD.md](BUILD.md) for UI & website test scripts (`scripts/qa-v02.mjs`, `w
 
 > [!NOTE]
 > **Windows SmartScreen & Checksum Verification**  
-> As an independent open-source project without a commercial EV certificate yet (applying to **SignPath Foundation** per [SECURITY.md](SECURITY.md)), Windows may display a SmartScreen prompt on first launch. Always verify `Lumos-Setup-0.2.0.exe` against `SHA256SUMS.txt` on [Releases](https://github.com/roverWayDev/lumos-launcher/releases/latest):  
-> `2a7aa9209a5d2dc6f66adf6fccdd06cb59b8a7a1c1f001e8c00dcfdfcfb2168c`
+> As an independent open-source project without a commercial EV certificate yet, Windows may display a SmartScreen prompt on first launch. Always verify `Lumos-Setup-0.2.4.exe` against `SHA256SUMS.txt` on [Releases](https://github.com/roverWayDev/lumos-launcher/releases/latest):  
+> `4123ffc8bd267e42b4ca3b6f8b7c9fdd63ea1cfd278d69632fc84657428aaa3b`
 
 ---
 

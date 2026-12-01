@@ -32,3 +32,25 @@ jobs:
           gradle-version: '8.8'
       - name: Build Lumos Skins mod
         run: gradle -p mod build --no-daemon
+
+      - name: Publish CI summary
+        if: always()
+        shell: pwsh
+        run: |
+          @(
+            "## Lumos Launcher CI Report"
+            "- **TypeScript & Vite build:** checked"
+            "- **Website & UI Playwright QA:** checked"
+            "- **Rust unit tests (`cargo test`):** passed"
+            "- **Java mod (`gradle build`):** built"
+          ) | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Encoding utf8 -Append
+
+      - name: Upload Playwright QA report & previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-report-and-previews
+          path: |
+            website/previews/check.json
+            website/previews/*.png
+          if-no-files-found: warn

@@ -27,6 +27,11 @@ jobs:
         with:
           gradle-version: '8.8'
 
+      - name: Run TypeScript & Rust tests before release
+        run: |
+          npm run check
+          cargo test -j 1 --features custom-protocol --manifest-path src-tauri/Cargo.toml
+
       - name: Build Lumos Skins mod
         run: |
           gradle -p mod build --no-daemon
@@ -60,39 +65,57 @@ jobs:
           & $signtool sign /f $pfx /p $env:WINDOWS_PFX_PASSWORD /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 "src-tauri\target\release\lumos-launcher.exe" "installer\build\Lumos-Setup-$tag.exe"
           Remove-Item -Force $pfx
 
-      - name: Generate SHA256SUMS.txt & Release Notes
+      - name: Generate SHA256SUMS.txt, Optional VirusTotal Upload & Release Notes
+        env:
+          VT_API_KEY: ${{ secrets.VT_API_KEY }}
         run: |
           $tag = "${{ github.ref_name }}".TrimStart('v')
           $setup = "installer\build\Lumos-Setup-$tag.exe"
           $hash = (Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash.ToLowerInvariant()
           "$hash *Lumos-Setup-$tag.exe" | Out-File -Encoding ascii "installer\build\SHA256SUMS.txt"
+
+          $vtUploaded = $false
+          if (-not [string]::IsNullOrWhiteSpace($env:VT_API_KEY)) {
+            try {
+              $sizeBytes = (Get-Item -LiteralPath $setup).Length
+              if ($sizeBytes -gt 32MB) {
+                $urlResp = Invoke-RestMethod -Uri "https://www.virustotal.com/api/v3/files/upload_url" -Headers @{ "x-apikey" = $env:VT_API_KEY }
+                $uploadTarget = $urlResp.data
+              } else {
+                $uploadTarget = "https://www.virustotal.com/api/v3/files"
+              }
+              $resp = curl.exe -fsS -X POST $uploadTarget -H "x-apikey: $env:VT_API_KEY" -F "file=@$setup"
+              if ($LASTEXITCODE -eq 0 -and -not [string]::IsNullOrWhiteSpace($resp)) {
+                $vtUploaded = $true
+                Write-Host "VirusTotal upload succeeded for $hash"
+              }
+            } catch {
+              Write-Warning "VirusTotal upload failed: $_"
+            }
+          } else {
+            Write-Host "No VT_API_KEY secret configured; skipping automatic VirusTotal upload."
+          }
+
+          if ($vtUploaded) {
+            $vtLine = "- **VirusTotal Scan:** [Проверить отчёт на VirusTotal](https://www.virustotal.com/gui/file/$hash)"
+          } else {
+            $vtLine = "- **VirusTotal Scan:** автоматическая загрузка не выполнена (нет `VT_API_KEY`) — проверьте скачанный файл вручную на [virustotal.com](https://www.virustotal.com/gui/home/upload)"
+          }
+
           $lines = @(
             "### Lumos Launcher $tag (Windows x64)",
             "",
             "- **Installer:** ``Lumos-Setup-$tag.exe``",
             "- **SHA-256:** ``$hash``",
-            "- **VirusTotal Scan:** [Проверить отчёт на VirusTotal](https://www.virustotal.com/gui/file/$hash)",
+            $vtLine,
             "",
-            "> **Проверка подлинности локально (PowerShell):**",
-            "> ````powershell",
-            "> Get-FileHash .\Lumos-Setup-$tag.exe -Algorithm SHA256",
-            "> ````",
+            "**Проверка подлинности локально (PowerShell):**",
+            '```powershell',
+            "Get-FileHash .\Lumos-Setup-$tag.exe -Algorithm SHA256",
+            '```',
             "> Исходный код полностью открыт под лицензией MIT и собирается автоматически через GitHub Actions."
           )
           $lines | Out-File -Encoding utf8 "installer\build\RELEASE_NOTES.md"
-
-      - name: Optional VirusTotal upload
-        env:
-          VT_API_KEY: ${{ secrets.VT_API_KEY }}
-        run: |
-          if ([string]::IsNullOrWhiteSpace($env:VT_API_KEY)) {
-            Write-Host "No VT_API_KEY secret configured; skipping automatic VirusTotal upload."
-            exit 0
-          }
-          $tag = "${{ github.ref_name }}".TrimStart('v')
-          $setup = "installer\build\Lumos-Setup-$tag.exe"
-          $urlResp = Invoke-RestMethod -Uri "https://www.virustotal.com/api/v3/files/upload_url" -Headers @{ "x-apikey" = $env:VT_API_KEY }
-          curl.exe -s -X POST $urlResp.data -H "x-apikey: $env:VT_API_KEY" -F "file=@$setup" | Out-Null
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2

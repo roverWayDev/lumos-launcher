@@ -10,6 +10,7 @@
 **Быстрый, изолированный и честный лаунчер Minecraft: Java Edition для Windows (~47 МБ ОЗУ)**
 
 [![Release](https://img.shields.io/github/v/release/roverWayDev/lumos-launcher?style=flat-square&color=8fb983&label=Релиз)](https://github.com/roverWayDev/lumos-launcher/releases/latest)
+[![CI](https://github.com/roverWayDev/lumos-launcher/actions/workflows/ci.yml/badge.svg)](https://github.com/roverWayDev/lumos-launcher/actions/workflows/ci.yml)
 [![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011-4f6b49?style=flat-square)](https://github.com/roverWayDev/lumos-launcher/releases/latest)
 [![Stack](https://img.shields.io/badge/Tauri%202-Rust%20%2B%20React-2f3e2c?style=flat-square)](#исходный-код-и-безопасность)
 [![Bilingual](https://img.shields.io/badge/Языки-RU%20%2F%20EN-3d483a?style=flat-square)](https://roverwaydev.github.io/lumos-launcher/)
@@ -28,7 +29,7 @@
 - **Каталог Modrinth и CurseForge:** кэширование иконок и скриншотов через Rust, проверка SHA-512, автоподбор зависимостей и откат модов в 1 клик.
 - **Краш-доктор и бисекция:** автопоиск проблемного мода при вылетах, отправка лога на `mclo.gs` с очисткой путей и токенов.
 - **3D-гардероб и друзья:** встроенный мод `Lumos Skins`, локальные и облачные профили, чат с фото (`Ctrl+V`) и кооп-комнаты.
-- **Прозрачная сборка:** каждый релиз собирается через GitHub Actions с `SHA256SUMS.txt` и прямой ссылкой на проверку VirusTotal.
+- **Прозрачная сборка:** каждый релиз проходит тесты и собирается в GitHub Actions с `SHA256SUMS.txt` (и автопроверкой VirusTotal при наличии `VT_API_KEY`).
 
 ---
 
@@ -134,8 +135,8 @@ powershell -ExecutionPolicy Bypass -File installer\build.ps1    # Нативны
 
 > [!NOTE]
 > **Windows SmartScreen и проверка SHA-256**  
-> Инсталлятор выпускается независимым open-source проектом и пока не имеет коммерческого EV-сертификата (готовим заявку в **SignPath Foundation**, детали в [SECURITY.md](SECURITY.md)). При первом запуске Windows SmartScreen может показать предупреждение — сверяйте `Lumos-Setup-0.2.0.exe` с `SHA256SUMS.txt` на странице [Releases](https://github.com/roverWayDev/lumos-launcher/releases/latest):  
-> `2a7aa9209a5d2dc6f66adf6fccdd06cb59b8a7a1c1f001e8c00dcfdfcfb2168c`
+> Инсталлятор выпускается независимым open-source проектом и пока не имеет коммерческого EV-сертификата. При первом запуске Windows SmartScreen может показать предупреждение — сверяйте `Lumos-Setup-0.2.4.exe` с `SHA256SUMS.txt` на странице [Releases](https://github.com/roverWayDev/lumos-launcher/releases/latest):  
+> `4123ffc8bd267e42b4ca3b6f8b7c9fdd63ea1cfd278d69632fc84657428aaa3b`
 
 ---
 
