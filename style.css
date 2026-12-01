@@ -231,9 +231,9 @@ main{position:relative;isolation:isolate;overflow-x:clip}
 /* Subtle grid backdrop, News cards, Docs layout & Searchable Feature Matrix */
 body{background-image:linear-gradient(to right,rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.028) 1px,transparent 1px),radial-gradient(ellipse 70% 430px at 50% 0,#292d3540,transparent 75%);background-size:48px 48px,48px 48px,100% 100%;background-position:top center}
 html[data-theme=light] body{background-image:linear-gradient(to right,rgba(20,24,30,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(20,24,30,.04) 1px,transparent 1px),radial-gradient(ellipse 70% 430px at 50% 0,#c7cbd840,transparent 75%)}
-.page-hero{padding:68px 0 38px;text-align:center}
-.page-hero h1{font-size:clamp(40px,5vw,66px)}
-.page-hero .lead{margin:16px auto 0}
+.page-hero{padding:52px 0 28px;text-align:center}
+.page-hero h1{font-size:clamp(32px,4vw,48px)}
+.page-hero .lead{margin:14px auto 0;font-size:16px}
 .news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding-bottom:90px}
 .news-card{display:flex;flex-direction:column;gap:12px;padding:26px;border-radius:22px;border:1px solid var(--glass-line,var(--line));background:color-mix(in srgb,var(--panel) 78%,transparent);backdrop-filter:blur(18px) saturate(140%);transition:transform .24s ease,border-color .24s ease}
 .news-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--ink) 28%,transparent)}
@@ -249,10 +249,15 @@ html[data-theme=light] body{background-image:linear-gradient(to right,rgba(20,24
 .docs-toc a{text-decoration:none;font-size:13px;color:var(--muted);padding:7px 10px;border-radius:9px;transition:background .16s,color .16s}
 .docs-toc a:hover{background:var(--soft);color:var(--ink)}
 .docs-body{display:grid;gap:24px;min-width:0}
-.docs-section{padding:28px 30px;border-radius:22px;border:1px solid var(--glass-line,var(--line));background:color-mix(in srgb,var(--panel) 78%,transparent);backdrop-filter:blur(16px)}
-.docs-section h2{font-size:26px;margin-bottom:12px}
-.docs-section p,.docs-section li{color:var(--muted);font-size:15px;line-height:1.75}
-.docs-section ul,.docs-section ol{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
+.docs-section{padding:24px 28px;border-radius:20px;border:1px solid var(--glass-line,var(--line));background:color-mix(in srgb,var(--panel) 80%,transparent);backdrop-filter:blur(16px)}
+.docs-section h2{font-size:21px;line-height:1.25;letter-spacing:-.02em;margin-bottom:10px}
+.docs-section h3{font-size:15px;font-weight:650;margin:16px 0 6px;color:var(--ink)}
+.docs-section p,.docs-section li{color:var(--muted);font-size:14px;line-height:1.7}
+.docs-section ul,.docs-section ol{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.docs-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13.5px}
+.docs-table th,.docs-table td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.docs-table th{color:var(--ink);font-weight:600;font-size:12.5px}
+.docs-table td{color:var(--muted)}
 .docs-code{margin:14px 0 0;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.35);font-family:ui-monospace,Consolas,monospace;font-size:12.5px;line-height:1.6;overflow-x:auto;color:var(--ink)}
 html[data-theme=light] .docs-code{background:rgba(20,24,30,.05)}
 .feature-matrix{padding:110px 0 40px}

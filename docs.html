@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<meta name="description" content="Документация Lumos Launcher — быстрый старт, темы и обои, Bisect-режим, Java и проверка SHA-256.">
+<meta name="description" content="Полная документация Lumos Launcher — установка, сборки, пресеты, Java/JVM, темы, Bisect, таймлапс и SHA-256.">
 <title>Документация — Lumos Launcher</title>
 <link rel="icon" href="assets/owl-welcome.webp">
-<link rel="stylesheet" href="style.css?v=20261201">
+<link rel="stylesheet" href="style.css?v=20261201-2">
 <script src="site-ascii.js" defer></script>
 <script src="site-i18n.js" defer></script>
 <script src="site.js" defer></script>
@@ -18,59 +18,126 @@
 <section class="page-hero">
 <p class="section-label">Руководство пользователя</p>
 <h1>Документация Lumos</h1>
-<p class="lead">Всё о настройке сборок, тем, диагностики вылетов и проверке подлинности релизов.</p>
+<p class="lead">Подробный справочник по установке, сборкам, пресетам, Java, темам, диагностике вылетов и безопасности.</p>
 </section>
 <div class="docs-layout">
 <aside class="docs-toc" aria-label="Содержание">
 <span class="docs-toc-title">Содержание</span>
-<a href="#quickstart">01 · Быстрый старт</a>
-<a href="#instances">02 · Сборки и пресеты</a>
-<a href="#themes">03 · Темы, обои, Blur &amp; Dim</a>
-<a href="#diagnostics">04 · Краш-доктор и Bisect</a>
-<a href="#shortcuts">05 · Ctrl+K и Zero-RAM</a>
-<a href="#security">06 · SHA-256 и SmartScreen</a>
+<a href="#quickstart">01 · Быстрый старт и данные</a>
+<a href="#instances">02 · Сборки, пресеты и импорт</a>
+<a href="#mods">03 · Моды, обновления и откаты</a>
+<a href="#java">04 · Java и JVM-пресеты</a>
+<a href="#themes">05 · Темы, обои 4K, Blur &amp; Dim</a>
+<a href="#diagnostics">06 · Краш-доктор и Bisect</a>
+<a href="#media">07 · Скриншоты, таймлапс, миры</a>
+<a href="#social">08 · Профили, скины и кооп</a>
+<a href="#shortcuts">09 · Ctrl+K и Zero-RAM</a>
+<a href="#security">10 · SHA-256 и SmartScreen</a>
 </aside>
 <div class="docs-body">
 <section class="docs-section" id="quickstart">
-<h2>01 · Быстрый старт</h2>
-<p>Скачайте установщик со страницы <a href="download.html">Скачать</a>. После установки укажите локальный ник (работает без регистрации и интернета) или войдите в аккаунт Lumos / Microsoft.</p>
+<h2>01 · Быстрый старт и хранение данных</h2>
+<p>Скачайте установщик со страницы <a href="download.html">Скачать</a> и запустите его. При первом открытии достаточно ввести любой игровой ник — регистрация и лицензия не требуются.</p>
+<h3>Где хранятся файлы</h3>
 <ul>
-<li>Все сборки изолированы в отдельных папках внутри <code>%APPDATA%\app.lumos.launcher</code>.</li>
-<li>Одинаковые <code>.jar</code> моды переиспользуются через NTFS hardlinks — место на диске не дублируется.</li>
-<li>Нужную версию Java (8, 17, 21+) лаунчер подбирает и загружает автоматически из Eclipse Adoptium.</li>
+<li><strong>Установленная версия:</strong> все сборки, миры, скины и настройки хранятся в <code>%APPDATA%\app.lumos.launcher</code>.</li>
+<li><strong>Портативный режим:</strong> если рядом с <code>Lumos Launcher.exe</code> есть папка <code>data\lumos.sqlite3</code>, лаунчер автоматически использует её.</li>
+<li><strong>Офлайн-режим:</strong> включается в <em>Настройки → Окно и запуск</em> — отключает фоновые проверки сети и мгновенно запускает кэшированные сборки.</li>
 </ul>
 </section>
+
 <section class="docs-section" id="instances">
-<h2>02 · Сборки, пресеты и обмен</h2>
-<p>При создании сборки можно выбрать готовый пресет: <strong>Максимум FPS</strong> (Sodium, Lithium, FerriteCore), <strong>Шейдеры Iris</strong>, <strong>Кооп</strong> или <strong>Ванилла+</strong>.</p>
+<h2>02 · Сборки, пресеты и импорт</h2>
+<p>Каждая сборка изолирована в своей папке. Одинаковые <code>.jar</code> моды хранятся в общем пуле через <strong>NTFS hardlinks</strong>, поэтому 5 похожих сборок занимают место почти как одна.</p>
+<table class="docs-table">
+<thead><tr><th>Пресет</th><th>Загрузчик</th><th>Ключевые моды</th></tr></thead>
+<tbody>
+<tr><td><strong>Максимум FPS</strong></td><td>Fabric / Forge / NeoForge</td><td>Sodium (или Embeddium), Lithium, FerriteCore, EntityCulling, ImmediatelyFast</td></tr>
+<tr><td><strong>Шейдеры Iris</strong></td><td>Fabric / Forge / NeoForge</td><td>Sodium + Iris (или Embeddium + Oculus), Lithium, FerriteCore</td></tr>
+<tr><td><strong>Кооп с друзьями</strong></td><td>Fabric / Forge / NeoForge</td><td>LAN Plug-n-Play (mcwifipnp), Simple Voice Chat, Sodium, Mod Menu</td></tr>
+<tr><td><strong>Ванилла+ / RPG</strong></td><td>Fabric / Forge / NeoForge</td><td>Jade, AppleSkin, Zoomify, Xaero’s Minimap, JEI</td></tr>
+</tbody>
+</table>
+<h3>Импорт из других лаунчеров</h3>
+<p>Вы можете перетащить файл <code>.mrpack</code> или <code>.zip</code> прямо в окно лаунчера, либо открыть импорт папок из <strong>PrismLauncher, MultiMC, Modrinth App, CurseForge, ATLauncher, GDLauncher</strong> и официального лаунчера.</p>
+</section>
+
+<section class="docs-section" id="mods">
+<h2>03 · Моды, обновления и откаты</h2>
 <ul>
-<li>Поддерживаются импорт/экспорт <code>.mrpack</code> (Modrinth), <code>.zip</code> и ссылки <code>lumos://pack/...</code>.</li>
-<li>При обновлении модов кнопкой «Обновить всё» автоматически создаётся снимок <code>mods/</code> для отката в 1 клик.</li>
+<li>Внутри сборки доступна вкладка <strong>Контент</strong> с каталогом <strong>Modrinth</strong> и <strong>CurseForge</strong> — совместимые версии и зависимости подбираются автоматически.</li>
+<li>Каждый скачанный файл проверяется по <strong>SHA-512</strong>.</li>
+<li>При нажатии <strong>«Обновить всё»</strong> Lumos сначала сохраняет микро-снапшот папки <code>mods/</code>. Если игра перестала запускаться, откат занимает 1 клик.</li>
+<li>Ненужный мод можно временно отключить переключателем без удаления файла (переименовывается в <code>.jar.disabled</code>).</li>
 </ul>
 </section>
+
+<section class="docs-section" id="java">
+<h2>04 · Java и оптимизатор JVM</h2>
+<p>Lumos автоматически определяет нужную версию Java (<strong>Java 8</strong> для 1.12.2 и ниже, <strong>Java 17</strong> для 1.18–1.20.4, <strong>Java 21+</strong> для 1.20.5+) и тихо загружает официальный <strong>Eclipse Adoptium</strong> с проверкой SHA-256.</p>
+<table class="docs-table">
+<thead><tr><th>JVM-пресет</th><th>Когда выбирать</th></tr></thead>
+<tbody>
+<tr><td><code>default</code></td><td>Стандартные настройки без лишних флагов — подходит для ваниллы и лёгких сборок.</td></tr>
+<tr><td><code>aikar</code></td><td>Флаги Aikar (G1GC) — лучший выбор для серверов, коопа и сборок на 50–150 модов.</td></tr>
+<tr><td><code>zgc</code></td><td>Generational ZGC (Java 21+) — минимальные микрофризы (stutters) на больших модпаках с 8+ ГБ ОЗУ.</td></tr>
+<tr><td><code>shenandoah</code></td><td>Низкие паузы сборщика мусора для стабильного frame-time на средних и тяжёлых сборках.</td></tr>
+</tbody>
+</table>
+</section>
+
 <section class="docs-section" id="themes">
-<h2>03 · Темы, обои, Blur &amp; Dim</h2>
-<p>В разделе <strong>Настройки → Внешний вид</strong> доступны светлый и тёмный режимы, встроенные HD-обои и загрузка своих картинок до 50 МБ (включая 4K/8K).</p>
+<h2>05 · Темы, обои 4K, Blur &amp; Dim</h2>
 <ul>
-<li>Ползунки <strong>Видимость</strong>, <strong>Затемнение (Dim)</strong> и <strong>Размытие (Blur)</strong> позволяют адаптировать любой фон.</li>
-<li>Во вкладке <strong>Шрифты и панель</strong> можно включить современный шрифт (Inter / JetBrains Mono) или пиксельный стиль Minecraft.</li>
-<li>Любым оформлением можно поделиться одной строкой формата <code>LUMOS1:...</code>.</li>
+<li><strong>Светлая и тёмная темы:</strong> переключаются в <em>Настройки → Внешний вид</em>.</li>
+<li><strong>Свои обои (до 50 МБ):</strong> поддерживаются 4K/8K изображения PNG, JPEG и WebP, а также ползунки <strong>Видимость</strong>, <strong>Затемнение (Dim)</strong> и <strong>Размытие (Blur)</strong>.</li>
+<li><strong>Шрифты и ASCII:</strong> можно выбрать <em>Inter</em>, <em>JetBrains Mono</em>, <em>Minecraft / Пиксельный</em> и настроить живую ASCII-сцену на Главной.</li>
+<li><strong>Обмен темой одной строкой:</strong> внизу вкладки «Внешний вид» нажмите <em>Экспортировать тему</em> — получится строка вида <code>LUMOS1:...</code>, которую друг может вставить к себе.</li>
 </ul>
 </section>
+
 <section class="docs-section" id="diagnostics">
-<h2>04 · Краш-доктор и Bisect-режим</h2>
-<p>Если игра вылетает, Краш-доктор разбирает лог и подсвечивает причину (память, версия Java, конфликт модов). Лог можно отправить на <code>mclo.gs</code> с автоматической очисткой путей и токенов.</p>
-<p>Для сложных сборок на 100–200 модов используйте <strong>Bisect-режим</strong>: лаунчер делит моды пополам и за 7–8 запусков находит проблемный файл.</p>
+<h2>06 · Краш-доктор и Bisect-режим</h2>
+<p>Когда Minecraft завершается с ошибкой, открывается <strong>Краш-доктор</strong>: он анализирует лог, выделяет вероятную причину (нехватка ОЗУ, конфликт модов, неверная Java) и позволяет отправить лог на <code>mclo.gs</code> с автоматическим скрытием имени пользователя Windows и токенов.</p>
+<h3>Bisect-режим (бинарный поиск)</h3>
+<p>Если сборка на 150–200 модов вылетает без понятной ошибки, запустите <strong>Bisect</strong> во вкладке <em>Диагностика</em>. Лаунчер делит моды пополам, запускает игру и спрашивает «Крашнулось?», за 7–8 шагов точно определяя виновный файл.</p>
 </section>
+
+<section class="docs-section" id="media">
+<h2>07 · Скриншоты, таймлапс и миры</h2>
+<ul>
+<li><strong>Галерея скриншотов:</strong> все снимки по <code>F2</code> сразу видны во вкладке <em>Скриншоты</em>. Любой снимок можно скопировать в буфер обмена в 1 клик.</li>
+<li><strong>Таймлапс:</strong> кнопка <em>Таймлапс</em> запускает плеер слайд-шоу по всем скриншотам сборки со скоростью <code>1x / 2x / 4x</code>.</li>
+<li><strong>Миры и серверы:</strong> автоматические бэкапы сохранений перед изменениями и быстрый запуск прямо в выбранный мир или на сервер.</li>
+</ul>
+</section>
+
+<section class="docs-section" id="social">
+<h2>08 · Профили, скины и кооп-комнаты</h2>
+<ul>
+<li><strong>Профили:</strong> в правом верхнем углу можно в 2 клика переключаться между локальными никами, аккаунтом <strong>Lumos Cloud</strong> и лицензией <strong>Microsoft</strong>.</li>
+<li><strong>3D-гардероб и Lumos Skins:</strong> встроенный мод для 1.20.1 и поддержка CustomSkinLoader позволяют видеть кастомные скины и плащи без лицензии.</li>
+<li><strong>Друзья и кооп:</strong> добавление друзей, чат со скриншотами (<code>Ctrl+V</code>) и публикация локальных LAN-комнат.</li>
+</ul>
+</section>
+
 <section class="docs-section" id="shortcuts">
-<h2>05 · Ctrl+K и Спящий режим (Zero-RAM)</h2>
-<p>Нажмите <code>Ctrl+K</code> в любом месте лаунчера: можно мгновенно найти сборку, мод или мир, запустить игру, открыть папку файлов, переключить тему или проверить обновления.</p>
-<p>В <strong>Настройки → Окно и запуск</strong> включите <strong>Спящий режим при запуске</strong>, чтобы лаунчер сворачивался в трей во время игры и возвращался после выхода.</p>
+<h2>09 · Ctrl+K и Спящий режим (Zero-RAM)</h2>
+<table class="docs-table">
+<thead><tr><th>Команда / Режим</th><th>Что делает</th></tr></thead>
+<tbody>
+<tr><td><code>Ctrl + K</code></td><td>Открывает командную строку: поиск сборок, модов, миров, быстрый запуск игры, открытие папок, переключение темы и проверка обновлений.</td></tr>
+<tr><td><code>Спящий режим (Zero-RAM)</code></td><td>Включается в <em>Настройки → Окно и запуск</em>. Скрывает окно лаунчера в трей после старта Minecraft и автоматически возвращает после выхода.</td></tr>
+<tr><td><code>lumos / nox</code></td><td>Секретные команды вне полей ввода для быстрого включения или приглушения эффекта свечения.</td></tr>
+</tbody>
+</table>
 </section>
+
 <section class="docs-section" id="security">
-<h2>06 · Проверка подлинности (SHA-256)</h2>
-<p>Перед запуском скачанного установщика сравните его контрольную сумму с файлом <code>SHA256SUMS.txt</code> из релиза:</p>
+<h2>10 · Проверка SHA-256 и SmartScreen</h2>
+<p>Исходный код Lumos полностью открыт под лицензией MIT и собирается автоматически в GitHub Actions. Перед запуском установщика всегда можно сверить его хеш с <code>SHA256SUMS.txt</code>:</p>
 <pre class="docs-code">Get-FileHash .\Lumos-Setup-0.2.4.exe -Algorithm SHA256</pre>
+<p>Пока проект не имеет платного сертификата подписи кода, Windows SmartScreen и отдельные ML-эвристики могут предупреждать о новом <code>.exe</code>. Всегда скачивайте релизы только с официального GitHub.</p>
 </section>
 </div>
 </div>
