@@ -14,4 +14,12 @@ await page.getByRole('button',{name:'Регистрация',exact:true}).click(
 await page.getByRole('button',{name:'Закрыть вход',exact:true}).click();
 assert(await page.evaluate(()=>[...document.querySelectorAll('a[href^="#"]')].every(a=>a.hash.length<2||document.querySelector(a.hash))));assert(await page.locator('img').evaluateAll(images=>images.every(i=>i.complete&&i.naturalWidth>0)));assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);
 await page.setViewportSize({width:390,height:844});await page.screenshot({path:'website/previews/mobile-light.png',fullPage:true});
-writeFileSync('website/previews/check.json',JSON.stringify({passed:true,widths:[390,800,1440],themes:['dark','light'],checks:['images','anchors','FAQ','theme switch','auth dialog','registration validation','no horizontal overflow'],externalRequests:remote,pageErrors:errors},null,2));await browser.close();console.log('PASS website: responsive, themes, images, FAQ and auth form');
+for(const routePath of ['/download.html','/privacy.html','/terms.html','/roadmap.html']){
+  await page.setViewportSize({width:1440,height:1000});
+  await page.goto('http://lumos-site.test'+routePath);
+  await page.locator('img').evaluateAll(images=>Promise.all(images.map(i=>{i.loading='eager';return i.decode()})));
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow on '+routePath);
+  assert(await page.locator('img').evaluateAll(images=>images.every(i=>i.complete&&i.naturalWidth>0)),'broken images on '+routePath);
+}
+assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);
+writeFileSync('website/previews/check.json',JSON.stringify({passed:true,widths:[390,800,1440],themes:['dark','light'],pages:['/','/download.html','/privacy.html','/terms.html','/roadmap.html'],checks:['images','anchors','FAQ','theme switch','auth dialog','registration validation','no horizontal overflow'],externalRequests:remote,pageErrors:errors},null,2));await browser.close();console.log('PASS website: responsive, themes, images, FAQ and auth form');
