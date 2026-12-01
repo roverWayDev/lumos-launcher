@@ -1,19 +1,8 @@
 import {useEffect,useRef,useState} from 'react';
 // Лёгкие текстовые эффекты: «расшифровка» заголовков и печатающийся плейсхолдер.
 const GLYPHS='▚▞▓▒░#/\\|·+*';
-export function ScrambleText({text,active=true,className}:{text:string;active?:boolean;className?:string}){
- const [shown,setShown]=useState(()=>active?'':text);
- useEffect(()=>{
-  if(!active){setShown(text);return}
-  let progress=0,timer:ReturnType<typeof setInterval>|null=null;
-  timer=setInterval(()=>{
-   progress+=Math.max(1,Math.ceil(text.length/9));
-   if(progress>=text.length){setShown(text);if(timer){clearInterval(timer);timer=null}}
-   else setShown(text.split('').map((ch,i)=>i<progress||ch===' '?' ':GLYPHS[(Math.random()*GLYPHS.length)|0]).join(''));
-  },28);
-  return()=>{if(timer)clearInterval(timer)};
- },[text,active]);
- return <span className={className} aria-label={text}>{shown||'\u00a0'}</span>;
+export function ScrambleText({text,className}:{text:string;active?:boolean;className?:string}){
+ return <span className={className} aria-label={text}>{text}</span>;
 }
 export function useTypingPlaceholder(phrases:string[],enabled:boolean,speed=70){
  const [text,setText]=useState(enabled?phrases[0]:'');
