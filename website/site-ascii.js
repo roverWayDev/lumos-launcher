@@ -12,9 +12,11 @@
   const n=Math.round(cols*rows*.035);
   const sx=[],sy=[],sp=[],sb=[];
   for(let i=0;i<n;i++){sx.push(rng()*cols);sy.push(rng()*(rows-4));sp.push(rng()*6.28);sb.push(rng()<.3?1:0)}
-  let raf=0,visible=true,start=0;
+  let raf=0,visible=true,start=0,last=0;
   function frame(t){
    raf=requestAnimationFrame(frame);
+   if(document.hidden||t-last<66)return;
+   last=t;
    const sec=(t-start)/1000;
    ctx.clearRect(0,0,w,h);
    ctx.font=Math.round(cell*1.35)+"px ui-monospace,Consolas,monospace";

@@ -50,3 +50,17 @@ document.querySelectorAll('[data-copy-hash]').forEach(btn=>btn.addEventListener(
 }));
 const featSearch=document.querySelector('#feature-search'),featCount=document.querySelector('#feature-count'),featCards=[...document.querySelectorAll('#feature-grid .matrix-card')];
 if(featSearch&&featCards.length){featSearch.addEventListener('input',()=>{const q=featSearch.value.trim().toLocaleLowerCase('ru');let vis=0;featCards.forEach(c=>{const show=!q||c.textContent.toLocaleLowerCase('ru').includes(q);c.hidden=!show;if(show)vis++});if(featCount)featCount.textContent=`Разделов: ${vis}`})}
+document.querySelectorAll('[data-copy-code]').forEach(btn=>btn.addEventListener('click',()=>{
+ const pre=btn.closest('.docs-code-wrap')?.querySelector('pre');
+ const text=pre?.textContent?.trim()||'';
+ if(!text)return;
+ void navigator.clipboard?.writeText(text).catch(()=>{});
+ const orig=btn.textContent;
+ btn.textContent='Скопировано ✓';
+ setTimeout(()=>{btn.textContent=orig},1800);
+}));
+const tocLinks=[...document.querySelectorAll('.docs-toc a[href^="#"]')];
+if(tocLinks.length&&'IntersectionObserver'in window){
+ const ioDocs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){tocLinks.forEach(a=>a.classList.toggle('is-active',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-120px 0px -65% 0px'});
+ document.querySelectorAll('.docs-section[id]').forEach(s=>ioDocs.observe(s));
+}
