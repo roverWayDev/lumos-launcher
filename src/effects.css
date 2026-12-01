@@ -201,6 +201,7 @@
 @media(max-width:900px){#root .app.monochrome:not(.compact) .instance-card{grid-template-columns:72px minmax(0,1fr)}}
 /* User wallpaper controls must override legacy hard-coded blur and opacity. */
 #root .app.monochrome .ambient-wallpaper{filter:blur(var(--wallpaper-blur,0px))!important;opacity:var(--wallpaper-opacity,.15)!important}
+#root .app.monochrome .ambient-wallpaper::after{content:'';position:absolute;inset:0;background:rgba(6,8,10,var(--wallpaper-dim,.25));pointer-events:none}
 .version-refresh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:7px 0 13px;color:var(--secondary);font-size:13px;line-height:1.4}.version-refresh button{white-space:nowrap}.version-refresh button:disabled{opacity:.55}
 /* Density and panel radius follow the actual user settings. */
 #root .app.monochrome:not(.compact) .instance-card,#root .app.monochrome .settings-body,#root .app.monochrome .mod-card{border-radius:var(--panel-radius,10px)!important}
