@@ -26,7 +26,7 @@
   ['Один установщик.','One installer.'],['И вы в игре.','And you are in.'],['Три шага до игры','Three steps to play'],
   ['Установите Lumos','Install Lumos'],['Создайте сборку','Create an instance'],['Играйте','Play'],
   ['Системные требования','System Requirements'],['Минимальные','Minimum'],['Рекомендуемые','Recommended'],
-  ['Про SmartScreen и «неизвестного издателя»','About Windows SmartScreen'],['История','Story'],['Окно, профиль','A window, a profile'],['и кнопка «Играть».','and a Play button.'],
+  ['Про SmartScreen и антивирусы','About SmartScreen & Antivirus'],['История','Story'],['Окно, профиль','A window, a profile'],['и кнопка «Играть».','and a Play button.'],
   ['Куда двигаемся дальше.','Where we are heading next.'],['Дальше по плану','Planned'],['Уже работает','Already working'],
   ['50.8 МБ','50.8 MB'],['установщик','installer'],['~47 МБ','~47 MB'],['ОЗУ в работе','idle RAM'],['EN / RU','EN / RU'],['два языка','bilingual UI'],['MIT','MIT'],['открытый код','open source'],
   ['Готовые шаблоны','Starter Templates'],['Соберите мир в один клик.','Assemble a pack in one click.'],
