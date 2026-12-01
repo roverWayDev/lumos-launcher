@@ -49,6 +49,12 @@ const WALL_SCENES:Record<string,string>={
  'builtin:horizon-night':'star-horizon',
  'builtin:horizon-day':'soft-drift',
  'builtin:day-v2':'soft-drift',
+ 'builtin:light-valley':'soft-drift',
+ 'builtin:light-mistlake':'misty-pine',
+ 'builtin:dark-moonlake':'star-horizon',
+ 'builtin:dark-alpine':'polar-star',
+ 'builtin:winter':'pine-snow',
+ 'builtin:alpine':'polar-star',
 };
 export function wallpaperScene(id:string|null):string|null{return id?WALL_SCENES[id]??null:null}
 export const sceneCatalog:[string,string][]=[

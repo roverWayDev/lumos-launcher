@@ -13,6 +13,12 @@ export const wallpapers=[
  {id:'builtin:eclipse',name:'Затмение',en:'Eclipse',url:'/art/lumos-eclipse.png'},
  {id:'builtin:silver-lake',name:'Серебряное озеро',en:'Silver Lake',url:'/art/lumos-silver-lake.png'},
  {id:'builtin:mist',name:'Туманный рассвет',en:'Misty Dawn',url:'/art/lumos-mist.png'},
+ {id:'builtin:light-valley',name:'Светлая долина (HD)',en:'Bright Valley (HD)',url:'/art/lumos-light-valley.png'},
+ {id:'builtin:light-mistlake',name:'Утренний туман (HD)',en:'Morning Mist (HD)',url:'/art/lumos-light-mistlake.png'},
+ {id:'builtin:dark-moonlake',name:'Лунное озеро (HD)',en:'Moonlit Lake (HD)',url:'/art/lumos-dark-moonlake.png'},
+ {id:'builtin:dark-alpine',name:'Звёздные Альпы (HD)',en:'Starry Alps (HD)',url:'/art/lumos-dark-alpine.png'},
+ {id:'builtin:winter',name:'Зимний лес',en:'Winter Woods',url:'/art/winter.jpg'},
+ {id:'builtin:alpine',name:'Горный хребет',en:'Alpine Ridge',url:'/art/alpine.jpg'},
 ];
 function CustomizationRange({label,value,min,max,step,suffix,onSave}:{label:string;value:number;min:number;max:number;step:number;suffix:string;onSave:(value:number)=>Promise<void>}){
  const [draft,setDraft]=useState(value),timer=useRef<ReturnType<typeof setTimeout>|null>(null),pending=useRef(value),save=useRef(onSave);save.current=onSave;
@@ -33,7 +39,7 @@ export function Customization({settings:s,save,notify,wallpaperUrl,section='appe
    <div className="appearance-mode">
     <div><h3>{t('Цветовой режим','Color mode')}</h3><p className="muted">{t('Изменения сразу видны в лаунчере.','Changes apply across the launcher immediately.')}</p></div>
     <div className="mode-options" role="group" aria-label={t('Цветовой режим','Color mode')}>
-     {([['light',t('Светлый','Light'),'☀'],['dark',t('Графит','Graphite'),'◐'],['deep',t('Тёмный','Deep dark'),'☾']] as const).map(([id,label,symbol])=><button type="button" key={id} aria-pressed={(s.themeMode||'dark')===id} onClick={()=>void save('themeMode',id)}><span aria-hidden="true">{symbol}</span>{label}</button>)}
+     {([['light',t('Светлый','Light'),'☀'],['dark',t('Тёмный','Dark'),'☾']] as const).map(([id,label,symbol])=><button type="button" key={id} aria-pressed={(s.themeMode==='light'?'light':'dark')===id} onClick={()=>void save('themeMode',id)}><span aria-hidden="true">{symbol}</span>{label}</button>)}
     </div>
    </div>
    <div className="wallpaper-preview" style={{borderRadius:Number(s.radius??10)}}>
