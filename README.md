@@ -136,8 +136,9 @@ powershell -ExecutionPolicy Bypass -File installer\build.ps1    # Native Windows
 See [BUILD.md](BUILD.md) for UI & website test scripts (`scripts/qa-v02.mjs`, `website/check.mjs`).
 
 > [!NOTE]
-> **Windows SmartScreen & Checksum Verification**  
-> As an independent open-source project without a commercial EV certificate yet, Windows may display a SmartScreen prompt on first launch. Always verify `Lumos-Setup-0.2.4.exe` against `SHA256SUMS.txt` on [Releases](https://github.com/roverWayDev/lumos-launcher/releases/latest):  
+> **Windows SmartScreen, ML Antivirus False Positives & Checksum Verification**  
+> As an independent open-source project without a commercial code-signing certificate yet, **Windows SmartScreen** and a few machine-learning heuristics (such as `Wacatac.B!ml` or `ML.Attribute.HighConfidence`) may trigger false positives on our unsigned self-extracting C# installer (`installer/Setup.cs`), while standard AV engines (ESET, Bitdefender, DrWeb, Avast, AVG, etc.) report it clean.  
+> All source code (including the installer) is open under MIT and built automatically in GitHub Actions. Always verify `Lumos-Setup-0.2.4.exe` against `SHA256SUMS.txt` on [Releases](https://github.com/roverWayDev/lumos-launcher/releases/latest):  
 > `4123ffc8bd267e42b4ca3b6f8b7c9fdd63ea1cfd278d69632fc84657428aaa3b`
 
 ---

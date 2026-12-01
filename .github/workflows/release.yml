@@ -113,7 +113,8 @@ jobs:
             '```powershell',
             "Get-FileHash .\Lumos-Setup-$tag.exe -Algorithm SHA256",
             '```',
-            "> Исходный код полностью открыт под лицензией MIT и собирается автоматически через GitHub Actions."
+            "> Исходный код полностью открыт под лицензией MIT (включая `installer/Setup.cs`) и собирается автоматически через GitHub Actions.",
+            "> **Важно про SmartScreen и VirusTotal:** установщик пока не имеет платного сертификата подписи и использует самораспаковывающийся C#-архив, поэтому SmartScreen и отдельные ML-эвристики (`!ml` / `ML.Attribute`) могут давать ложное срабатывание. Вы всегда можете проверить исходники или собрать лаунчер самостоятельно."
           )
           $lines | Out-File -Encoding utf8 "installer\build\RELEASE_NOTES.md"
 
