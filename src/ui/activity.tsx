@@ -13,15 +13,17 @@ export function ActivityStats({running,scene}:{running:boolean;scene?:string|nul
  useEffect(()=>{void api<Stats>('playtime_stats',{id:null}).then(setStats).catch(()=>setFailed(true))},[running]);
  if(failed||!stats)return null;
  if(!stats.sessions){
-  return <section className="home-stats empty ascii-empty" aria-label={t('Активность','Activity')}>
-   <span className="ascii-empty-scene" aria-hidden="true"><AsciiScene scene={scene||'pine-snow'} cols={34} rows={9} cell={8}/></span>
-   <h3>{t('Активность','Activity')}</h3>
-   <p className="muted">{t('Пока нет данных. Запустите игру, и здесь появится ваша активность.','No sessions yet. Launch Minecraft to see your play activity here.')}</p>
+  return <section className="home-stats empty" aria-label={t('Активность','Activity')}>
+   <div className="home-stats-head">
+    <div><h3>{t('Активность','Activity')}</h3><p className="muted">{t('Пока нет данных. Запустите игру, и здесь появится ваша статистика.','No sessions yet. Launch Minecraft to see your play activity here.')}</p></div>
+    <span className="home-stats-badge" aria-hidden="true"><AsciiScene scene={scene||'pine-snow'} cols={18} rows={4} cell={6}/></span>
+   </div>
   </section>;
  }
  return <section className="home-stats" aria-label={t('Активность','Activity')}>
-  <h3>{t('Активность','Activity')} <span className="count">{stats.sessions}</span></h3>
-  <p className="muted">{t(`Всего в игре: ${Math.floor(stats.totalSeconds/3600)} ч ${Math.floor(stats.totalSeconds/60)%60} мин`,`Total playtime: ${Math.floor(stats.totalSeconds/3600)}h ${Math.floor(stats.totalSeconds/60)%60}m`)}</p>
+  <div className="home-stats-head">
+   <div><h3>{t('Активность','Activity')} <span className="count">{stats.sessions}</span></h3><p className="muted">{t(`Всего в игре: ${Math.floor(stats.totalSeconds/3600)} ч ${Math.floor(stats.totalSeconds/60)%60} мин`,`Total playtime: ${Math.floor(stats.totalSeconds/3600)}h ${Math.floor(stats.totalSeconds/60)%60}m`)}</p></div>
+  </div>
   <div className="stats-visuals">
    <Heatmap matrix={stats.heatmap} labels={dow} legend={t('меньше · ░ ▒ ▓ █ · больше','less · ░ ▒ ▓ █ · more')} reveal/>
    <Sparkline values={stats.weekly} label={t('Суммарное время по неделям','Weekly playtime totals')}/>

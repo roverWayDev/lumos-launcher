@@ -117,10 +117,12 @@
 .launch-dashboard{position:relative}
 .home-session{margin:10px 0 0;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .home-session .session-status{font-size:11px;color:var(--muted,#8a8b93);display:inline-flex;gap:7px;align-items:center}
-.home-stats{margin-top:14px;border-top:1px solid var(--edge,#ffffff12);padding-top:16px}
+.home-stats{margin-top:14px;border:1px solid var(--edge,#ffffff16);border-radius:14px;background:color-mix(in srgb,var(--panel,#16161a) 84%,transparent);padding:16px 18px}
+.home-stats-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.home-stats-badge{padding:8px 12px;border-radius:10px;border:1px solid var(--edge,#ffffff14);background:var(--surface,#1b1b20);opacity:.85;flex-shrink:0}
 .home-stats h3{font-size:14px}
 .home-stats.empty p{max-width:420px}
-.stats-visuals{display:flex;flex-direction:column;gap:10px;margin-top:10px;max-width:520px}
+.stats-visuals{display:flex;flex-direction:column;gap:10px;margin-top:12px;padding:12px 14px;border-radius:10px;border:1px solid var(--edge,#ffffff12);background:var(--surface,#1b1b20);max-width:560px;overflow-x:auto}
 
 /* Панель анализатора крашей */
 .crash-log{margin:12px 0 4px;display:grid;gap:5px;font-size:11px;color:var(--muted,#8a8b93);font-family:var(--ascii-font)}
@@ -185,7 +187,7 @@
 
 /* Динамическая ASCII-сцена на главной */
 @keyframes lumosPlayingGlow{0%,100%{box-shadow:0 0 0 1px var(--edge,#ffffff16),0 0 18px color-mix(in srgb,var(--accent,#c5d8bc) 12%,transparent)}50%{box-shadow:0 0 0 1px color-mix(in srgb,var(--accent,#c5d8bc) 45%,transparent),0 0 28px color-mix(in srgb,var(--accent,#c5d8bc) 24%,transparent)}}
-.home-sky-banner{position:relative;overflow:hidden;border-radius:var(--panel-radius,10px);border:1px solid var(--edge,#ffffff16);background:color-mix(in srgb,var(--panel,#16161a) 84%,transparent);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:8px}
+.home-sky-banner{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--edge,#ffffff16);background:color-mix(in srgb,var(--panel,#16161a) 84%,transparent);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:8px}
 .home-sky-banner .ascii-scene{opacity:.92;width:100%!important;height:auto!important;display:block;flex:1;min-width:0}
 .home-sky-banner.is-playing{border-color:color-mix(in srgb,var(--accent,#c5d8bc) 45%,transparent);animation:lumosPlayingGlow 3.2s ease-in-out infinite}
 .home-sky-caption{position:absolute;right:14px;bottom:8px;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--panel,#16161a) 82%,transparent);border:1px solid var(--edge,#ffffff16);font-size:11px;color:var(--muted,#8a8b93);font-family:var(--ascii-font);letter-spacing:.03em;white-space:nowrap;backdrop-filter:blur(6px)}

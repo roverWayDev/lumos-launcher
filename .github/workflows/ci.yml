@@ -33,6 +33,17 @@ jobs:
       - name: Build Lumos Skins mod
         run: gradle -p mod build --no-daemon
 
+      - name: Verify installer C# scripts compile
+        shell: pwsh
+        run: |
+          $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+          New-Item -ItemType Directory -Force -Path "installer\build" | Out-Null
+          & $csc /nologo /codepage:65001 /target:winexe /platform:x64 /optimize+ /reference:System.Windows.Forms.dll /win32manifest:"installer\app.manifest" /out:"installer\build\Uninstall-check.exe" "installer\Uninstall.cs"
+          if ($LASTEXITCODE) { throw "Uninstall.cs compile failed" }
+          & $csc /nologo /codepage:65001 /target:winexe /platform:x64 /optimize+ /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.IO.Compression.dll /reference:Microsoft.CSharp.dll /win32manifest:"installer\app.manifest" /out:"installer\build\Setup-check.exe" "installer\Setup.cs"
+          if ($LASTEXITCODE) { throw "Setup.cs compile failed" }
+          Remove-Item -Force "installer\build\Uninstall-check.exe","installer\build\Setup-check.exe"
+
       - name: Publish CI summary
         if: always()
         shell: pwsh

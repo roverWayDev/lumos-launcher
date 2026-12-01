@@ -1,0 +1,17 @@
+name: Feature Request
+description: Suggest an improvement or new feature for Lumos Launcher
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What would you like to see?
+      description: Describe the feature or improvement clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it useful?
+      description: How does it help players or modpack creators?

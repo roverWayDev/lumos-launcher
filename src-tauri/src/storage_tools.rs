@@ -290,9 +290,9 @@ pub async fn apply_instance_preset(app: tauri::AppHandle, id: String, preset: St
             else { vec![("sodium".into(), None), ("lithium".into(), None), ("ferrite-core".into(), None), ("entityculling".into(), None), ("immediatelyfast".into(), None)] }
         }
         "shaders" => {
-            if is_forge { vec![("oculus".into(), None), ("ferritecore".into(), None), ("entityculling".into(), None)] }
-            else if is_neo { vec![("iris".into(), Some("oculus".into())), ("ferrite-core".into(), Some("ferritecore".into())), ("entityculling".into(), None)] }
-            else { vec![("iris".into(), None), ("lithium".into(), None), ("ferrite-core".into(), None)] }
+            if is_forge { vec![("embeddium".into(), None), ("oculus".into(), None), ("ferritecore".into(), None), ("entityculling".into(), None)] }
+            else if is_neo { vec![("sodium".into(), Some("embeddium".into())), ("iris".into(), Some("oculus".into())), ("ferrite-core".into(), Some("ferritecore".into())), ("entityculling".into(), None)] }
+            else { vec![("sodium".into(), None), ("iris".into(), None), ("lithium".into(), None), ("ferrite-core".into(), None)] }
         }
         "vanilla-plus" => {
             if is_forge { vec![("embeddium".into(), None), ("ferritecore".into(), None), ("appleskin".into(), None), ("jade".into(), None), ("jei".into(), None)] }

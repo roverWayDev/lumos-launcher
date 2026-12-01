@@ -1,4 +1,5 @@
-.startup-screen{--boot-bg:#0b0b0d;--boot-ink:#f3f3f5;--boot-muted:#a1a1aa;position:fixed;inset:30px 0 0;z-index:3000;display:grid;place-items:center;overflow:hidden;background:var(--boot-bg);color:var(--boot-ink);font-family:'Segoe UI',sans-serif;zoom:1;opacity:1}
+.startup-screen{--boot-bg:#0b0b0d;--boot-ink:#f3f3f5;--boot-muted:#a1a1aa;position:fixed;inset:0;z-index:3000;display:grid;place-items:center;overflow:hidden;background:var(--boot-bg);color:var(--boot-ink);font-family:'Segoe UI',sans-serif;zoom:1;opacity:1}
+.startup-ascii-bg{position:absolute;inset:0;display:grid;place-items:center;opacity:.32;pointer-events:none;mask-image:radial-gradient(ellipse at center,black 35%,transparent 82%);-webkit-mask-image:radial-gradient(ellipse at center,black 35%,transparent 82%)}
 .startup-light{--boot-bg:#f0f1f3;--boot-ink:#202024;--boot-muted:#555560}
 .startup-card{display:flex;flex-direction:column;align-items:center;text-align:center;width:min(340px,calc(100vw - 48px));padding:24px;gap:0;transform:none}
 .startup-logo{width:88px;height:88px;object-fit:contain;margin-bottom:20px;filter:none;animation:boot-logo-in 240ms ease-out both}
@@ -30,8 +31,8 @@
 .startup-stars{position:absolute;inset:0;pointer-events:none}
 .startup-stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#d9dfc2;opacity:0;animation:boot-twinkle ease-in-out infinite}
 @keyframes boot-twinkle{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.75;transform:scale(1.15)}}
-.startup-screen:not(.startup-still) .startup-card{position:relative;box-shadow:0 0 0 1px #ffffff12,0 30px 80px #0007}
-.startup-screen:not(.startup-still) .startup-card:after{content:'▓';position:absolute;top:-10px;left:0;color:#d8dfa9;font-family:ui-monospace,Consolas,monospace;font-size:13px;animation:boot-runner 1.6s linear infinite;pointer-events:none}
+.startup-screen:not(.startup-still) .startup-card{position:relative;border-radius:24px;background:color-mix(in srgb,var(--boot-bg) 78%,transparent);backdrop-filter:blur(16px);border:1px solid #ffffff16;box-shadow:0 30px 80px #0007}
+.startup-card{border-radius:24px}
 @keyframes boot-runner{0%{left:0;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:calc(100% - 12px);opacity:0}}
 .startup-logo{animation:boot-logo-in .5s cubic-bezier(.2,.8,.2,1) both,boot-glow 2.8s .5s ease-in-out infinite}
 @keyframes boot-glow{0%,100%{filter:drop-shadow(0 0 0 #d8ca7e00)}50%{filter:drop-shadow(0 6px 26px #d8ca7e4d)}}

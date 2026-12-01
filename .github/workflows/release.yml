@@ -49,17 +49,20 @@ jobs:
           gradle -p mod build --no-daemon
           Copy-Item -LiteralPath "mod\build\libs\lumos-skins-0.1.0.jar" -Destination "src-tauri\resources\lumos-skins-0.1.0.jar" -Force
 
-      - name: Build Tauri application
+      - name: Build Tauri application & NSIS installer
         env:
           VITE_LUMOS_SUPABASE_URL: ${{ vars.VITE_LUMOS_SUPABASE_URL }}
           VITE_LUMOS_SUPABASE_KEY: ${{ vars.VITE_LUMOS_SUPABASE_KEY }}
           LUMOS_MS_CLIENT_ID: ${{ vars.LUMOS_MS_CLIENT_ID }}
-        run: npm run tauri build -- --no-bundle
+        run: npm run tauri build -- --bundles nsis
 
-      - name: Build custom Windows installer
+      - name: Stage Windows NSIS installer
         run: |
           $tag = "${{ github.ref_name }}".TrimStart('v')
-          powershell -ExecutionPolicy Bypass -File installer\build.ps1 -Output "installer\build\Lumos-Setup-$tag.exe"
+          New-Item -ItemType Directory -Force -Path "installer\build" | Out-Null
+          $nsis = Get-ChildItem "src-tauri\target\release\bundle\nsis\*-setup.exe" | Select-Object -First 1 -ExpandProperty FullName
+          if (-not $nsis) { throw "NSIS installer was not generated" }
+          Copy-Item -LiteralPath $nsis -Destination "installer\build\Lumos-Setup-$tag.exe" -Force
 
       - name: Optional Authenticode signing
         env:

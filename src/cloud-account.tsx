@@ -172,12 +172,16 @@ export function CloudPresence({settings,activity}:{settings:Record<string,string
 
 export function ServerSetup({settings,save}:{settings:Record<string,string>;save:(key:string,value:string)=>Promise<void>}){
  const {t}=useI18n();
- const config=cloudConfig(settings),[url,setUrl]=useState(config.url),[key,setKey]=useState(config.key),[error,setError]=useState(''),[busy,setBusy]=useState(false);
+ const hasCustom=Boolean(settings.socialUrl?.trim());
+ const [url,setUrl]=useState(settings.socialUrl||''),[key,setKey]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false);
  return <form className="server-setup" onSubmit={e=>{e.preventDefault();setError('');try{validateCloud(url,key);setBusy(true);void save('socialUrl',new URL(url).origin).then(()=>save('socialKey',key.trim())).catch(e=>setError(cloudError(e))).finally(()=>setBusy(false))}catch(e){setError(cloudError(e))}}}>
-  <p>{t('Подготовьте проект миграцией Lumos, затем укажите его публичное подключение. Пароль PostgreSQL и service_role здесь не используются.','Initialize your project with the Lumos migration, then enter its public connection info. Postgres passwords and service_role keys are never used here.')}</p>
-  <label className="field">{t('URL проекта','Project URL')}<input type="url" value={url} onChange={e=>setUrl(e.target.value)} required placeholder="https://project.supabase.co"/></label>
-  <label className="field">{t('Публичный publishable / anon key','Public publishable / anon key')}<input value={key} onChange={e=>setKey(e.target.value)} required maxLength={2048} autoComplete="off"/></label>
+  <p>{t('По умолчанию используется встроенный сервер Lumos. Указывайте свой URL и ключ только если поднимаете собственный бэкенд.','Built-in Lumos cloud server is active by default. Only enter a custom URL and key if hosting your own backend.')}</p>
+  <label className="field">{t('URL своего проекта','Custom project URL')}<input type="url" value={url} onChange={e=>setUrl(e.target.value)} required placeholder="https://your-project.supabase.co"/></label>
+  <label className="field">{t('Публичный publishable / anon key','Public publishable / anon key')}<input type="password" value={key} onChange={e=>setKey(e.target.value)} required maxLength={2048} autoComplete="off" placeholder={hasCustom?t('Введите новый ключ','Enter new key'):t('Используется встроенный ключ','Built-in key active')}/></label>
   {error&&<p className="inline-error" role="alert">{error}</p>}
-  <button className="button" type="submit" disabled={busy}>{t('Сохранить подключение','Save connection')}</button>
+  <div className="health-actions">
+   <button className="button" type="submit" disabled={busy}>{t('Сохранить свой сервер','Save custom server')}</button>
+   {hasCustom&&<button className="button" type="button" disabled={busy} onClick={()=>{setBusy(true);void save('socialUrl','').then(()=>save('socialKey','')).then(()=>{setUrl('');setKey('')}).catch(e=>setError(cloudError(e))).finally(()=>setBusy(false))}}>{t('Вернуть встроенный','Use built-in server')}</button>}
+  </div>
  </form>;
 }

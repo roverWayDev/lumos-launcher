@@ -43,7 +43,7 @@ export function LegalModal({
         </div>
 
         {tab === 'terms' ? (
-          <div className="legal-doc" style={{ display: 'grid', gap: 10, fontSize: 13.5, lineHeight: 1.65, maxHeight: '55vh', overflowY: 'auto', paddingRight: 6 }}>
+          <div className="legal-doc" style={{ display: 'grid', gap: 12, fontSize: 13.5, lineHeight: 1.65, maxHeight: '55vh', overflowY: 'auto', padding: '14px 16px', borderRadius: 12, border: '1px solid var(--edge)', background: 'var(--surface)' }}>
             <p><strong>{t('Статья 1. Общие положения', 'Article 1. General Provisions')}</strong><br />
               {t('1.1. Настоящее Соглашение регулирует использование ПО Lumos Launcher, установщика и встроенного модуля Lumos Skins.', '1.1. This Agreement governs the use of Lumos Launcher software, its installer, and bundled Lumos Skins module.')}<br />
               {t('1.2. ПО распространяется бесплатно по лицензии MIT и не является официальным продуктом Mojang AB или Microsoft Corporation.', '1.2. Software is distributed free under the MIT License and is not affiliated with Mojang AB or Microsoft Corporation.')}
@@ -62,7 +62,7 @@ export function LegalModal({
             </p>
           </div>
         ) : (
-          <div className="legal-doc" style={{ display: 'grid', gap: 10, fontSize: 13.5, lineHeight: 1.65, maxHeight: '55vh', overflowY: 'auto', paddingRight: 6 }}>
+          <div className="legal-doc" style={{ display: 'grid', gap: 12, fontSize: 13.5, lineHeight: 1.65, maxHeight: '55vh', overflowY: 'auto', padding: '14px 16px', borderRadius: 12, border: '1px solid var(--edge)', background: 'var(--surface)' }}>
             <p><strong>{t('Статья 1. Отсутствие скрытой телеметрии', 'Article 1. Zero Hidden Telemetry')}</strong><br />
               {t('1.1. Lumos Launcher не содержит рекламы, скрытых трекеров или фонового сбора аналитики.', '1.1. Lumos Launcher contains no ads, hidden trackers, or background analytics collection.')}
             </p>

@@ -444,3 +444,13 @@
 #root .app.monochrome .bisect-active-box,#root .app.monochrome .bisect-culprit-box{padding:12px 14px;border-radius:11px;border:1px solid var(--edge);background:var(--control);display:grid;gap:10px}
 #root .app.monochrome .mclogs-result{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);background:color-mix(in srgb,var(--accent) 12%,transparent);margin-bottom:8px;font-size:12px}
 #root .app.monochrome .mclogs-result code{font-weight:650;color:var(--ink)}
+#root .app.monochrome{font-family:var(--font-family,'Segoe UI'),'Segoe UI',system-ui,sans-serif}
+#root .app.monochrome button,#root .app.monochrome input,#root .app.monochrome select,#root .app.monochrome textarea{font-family:inherit}
+#root .app.monochrome .toast{position:fixed;bottom:24px;right:24px;left:auto;z-index:2600;display:flex;align-items:center;gap:10px;padding:12px 14px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--accent) 32%,var(--edge));background:color-mix(in srgb,var(--popup,#17181d) 82%,transparent);backdrop-filter:blur(22px) saturate(150%);box-shadow:0 18px 46px #00000058;overflow:hidden;min-width:260px;max-width:460px}
+#root .app.monochrome .toast.error{border-color:#f8717155}
+#root .app.monochrome .toast-icon{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex-shrink:0;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
+#root .app.monochrome .toast.error .toast-icon{background:#f8717122;color:#f87171}
+#root .app.monochrome .toast-msg{flex:1;font-size:12px;line-height:1.45;color:var(--ink)}
+#root .app.monochrome .toast-progress{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform-origin:left;animation:toast-timer 6.5s linear forwards}
+#root .app.monochrome .toast.error .toast-progress{background:#f87171}
+@keyframes toast-timer{from{transform:scaleX(1)}to{transform:scaleX(0)}}
