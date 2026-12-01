@@ -135,9 +135,8 @@ powershell -ExecutionPolicy Bypass -File installer\build.ps1    # Нативны
 
 > [!NOTE]
 > **Windows SmartScreen, ML-антивирусы и проверка SHA-256**  
-> Инсталлятор выпускается независимым open-source проектом и пока не имеет коммерческого сертификата подписи кода. Из-за отсутствия подписи и формата самораспаковывающегося C#-архива (`installer/Setup.cs`) **Windows SmartScreen** и несколько ML-эвристик (например, `Wacatac.B!ml` или `ML.Attribute.HighConfidence`) могут давать ложное срабатывание, хотя классические движки (ESET, Bitdefender, DrWeb, Avast, AVG и др.) определяют файл как чистый.  
-> Весь код (включая установщик) полностью открыт под лицензией MIT и собирается автоматически в GitHub Actions. Всегда сверяйте `Lumos-Setup-0.2.4.exe` с `SHA256SUMS.txt` на странице [Releases](https://github.com/roverWayDev/lumos-launcher/releases/latest):  
-> `4123ffc8bd267e42b4ca3b6f8b7c9fdd63ea1cfd278d69632fc84657428aaa3b`
+> Инсталлятор выпускается независимым open-source проектом и пока не имеет коммерческого сертификата подписи кода. Из-за отсутствия подписи **Windows SmartScreen** и отдельные ML-эвристики могут давать ложное срабатывание на неподписанные `.exe` файлы.  
+> Весь код полностью открыт под лицензией MIT и собирается автоматически в GitHub Actions. Всегда сверяйте `Lumos-Setup-0.2.5.exe` с `SHA256SUMS.txt` на странице [Releases](https://github.com/roverWayDev/lumos-launcher/releases/latest).
 
 ---
 
