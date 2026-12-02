@@ -64,3 +64,45 @@ if(tocLinks.length&&'IntersectionObserver'in window){
  const ioDocs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){tocLinks.forEach(a=>a.classList.toggle('is-active',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-120px 0px -65% 0px'});
  document.querySelectorAll('.docs-section[id]').forEach(s=>ioDocs.observe(s));
 }
+(()=>{
+ const countEls=[...document.querySelectorAll('[data-dl-count]')];
+ const labelEls=[...document.querySelectorAll('[data-dl-label]')];
+ if(!countEls.length)return;
+ const CACHE_KEY='lumos_dl_stats_v1';
+ const pluralRu=(n)=>{
+  const m10=n%10,m100=n%100;
+  if(m10===1&&m100!==11)return 'скачивание';
+  if(m10>=2&&m10<=4&&(m100<12||m100>14))return 'скачивания';
+  return 'скачиваний';
+ };
+ const render=(total)=>{
+  if(!Number.isFinite(total)||total<0)return;
+  const isEn=(document.documentElement.lang||'ru').toLowerCase().startsWith('en');
+  const formatted=new Intl.NumberFormat(isEn?'en-US':'ru-RU').format(total);
+  countEls.forEach(el=>{el.textContent=formatted});
+  labelEls.forEach(el=>{el.textContent=isEn?(total===1?'download':'downloads'):pluralRu(total)});
+ };
+ try{
+  const cached=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');
+  if(cached&&typeof cached.total==='number')render(cached.total);
+ }catch{}
+ if(location.hostname==='lumos-site.test')return;
+ const refresh=async()=>{
+  try{
+   const res=await fetch('https://api.github.com/repos/roverWayDev/lumos-launcher/releases?per_page=100',{headers:{Accept:'application/vnd.github+json'}});
+   if(!res.ok)return;
+   const releases=await res.json();
+   if(!Array.isArray(releases))return;
+   let total=0;
+   for(const r of releases){
+    for(const a of (r.assets||[])){
+     if(/\.exe$/i.test(a.name||''))total+=Number(a.download_count||0);
+    }
+   }
+   render(total);
+   try{localStorage.setItem(CACHE_KEY,JSON.stringify({total,ts:Date.now()}))}catch{}
+  }catch{}
+ };
+ void refresh();
+ setInterval(()=>{if(!document.hidden)void refresh()},60000);
+})();

@@ -110,7 +110,7 @@ Many Minecraft launchers bury the game under ad banners, heavy Chromium runtimes
 
 ## Source & Security
 
-Lumos is fully open-source under the [MIT License](LICENSE): inspectable HTTPS allowlists, Windows DPAPI token encryption, `SHA-256` / `SHA-512` verification, and our [SignPath Code Signing & Security Policy](SECURITY.md).
+Lumos is fully open-source under the [GPL-3.0 License](LICENSE): inspectable HTTPS allowlists, Windows DPAPI token encryption, `SHA-256` / `SHA-512` verification, and our [SignPath Code Signing & Security Policy](SECURITY.md).
 
 ```text
 lumos-launcher/
@@ -138,12 +138,12 @@ See [BUILD.md](BUILD.md) for UI & website test scripts (`scripts/qa-v02.mjs`, `w
 > [!NOTE]
 > **Windows SmartScreen, ML Antivirus False Positives & Checksum Verification**  
 > As an independent open-source project without a commercial code-signing certificate yet, **Windows SmartScreen** and occasional machine-learning heuristics may trigger false positives on unsigned `.exe` binaries, while standard AV engines report them clean.  
-> All source code is open under MIT and built automatically in GitHub Actions. Always verify `Lumos-Setup-0.2.5.exe` against `SHA256SUMS.txt` on [Releases](https://github.com/roverWayDev/lumos-launcher/releases/latest).
+> All source code is open under **GPL-3.0** and built automatically in GitHub Actions: any modified or redistributed version must remain open-source under GPL-3.0 with attribution. The **Lumos Launcher** name, logo, and owl mascot artwork are reserved for official releases and may not be used to represent third-party forks. Always verify `Lumos-Setup-0.2.5.exe` against `SHA256SUMS.txt` on [Releases](https://github.com/roverWayDev/lumos-launcher/releases/latest).
 
 ---
 
 <div align="center">
 
-<sub>Lumos Launcher is not an official Minecraft product and is not affiliated with Mojang AB or Microsoft Corporation · <a href="LICENSE">MIT License</a></sub>
+<sub>Lumos Launcher is not an official Minecraft product and is not affiliated with Mojang AB or Microsoft Corporation · <a href="LICENSE">GPL-3.0 License</a></sub>
 
 </div>

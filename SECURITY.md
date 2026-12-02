@@ -14,5 +14,5 @@ Free Windows code signing is requested / provided under the [SignPath Foundation
 
 - **Signed artifacts**: Only official release binaries (`lumos-launcher.exe`, `Lumos-Setup-*.exe`) built reproducibly from the `main` / release tags of `github.com/roverWayDev/lumos-launcher` via GitHub Actions are submitted for signing.
 - **Approvers**: Release signing requests are reviewed and approved exclusively by repository maintainers (`roverWayDev`).
-- **Privacy & Integrity**: Signed binaries contain zero adware, bundled third-party offers, or telemetry. Source code, bundled Fabric skin mod (`mod/`), and C# installer (`installer/`) are publicly inspectable under the MIT License.
+- **Privacy & Integrity**: Signed binaries contain zero adware, bundled third-party offers, or telemetry. Source code, bundled Fabric skin mod (`mod/`), and C# installer (`installer/`) are publicly inspectable under the GPL-3.0 License.
 - **Verification**: Release checksums are published alongside every release in `SHA256SUMS.txt`.

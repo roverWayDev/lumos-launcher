@@ -110,7 +110,7 @@
 
 ## Исходный код и безопасность
 
-Весь код проекта открыт под лицензией [MIT](LICENSE): белый список HTTPS-доменов, шифрование токенов через Windows DPAPI, проверка `SHA-256` / `SHA-512` и политика безопасности в [SECURITY.md](SECURITY.md).
+Весь код проекта открыт под лицензией [GPL-3.0](LICENSE): белый список HTTPS-доменов, шифрование токенов через Windows DPAPI, проверка `SHA-256` / `SHA-512` и политика безопасности в [SECURITY.md](SECURITY.md).
 
 ```text
 lumos-launcher/
@@ -136,12 +136,12 @@ powershell -ExecutionPolicy Bypass -File installer\build.ps1    # Нативны
 > [!NOTE]
 > **Windows SmartScreen, ML-антивирусы и проверка SHA-256**  
 > Инсталлятор выпускается независимым open-source проектом и пока не имеет коммерческого сертификата подписи кода. Из-за отсутствия подписи **Windows SmartScreen** и отдельные ML-эвристики могут давать ложное срабатывание на неподписанные `.exe` файлы.  
-> Весь код полностью открыт под лицензией MIT и собирается автоматически в GitHub Actions. Всегда сверяйте `Lumos-Setup-0.2.5.exe` с `SHA256SUMS.txt` на странице [Releases](https://github.com/roverWayDev/lumos-launcher/releases/latest).
+> Весь код полностью открыт под лицензией **GPL-3.0** и собирается автоматически в GitHub Actions: любые форки и переработки обязаны оставаться открытыми под GPL-3.0 с указанием автора. Название **Lumos Launcher**, логотип и сова-маскот зарезервированы за официальными сборками и не предназначены для ребрендинга сторонних форков. Всегда сверяйте `Lumos-Setup-0.2.5.exe` с `SHA256SUMS.txt` на странице [Releases](https://github.com/roverWayDev/lumos-launcher/releases/latest).
 
 ---
 
 <div align="center">
 
-<sub>Lumos Launcher не является официальным продуктом Minecraft и не связан с Mojang AB или Microsoft Corporation · Лицензия <a href="LICENSE">MIT</a></sub>
+<sub>Lumos Launcher не является официальным продуктом Minecraft и не связан с Mojang AB или Microsoft Corporation · Лицензия <a href="LICENSE">GPL-3.0</a></sub>
 
 </div>
