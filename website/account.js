@@ -199,7 +199,15 @@ function renderReviews(rows){
   const head=document.createElement('div');
   head.className='review-card-head';
   const name=document.createElement('strong');
-  name.textContent=r.lumos_profiles?.username||'Игрок Lumos';
+  const uname=r.lumos_profiles?.username||'Игрок Lumos';
+  name.textContent=uname;
+  if(r.lumos_profiles?.badge==='owner'||uname.toLowerCase()==='samiyrealniy'){
+   const b=document.createElement('span');
+   b.className='review-owner-badge';
+   b.title='Владелец Lumos Launcher';
+   b.textContent='✓';
+   name.appendChild(b);
+  }
   const stars=document.createElement('span');
   stars.className='review-card-stars';
   stars.textContent='★'.repeat(Math.max(1,Math.min(5,Number(r.rating||5))));
@@ -217,7 +225,7 @@ async function loadReviews(){
  if(!reviewGrid||location.hostname==='lumos-site.test')return;
  try{
   const c=await getClient();
-  const {data,error}=await c.from('lumos_reviews').select('id,rating,body,created_at,lumos_profiles(username)').order('created_at',{ascending:false}).limit(12);
+  const {data,error}=await c.from('lumos_reviews').select('id,rating,body,created_at,lumos_profiles(username,badge)').order('created_at',{ascending:false}).limit(12);
   if(!error&&Array.isArray(data))renderReviews(data);
  }catch{}
 }

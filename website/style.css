@@ -163,7 +163,8 @@ html[data-theme=light]{--sage:#4f6b49}
 .reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
 .review-card{padding:20px;border-radius:18px;border:1px solid var(--glass-line);background:var(--glass-bg);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);box-shadow:var(--glass-shine);display:grid;gap:10px}
 .review-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.review-card-head strong{color:var(--ink);font-size:15px}
+.review-card-head strong{color:var(--ink);font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.review-owner-badge{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:999px;background:linear-gradient(135deg,#34d399,#10b981);color:#06281c;font-size:10px;font-weight:900}
 .review-card-stars{color:#fbbf24;letter-spacing:2px;font-size:14px}
 .review-card p{margin:0;color:var(--ink);font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
 .review-card small{color:var(--muted);font-size:12px}

@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://roverwaydev.github.io/lumos-launcher/">
-  <img src="docs/img/lumos-banner.svg" alt="Lumos Launcher — v0.2.4" width="100%">
+  <img src="docs/img/lumos-banner.svg" alt="Lumos Launcher — v0.2.7" width="100%">
 </a>
 
 <br>
@@ -28,6 +28,7 @@
 - **Isolated Instances & NTFS Hardlinks:** Share identical `.jar` mods across packs without duplicating gigabytes on disk.
 - **Modrinth & CurseForge Catalog:** Rust-cached mod/shader icons & gallery previews, SHA-512 verification, automatic dependency resolution, and 1-click mod rollback.
 - **Crash Doctor & Bisection:** Automatic crash triage, `mclo.gs` log upload with path/token redaction, and binary mod bisection.
+- **4K Wallpapers, 13+ FPS Mods & Auto-Update:** 4 exclusive 4K wallpapers, *Lumos FPS+ Ultra* (13+ optimization mods), 1-click `options.txt`/Sodium copy, silent self-update (`/S`), and built-in redacted bug reports.
 - **3D Skin Studio & Social:** Bundled `Lumos Skins` + CustomSkinLoader, local & optional Supabase cloud profiles, friends chat with photo attachments (`Ctrl+V`), and co-op rooms.
 - **Verifiable Builds:** Every release is tested and built in GitHub Actions with `SHA256SUMS.txt` checksums (and VirusTotal scan when `VT_API_KEY` is configured).
 
@@ -138,7 +139,7 @@ See [BUILD.md](BUILD.md) for UI & website test scripts (`scripts/qa-v02.mjs`, `w
 > [!NOTE]
 > **Windows SmartScreen, ML Antivirus False Positives & Checksum Verification**  
 > As an independent open-source project without a commercial code-signing certificate yet, **Windows SmartScreen** and occasional machine-learning heuristics may trigger false positives on unsigned `.exe` binaries, while standard AV engines report them clean.  
-> All source code is open under **GPL-3.0** and built automatically in GitHub Actions: any modified or redistributed version must remain open-source under GPL-3.0 with attribution. The **Lumos Launcher** name, logo, and owl mascot artwork are reserved for official releases and may not be used to represent third-party forks. Always verify `Lumos-Setup-0.2.5.exe` against `SHA256SUMS.txt` on [Releases](https://github.com/roverWayDev/lumos-launcher/releases/latest).
+> All source code is open under **GPL-3.0** and built automatically in GitHub Actions: any modified or redistributed version must remain open-source under GPL-3.0 with attribution. The **Lumos Launcher** name, logo, and owl mascot artwork are reserved for official releases and may not be used to represent third-party forks. Always verify `Lumos-Setup-0.2.7.exe` against `SHA256SUMS.txt` on [Releases](https://github.com/roverWayDev/lumos-launcher/releases/latest).
 
 ---
 

@@ -1,6 +1,6 @@
 import type {SupabaseClient} from '@supabase/supabase-js';
 import {api,desktop} from './api';
-export type CloudProfile={id:string;username:string;skin_hash:string|null;skin_model:'default'|'slim'};
+export type CloudProfile={id:string;username:string;skin_hash:string|null;skin_model:'default'|'slim';badge?:string|null};
 let connection:{key:string;value:Promise<SupabaseClient>}|null=null;
 export function cloudConfig(settings:Record<string,string>){const env=(import.meta as unknown as {env:Record<string,string>}).env;return {url:settings.socialUrl||env.VITE_LUMOS_SUPABASE_URL||'',key:settings.socialKey||env.VITE_LUMOS_SUPABASE_KEY||''}}
 export function validateCloud(url:string,key:string){

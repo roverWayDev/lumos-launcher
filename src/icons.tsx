@@ -48,3 +48,8 @@ const paths:Record<string,string>={
  trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7'
 };
 export function Icon({name,size=20,style}:{name:string;size?:number;style?:CSSProperties}){const solid=false;return <svg width={size} height={size} viewBox="0 0 24 24" fill={solid?'currentColor':'none'} fillRule={solid?'evenodd':undefined} stroke={solid?'none':'currentColor'} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={style}><path d={paths[name]||paths.spark}/></svg>}
+export function OwnerBadge({username,badge}:{username?:string|null;badge?:string|null}){
+ const owner=badge==='owner'||(username||'').trim().toLowerCase()==='samiyrealniy';
+ if(!owner)return null;
+ return <span className="lumos-owner-badge" title="Владелец Lumos Launcher" aria-label="Владелец Lumos Launcher"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>;
+}

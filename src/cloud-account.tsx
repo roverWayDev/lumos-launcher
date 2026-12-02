@@ -1,7 +1,7 @@
 import {useEffect,useState} from 'react';
 import type {Session,SupabaseClient} from '@supabase/supabase-js';
 import {useI18n} from './i18n';
-import {Icon} from './icons';
+import {Icon,OwnerBadge} from './icons';
 import {LegalModal} from './legal';
 import {cloudError,getCloud,isNetworkError,type CloudProfile,cloudConfig,validateCloud} from './cloud';
 
@@ -96,7 +96,7 @@ export function CloudAccount({settings,onSignedIn}:{settings:Record<string,strin
    <div className="signed-in-profile">
     <span className="account-avatar">{(profile?.username||'L')[0]}</span>
     <div>
-     <strong>{profile?.username||t('Аккаунт Lumos','Lumos Account')}</strong>
+     <strong>{profile?.username||t('Аккаунт Lumos','Lumos Account')}<OwnerBadge username={profile?.username} badge={profile?.badge}/></strong>
      <p>{session.user.email}</p>
      <small>{t('Друзья, переписка и общий скин','Friends, chat, and synced skin')}</small>
     </div>
