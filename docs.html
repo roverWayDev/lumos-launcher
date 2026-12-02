@@ -16,7 +16,7 @@
 <header class="header"><a href="index.html" class="brand" aria-label="Lumos — на главную"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m20 3 4 12 13 5-13 4-4 13-5-13L3 20l12-5Z"/></svg>Lumos</a><nav aria-label="Навигация сайта"><a href="index.html">Главная</a><a href="download.html">Скачать</a><a href="news.html">Новости</a><a href="docs.html" aria-current="page">Документация</a><a href="roadmap.html">Перспективы</a><a href="https://github.com/roverWayDev/lumos-launcher" target="_blank" rel="noopener">GitHub ↗</a></nav><button class="theme-toggle" type="button" aria-label="Включить светлую тему" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>Светлая тема</span></button></header>
 <main id="main">
 <section class="page-hero">
-<p class="section-label">Руководство пользователя · Lumos 0.2.7</p>
+<p class="section-label">Руководство пользователя · Lumos 0.2.8</p>
 <h1>Документация Lumos</h1>
 <p class="lead">Подробный справочник по установке, портативному запуску, пресетам, JVM, темам, диагностике и правовым условиям.</p>
 </section>
@@ -40,7 +40,7 @@
 <div class="docs-body">
 <section class="docs-section" id="quickstart">
 <h2>01 · Быстрый старт и требования</h2>
-<p>Скачайте установщик <code>Lumos-Setup-0.2.7.exe</code> со страницы <a href="download.html">Скачать</a>. После установки укажите локальный ник (3–16 символов латиницей, цифр или <code>_</code>) — регистрация и лицензия не требуются.</p>
+<p>Скачайте установщик <code>Lumos-Setup-0.2.8.exe</code> со страницы <a href="download.html">Скачать</a>. После установки укажите локальный ник (3–16 символов латиницей, цифр или <code>_</code>) — регистрация и лицензия не требуются.</p>
 <ul>
 <li><strong>ОС:</strong> Windows 10 / 11 (x64) с WebView2 Runtime (встроен в Windows 11 и обновлённую Windows 10).</li>
 <li><strong>Потребление ОЗУ:</strong> ~47 МБ в покое (ядро Tauri 2 + Rust).</li>
@@ -151,7 +151,7 @@
 <section class="docs-section" id="security">
 <h2>11 · Безопасность, SHA-256 и SmartScreen</h2>
 <p>Исходный код полностью открыт под лицензией GNU GPL-3.0 и собирается автоматически в GitHub Actions. Перед запуском установщика всегда сверяйте его контрольную сумму с файлом <code>SHA256SUMS.txt</code> в релизе:</p>
-<div class="docs-code-wrap"><pre class="docs-code">Get-FileHash .\Lumos-Setup-0.2.7.exe -Algorithm SHA256</pre><button type="button" class="docs-copy-btn" data-copy-code>Копировать</button></div>
+<div class="docs-code-wrap"><pre class="docs-code">Get-FileHash .\Lumos-Setup-0.2.8.exe -Algorithm SHA256</pre><button type="button" class="docs-copy-btn" data-copy-code>Копировать</button></div>
 <p>Пока у проекта нет коммерческого сертификата подписи кода, Windows SmartScreen может показывать стандартное предупреждение о новом <code>.exe</code> — это нормально для неподписанных open-source сборок.</p>
 </section>
 

@@ -201,7 +201,7 @@ function renderReviews(rows){
   const name=document.createElement('strong');
   const uname=r.lumos_profiles?.username||'Игрок Lumos';
   name.textContent=uname;
-  if(r.lumos_profiles?.badge==='owner'||uname.toLowerCase()==='samiyrealniy'){
+  if(r.lumos_profiles?.badge==='owner'){
    const b=document.createElement('span');
    b.className='review-owner-badge';
    b.title='Владелец Lumos Launcher';
