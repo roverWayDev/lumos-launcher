@@ -109,6 +109,7 @@ form.addEventListener('submit',async e=>{
     document.querySelector('#account-connected').hidden=false;
     document.querySelector('#connected-name').textContent=data.user?.user_metadata?.username||'Аккаунт Lumos';
     status.textContent='Пароль успешно обновлён, вы вошли в аккаунт.';
+    syncReviewUser(data.user);
    }
    return;
   }
@@ -126,6 +127,7 @@ form.addEventListener('submit',async e=>{
    document.querySelector('#account-connected').hidden=false;
    document.querySelector('#connected-name').textContent=result.data.user.user_metadata?.username||'Аккаунт Lumos';
    status.textContent='Вы вошли. Сессия хранится только до перезагрузки страницы.';
+   syncReviewUser(result.data.user);
   }
  }catch(error){
   status.textContent=errors[error.code]||error.message||'Не удалось подключиться. Повторите позже.';
@@ -145,5 +147,100 @@ document.querySelector('#account-logout').addEventListener('click',async()=>{
   modeButtons.forEach(b=>b.disabled=false);
   setMode('login');
   status.textContent='Вы вышли из аккаунта.';
+  syncReviewUser(null);
  }catch(e){status.textContent=e.message;}
 });
+
+let currentUser=null,selectedRating=5;
+const reviewGrid=document.querySelector('#reviews-grid'),
+ reviewSummary=document.querySelector('#reviews-summary'),
+ reviewAuthPrompt=document.querySelector('#review-auth-prompt'),
+ reviewForm=document.querySelector('#review-form'),
+ reviewAuthorName=document.querySelector('#review-author-name'),
+ reviewBody=document.querySelector('#review-body'),
+ reviewStatus=document.querySelector('#review-status'),
+ starBtns=[...document.querySelectorAll('.review-stars button')];
+
+function paintStars(val){
+ selectedRating=val;
+ starBtns.forEach(b=>{
+  const r=Number(b.dataset.rating||0);
+  b.classList.toggle('is-lit',r<=val);
+  b.setAttribute('aria-pressed',String(r===val));
+ });
+}
+starBtns.forEach(b=>b.addEventListener('click',()=>paintStars(Number(b.dataset.rating||5))));
+paintStars(5);
+
+function syncReviewUser(user){
+ currentUser=user;
+ if(!reviewAuthPrompt||!reviewForm)return;
+ reviewAuthPrompt.hidden=Boolean(user);
+ reviewForm.hidden=!user;
+ if(user&&reviewAuthorName)reviewAuthorName.textContent=user.user_metadata?.username||'Игрок Lumos';
+}
+
+function renderReviews(rows){
+ if(!reviewGrid)return;
+ reviewGrid.textContent='';
+ if(!rows||!rows.length){
+  const empty=document.createElement('p');
+  empty.className='muted';
+  empty.textContent='Отзывов пока нет — станьте первым, кто поделится впечатлением!';
+  reviewGrid.appendChild(empty);
+  if(reviewSummary)reviewSummary.textContent='Оставить отзыв могут авторизованные пользователи Lumos.';
+  return;
+ }
+ const avg=(rows.reduce((s,r)=>s+Number(r.rating||5),0)/rows.length).toFixed(1);
+ if(reviewSummary)reviewSummary.textContent=`Средняя оценка: ${avg} ★ · Отзывов: ${rows.length}`;
+ rows.forEach(r=>{
+  const card=document.createElement('article');
+  card.className='review-card';
+  const head=document.createElement('div');
+  head.className='review-card-head';
+  const name=document.createElement('strong');
+  name.textContent=r.lumos_profiles?.username||'Игрок Lumos';
+  const stars=document.createElement('span');
+  stars.className='review-card-stars';
+  stars.textContent='★'.repeat(Math.max(1,Math.min(5,Number(r.rating||5))));
+  head.append(name,stars);
+  const body=document.createElement('p');
+  body.textContent=r.body||'';
+  const date=document.createElement('small');
+  date.textContent=r.created_at?new Date(r.created_at).toLocaleDateString('ru-RU'):'';
+  card.append(head,body,date);
+  reviewGrid.appendChild(card);
+ });
+}
+
+async function loadReviews(){
+ if(!reviewGrid||location.hostname==='lumos-site.test')return;
+ try{
+  const c=await getClient();
+  const {data,error}=await c.from('lumos_reviews').select('id,rating,body,created_at,lumos_profiles(username)').order('created_at',{ascending:false}).limit(12);
+  if(!error&&Array.isArray(data))renderReviews(data);
+ }catch{}
+}
+
+reviewForm?.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!currentUser)return;
+ const text=(reviewBody?.value||'').trim();
+ if(text.length<5){if(reviewStatus)reviewStatus.textContent='Минимум 5 символов.';return;}
+ const btn=document.querySelector('#review-submit');
+ if(btn)btn.disabled=true;
+ if(reviewStatus)reviewStatus.textContent='Публикуем…';
+ try{
+  const c=await getClient();
+  const {error}=await c.from('lumos_reviews').upsert({user_id:currentUser.id,rating:selectedRating,body:text},{onConflict:'user_id'});
+  if(error)throw error;
+  if(reviewStatus)reviewStatus.textContent='Отзыв опубликован!';
+  await loadReviews();
+ }catch(err){
+  if(reviewStatus)reviewStatus.textContent=errors[err?.code]||err?.message||'Не удалось сохранить отзыв.';
+ }finally{
+  if(btn)btn.disabled=false;
+ }
+});
+
+void loadReviews();
