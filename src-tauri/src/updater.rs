@@ -152,7 +152,29 @@ pub async fn install_update(
                 return Err("Контрольная сумма SHA-256 обновления не совпала".into());
             }
         }
-        std::process::Command::new(&dest).spawn().map_err(err)?;
+        #[cfg(target_os = "windows")]
+        {
+            use std::os::windows::process::CommandExt;
+            const CREATE_NO_WINDOW: u32 = 0x08000000;
+            let dest_str = dest.to_string_lossy().replace('"', "");
+            let exe_str = std::env::current_exe()
+                .map(|p| p.to_string_lossy().replace('"', ""))
+                .unwrap_or_default();
+            let cmd_line = if exe_str.is_empty() {
+                format!("timeout /t 2 /nobreak >nul & \"{dest_str}\" /S")
+            } else {
+                format!("timeout /t 2 /nobreak >nul & \"{dest_str}\" /S & start \"\" \"{exe_str}\"")
+            };
+            std::process::Command::new("cmd.exe")
+                .args(["/C", &cmd_line])
+                .creation_flags(CREATE_NO_WINDOW)
+                .spawn()
+                .map_err(err)?;
+        }
+        #[cfg(not(target_os = "windows"))]
+        {
+            std::process::Command::new(&dest).spawn().map_err(err)?;
+        }
         Ok(())
     }
     .await;

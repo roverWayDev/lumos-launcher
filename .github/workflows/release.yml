@@ -51,9 +51,9 @@ jobs:
 
       - name: Build Tauri application & NSIS installer
         env:
-          VITE_LUMOS_SUPABASE_URL: ${{ vars.VITE_LUMOS_SUPABASE_URL }}
-          VITE_LUMOS_SUPABASE_KEY: ${{ vars.VITE_LUMOS_SUPABASE_KEY }}
-          LUMOS_MS_CLIENT_ID: ${{ vars.LUMOS_MS_CLIENT_ID }}
+          VITE_LUMOS_SUPABASE_URL: ${{ vars.VITE_LUMOS_SUPABASE_URL || secrets.VITE_LUMOS_SUPABASE_URL }}
+          VITE_LUMOS_SUPABASE_KEY: ${{ vars.VITE_LUMOS_SUPABASE_KEY || secrets.VITE_LUMOS_SUPABASE_KEY }}
+          LUMOS_MS_CLIENT_ID: ${{ vars.LUMOS_MS_CLIENT_ID || secrets.LUMOS_MS_CLIENT_ID }}
         run: npm run tauri build -- --bundles nsis
 
       - name: Stage Windows NSIS installer

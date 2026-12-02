@@ -51,7 +51,7 @@ export function ServerStatusPanel({lang='ru',savedServers,onSaveServers,notify,o
     <small>{t('Пинг, онлайн и быстрый вход в один клик','Live ping, player count & 1-click join')}</small>
    </div>
    <div className="home-servers-actions">
-    {!list.length&&<button type="button" className="button" onClick={()=>void onSaveServers('mc.hypixel.net,play.funtime.su')}>{t('Добавить примеры','Add examples')}</button>}
+    {!list.length&&<button type="button" className="button" onClick={()=>void onSaveServers('mc.hypixel.net,play.funtime.su,play.reallyworld.ru')}>{t('Добавить популярные серверы','Add popular servers')}</button>}
     {list.length>0&&<button type="button" className="icon-button" title={t('Обновить статус серверов','Refresh servers')} disabled={loading} onClick={()=>void refresh(list)}><Icon name="refresh" size={16}/></button>}
    </div>
   </div>
