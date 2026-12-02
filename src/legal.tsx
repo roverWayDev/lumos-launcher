@@ -30,7 +30,7 @@ export function LegalModal({
         </button>
         <h2>{title}</h2>
         <p className="muted">
-          {t('Редакция № 1.2 от 02.12.2026 · Copyright (C) 2026 roverWayDev · Лицензия GNU GPL-3.0 (Open Source)', 'Revision 1.2 (Dec 2, 2026) · Copyright (C) 2026 roverWayDev · GNU GPL-3.0 Open Source License')}
+          {t('Редакция № 2.1 от 02.12.2026 · Copyright (C) 2026 roverWayDev · Лицензия GNU GPL-3.0-only (Open Source)', 'Revision 2.1 (Dec 2, 2026) · Copyright (C) 2026 roverWayDev · GNU GPL-3.0-only Open Source License')}
         </p>
 
         <div className="account-mode compact-tabs" role="tablist" style={{ marginBottom: 14 }}>
