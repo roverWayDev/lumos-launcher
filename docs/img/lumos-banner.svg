@@ -50,7 +50,7 @@
     <text x="187" y="17" text-anchor="middle" fill="#dcdfe6">RUST · TAURI 2 · REACT</text>
 
     <rect x="282" y="0" width="128" height="26" rx="7" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.14"/>
-    <text x="346" y="17" text-anchor="middle" fill="#dcdfe6">EN / RU · MIT</text>
+    <text x="346" y="17" text-anchor="middle" fill="#dcdfe6">EN / RU · GPL-3.0</text>
   </g>
 
   <!-- Right Constellation Owl -->
