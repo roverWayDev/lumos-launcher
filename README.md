@@ -17,7 +17,7 @@
 [![License](https://img.shields.io/github/license/roverWayDev/lumos-launcher?style=flat-square&color=5f7a58)](LICENSE)
 [![Boosty](https://img.shields.io/badge/Support-Boosty_%E2%9D%A4-f15f2c?style=flat-square)](https://boosty.to/lumos.launcher/donate)
 
-[**Download Installer (.exe)**](https://github.com/roverWayDev/lumos-launcher/releases/latest) · [**Live Website**](https://roverwaydev.github.io/lumos-launcher/) · [**💛 Support on Boosty**](https://boosty.to/lumos.launcher/donate) · [**TikTok**](https://www.tiktok.com/@lumos_launcher) · [**Terms**](https://roverwaydev.github.io/lumos-launcher/terms.html) · [**Privacy**](https://roverwaydev.github.io/lumos-launcher/privacy.html) · [**Русский**](README.ru.md) · [**Build Guide**](BUILD.md)
+[**Download Installer (.exe)**](https://github.com/roverWayDev/lumos-launcher/releases/latest) · [**Live Website**](https://roverwaydev.github.io/lumos-launcher/) · [**News**](https://roverwaydev.github.io/lumos-launcher/news.html) · [**Docs**](https://roverwaydev.github.io/lumos-launcher/docs.html) · [**💛 Support on Boosty**](https://boosty.to/lumos.launcher/donate) · [**TikTok**](https://www.tiktok.com/@lumos_launcher) · [**Terms**](https://roverwaydev.github.io/lumos-launcher/terms.html) · [**Privacy**](https://roverwaydev.github.io/lumos-launcher/privacy.html) · [**Русский**](README.ru.md) · [**Build Guide**](BUILD.md)
 
 </div>
 
@@ -28,7 +28,8 @@
 - **Isolated Instances & NTFS Hardlinks:** Share identical `.jar` mods across packs without duplicating gigabytes on disk.
 - **Modrinth & CurseForge Catalog:** Rust-cached mod/shader icons & gallery previews, SHA-512 verification, automatic dependency resolution, and 1-click mod rollback.
 - **Crash Doctor & Bisection:** Automatic crash triage, `mclo.gs` log upload with path/token redaction, and binary mod bisection.
-- **4K Wallpapers, 13+ FPS Mods & Auto-Update:** 4 exclusive 4K wallpapers, *Lumos FPS+ Ultra* (13+ optimization mods), 1-click `options.txt`/Sodium copy, silent self-update (`/S`), and built-in redacted bug reports.
+- **Modern Glass UI & StateArt Vector Graphics:** Liquid-glass surfaces, dark & light themes, custom accent colors, 4K wallpapers, live ASCII sky scenes, and crisp theme-aware `StateArt` SVG illustrations.
+- **13+ FPS Mods & Silent Auto-Update:** *Lumos FPS+ Ultra* preset, 1-click `options.txt`/Sodium copy, silent self-update (`/S`) with `SHA-256` verification, and built-in redacted bug reports.
 - **3D Skin Studio & Social:** Bundled `Lumos Skins` + CustomSkinLoader, local & optional Supabase cloud profiles, friends chat with photo attachments (`Ctrl+V`), and co-op rooms.
 - **Verifiable Builds:** Every release is tested and built in GitHub Actions with `SHA256SUMS.txt` checksums (and VirusTotal scan when `VT_API_KEY` is configured).
 
@@ -83,7 +84,7 @@ Many Minecraft launchers bury the game under ad banners, heavy Chromium runtimes
 
 ## Quick Start & System Requirements
 
-1. **Download [`Lumos-Setup-0.2.0.exe`](https://github.com/roverWayDev/lumos-launcher/releases/latest)** (`~28.7 MB`) — clean native Windows installer with zero adware or bundled telemetry.
+1. **Download [`Lumos-Setup-0.2.8.exe`](https://github.com/roverWayDev/lumos-launcher/releases/latest)** (`~28.9 MB`) — clean native Windows installer with zero adware or bundled telemetry.
 2. **Create or import an instance** — pick any starter template, Minecraft version & loader (`Vanilla`, `Fabric`, `Quilt`, `Forge`, `NeoForge`), or import an existing pack.
 3. **Press `Enter` or click Play** — Lumos verifies hashes and prepares Eclipse Temurin Java automatically. Installed instances also run offline.
 
@@ -104,6 +105,7 @@ Many Minecraft launchers bury the game under ad banners, heavy Chromium runtimes
 - [x] 3D Skin Wardrobe, `lumos-skins` mod (Fabric 1.20.1+) & `CustomSkinLoader` sync
 - [x] Lumos Account (friends, chat, co-op rooms, password reset) & optional Microsoft OAuth
 - [x] Bilingual EN / RU UI, 1-click Home server join & instance screenshots gallery
+- [x] Silent SHA-256 self-update, redacted bug reports & live website player reviews
 - [~] SignPath Foundation open-source code signing review ([SECURITY.md](SECURITY.md))
 - [ ] Native `lumos-skins` builds for Forge / NeoForge / Quilt
 

@@ -17,7 +17,7 @@
 [![License](https://img.shields.io/github/license/roverWayDev/lumos-launcher?style=flat-square&color=5f7a58)](LICENSE)
 [![Boosty](https://img.shields.io/badge/%D0%9F%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D1%82%D1%8C-Boosty_%F0%9F%92%9B-f15f2c?style=flat-square)](https://boosty.to/lumos.launcher/donate)
 
-[**Скачать установщик (.exe)**](https://github.com/roverWayDev/lumos-launcher/releases/latest) · [**Сайт проекта**](https://roverwaydev.github.io/lumos-launcher/) · [**💛 Поддержать на Boosty**](https://boosty.to/lumos.launcher/donate) · [**TikTok**](https://www.tiktok.com/@lumos_launcher) · [**Соглашение**](https://roverwaydev.github.io/lumos-launcher/terms.html) · [**Конфиденциальность**](https://roverwaydev.github.io/lumos-launcher/privacy.html) · [**English**](README.md) · [**Build Guide**](BUILD.md)
+[**Скачать установщик (.exe)**](https://github.com/roverWayDev/lumos-launcher/releases/latest) · [**Сайт проекта**](https://roverwaydev.github.io/lumos-launcher/) · [**Новости**](https://roverwaydev.github.io/lumos-launcher/news.html) · [**Документация**](https://roverwaydev.github.io/lumos-launcher/docs.html) · [**💛 Поддержать на Boosty**](https://boosty.to/lumos.launcher/donate) · [**TikTok**](https://www.tiktok.com/@lumos_launcher) · [**Соглашение**](https://roverwaydev.github.io/lumos-launcher/terms.html) · [**Конфиденциальность**](https://roverwaydev.github.io/lumos-launcher/privacy.html) · [**English**](README.md) · [**Build Guide**](BUILD.md)
 
 </div>
 
@@ -28,7 +28,8 @@
 - **Изоляция сборок и NTFS hardlinks:** одинаковые `.jar` модов переиспользуются без дублирования гигабайтов на диске.
 - **Каталог Modrinth и CurseForge:** кэширование иконок и скриншотов через Rust, проверка SHA-512, автоподбор зависимостей и откат модов в 1 клик.
 - **Краш-доктор и бисекция:** автопоиск проблемного мода при вылетах, отправка лога на `mclo.gs` с очисткой путей и токенов.
-- **4K-обои, 13+ FPS модов и автообновление:** 4 эксклюзивных 4K-обоев, сборка *Lumos FPS+ Ultra* (13+ модов), копирование `options.txt`/Sodium в 1 клик, тихое автообновление (`/S`) и форма баг-репортов.
+- **Стеклянный UI и векторная графика StateArt:** тёмная и светлая темы, любые акцентные цвета, 4K-обои, живые ASCII-сцены и единые векторные SVG-иллюстрации.
+- **13+ FPS-модов и тихое автообновление:** пресет *Lumos FPS+ Ultra*, копирование `options.txt`/Sodium в 1 клик, тихое обновление (`/S`) с проверкой `SHA-256` и встроенная форма баг-репортов.
 - **3D-гардероб и друзья:** встроенный мод `Lumos Skins`, локальные и облачные профили, чат с фото (`Ctrl+V`) и кооп-комнаты.
 - **Прозрачная сборка:** каждый релиз проходит тесты и собирается в GitHub Actions с `SHA256SUMS.txt` (и автопроверкой VirusTotal при наличии `VT_API_KEY`).
 
@@ -83,7 +84,7 @@
 
 ## Быстрый старт и системные требования
 
-1. **Скачайте [`Lumos-Setup-0.2.0.exe`](https://github.com/roverWayDev/lumos-launcher/releases/latest)** (`~28.7 МБ`) — чистый нативный установщик без рекламы и скрытых служб.
+1. **Скачайте [`Lumos-Setup-0.2.8.exe`](https://github.com/roverWayDev/lumos-launcher/releases/latest)** (`~28.9 МБ`) — чистый нативный установщик без рекламы и скрытых служб.
 2. **Создайте или перенесите сборку** — выберите стартовый шаблон, версию и загрузчик (`Vanilla`, `Fabric`, `Quilt`, `Forge`, `NeoForge`) или импортируйте существующую папку.
 3. **Нажмите `Enter` или «Играть»** — Lumos проверит контрольные суммы и сам подготовит Eclipse Temurin Java. Уже установленные сборки работают и без интернета.
 
@@ -104,6 +105,7 @@
 - [x] 3D-гардероб скинов, встроенный мод `lumos-skins` (Fabric 1.20.1+) и `CustomSkinLoader`
 - [x] Аккаунт Lumos (друзья, чат, комнаты, сброс пароля по почте) и опциональный вход Microsoft
 - [x] Полная локализация RU / EN, вход на сервер с Главной и галерея скриншотов сборки
+- [x] Тихое автообновление (SHA-256), встроенные баг-репорты и отзывы игроков на сайте
 - [~] Оформление бесплатной подписи кода через **SignPath Foundation** ([SECURITY.md](SECURITY.md))
 - [ ] Нативные версии мода `lumos-skins` для Forge / NeoForge / Quilt
 
