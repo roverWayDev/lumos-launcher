@@ -153,14 +153,21 @@ export function CloudAccount({settings,onSignedIn}:{settings:Record<string,strin
  </section>;
 }
 
-export function CloudPresence({settings,activity}:{settings:Record<string,string>;activity:string}){
+export function CloudPresence({settings,activity,onProfile}:{settings:Record<string,string>;activity:string;onProfile?:(p:{username:string;badge?:string|null}|null)=>void}){
  useEffect(()=>{
   let alive=true,stop:(()=>void)|undefined,timer:ReturnType<typeof setInterval>|undefined;
   void getCloud(settings).then(client=>{
    if(!client||!alive)return;
    let id:string|null=null;
    const update=()=>{if(id)void client.from('lumos_presence').upsert({user_id:id,last_seen:new Date().toISOString(),activity}).then(()=>{})};
-   const set=(session:Session|null)=>{id=session?.user.id||null;queueMicrotask(update)};
+   const syncProfile=(uid:string|null)=>{
+    if(!onProfile)return;
+    if(!uid){onProfile(null);return;}
+    void client.from('lumos_profiles').select('username,badge').eq('id',uid).single().then(({data})=>{
+     if(alive&&data?.username)onProfile({username:data.username,badge:data.badge});
+    });
+   };
+   const set=(session:Session|null)=>{id=session?.user.id||null;queueMicrotask(update);syncProfile(id)};
    void client.auth.getSession().then(({data})=>{if(alive)set(data.session)});
    const sub=client.auth.onAuthStateChange((_event,s)=>{if(alive)set(s)});
    stop=()=>sub.data.subscription.unsubscribe();

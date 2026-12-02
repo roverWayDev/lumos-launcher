@@ -186,6 +186,12 @@
 .lumos-state-art .lsa-ink-fill{fill:var(--ink,#f1f3ef)}
 .lumos-state-art .lsa-muted-fill{fill:var(--secondary,#9aa0a6)}
 
+/* Floating rounded topbar & clean pill settings-nav */
+#root .app.monochrome .topbar{margin:12px 24px 0!important;top:42px!important;border-radius:16px!important;border:1px solid var(--edge)!important;padding-inline:18px!important}
+#root .app.monochrome .settings-nav button{border-radius:999px!important;border:1px solid transparent!important}
+#root .app.monochrome .settings-nav button.active{background:var(--selected)!important;border-color:var(--edge-hover)!important;color:var(--ink)!important;box-shadow:none!important}
+#root .app.monochrome .settings-nav button::after{display:none!important}
+
 /* Search clear button & subtle UI polish */
 .search-field{position:relative}
 .search-field .search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:24px;height:24px;padding:0;border:none;border-radius:999px;background:var(--control);color:var(--secondary);display:grid;place-items:center;cursor:pointer;transition:background .15s ease,color .15s ease}
