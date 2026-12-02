@@ -161,9 +161,9 @@ pub async fn install_update(
                 .map(|p| p.to_string_lossy().replace('"', ""))
                 .unwrap_or_default();
             let cmd_line = if exe_str.is_empty() {
-                format!("timeout /t 2 /nobreak >nul & \"{dest_str}\" /S")
+                format!("timeout /t 3 /nobreak >nul & \"{dest_str}\" /S")
             } else {
-                format!("timeout /t 2 /nobreak >nul & \"{dest_str}\" /S & start \"\" \"{exe_str}\"")
+                format!("timeout /t 3 /nobreak >nul & \"{dest_str}\" /S & start \"\" \"{exe_str}\"")
             };
             std::process::Command::new("cmd.exe")
                 .args(["/C", &cmd_line])

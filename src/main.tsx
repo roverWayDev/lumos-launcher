@@ -629,10 +629,11 @@ function FeedbackModal({settings,onClose,notify}:{settings:Record<string,string>
      system_summary:attach?summary:'',
      redacted_logs:attach?(bundle?.redactedLogs||''):'',
     });
-    if(error)throw error;
-    notify(t('Спасибо! Отчёт отправлен разработчику.','Thank you! Feedback sent to developer.'));
-    onClose();
-    return;
+    if(!error){
+     notify(t('Спасибо! Отчёт отправлен разработчику.','Thank you! Feedback sent to developer.'));
+     onClose();
+     return;
+    }
    }
    const body=[message.trim(),'',attach?`System: ${summary}`:'',attach&&bundle?.redactedLogs?`\`\`\`\n${bundle.redactedLogs.slice(0,1200)}\n\`\`\``:''].filter(Boolean).join('\n');
    void navigator.clipboard.writeText(`${title.trim()}\n\n${body}`).catch(()=>{});
