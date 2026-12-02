@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://roverwaydev.github.io/lumos-launcher/">
-  <img src="docs/img/lumos-banner.svg" alt="Lumos Launcher — v0.2.7" width="100%">
+  <img src="docs/img/lumos-banner.svg" alt="Lumos Launcher — v0.2.8" width="100%">
 </a>
 
 <br>
@@ -139,7 +139,7 @@ See [BUILD.md](BUILD.md) for UI & website test scripts (`scripts/qa-v02.mjs`, `w
 > [!NOTE]
 > **Windows SmartScreen, ML Antivirus False Positives & Checksum Verification**  
 > As an independent open-source project without a commercial code-signing certificate yet, **Windows SmartScreen** and occasional machine-learning heuristics may trigger false positives on unsigned `.exe` binaries, while standard AV engines report them clean.  
-> All source code is open under **GPL-3.0** and built automatically in GitHub Actions: any modified or redistributed version must remain open-source under GPL-3.0 with attribution. The **Lumos Launcher** name, logo, and owl mascot artwork are reserved for official releases and may not be used to represent third-party forks. Always verify `Lumos-Setup-0.2.7.exe` against `SHA256SUMS.txt` on [Releases](https://github.com/roverWayDev/lumos-launcher/releases/latest).
+> All source code is open under **GPL-3.0** and built automatically in GitHub Actions: any modified or redistributed version must remain open-source under GPL-3.0 with attribution. The **Lumos Launcher** name, logo, and owl mascot artwork are reserved for official releases and may not be used to represent third-party forks. Always verify `Lumos-Setup-0.2.8.exe` against `SHA256SUMS.txt` on [Releases](https://github.com/roverWayDev/lumos-launcher/releases/latest).
 
 ---
 

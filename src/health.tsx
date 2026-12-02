@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { api } from './api';
 import { useI18n } from './i18n';
 import { Icon } from './icons';
+import { StateArt } from './state-art';
 import { CrashPanel } from './ui/crash-panel';
 import { AsciiScene } from './ui/ascii/AsciiScene';
 
@@ -62,7 +63,7 @@ export function HealthPanel({
       <section className="health-card">
         <div className="health-title">
           <span>
-            <img className="health-state-art" src="/art/states/memory.webp" alt="" />
+            <StateArt name="memory" className="health-state-art" />
           </span>
           <div>
             <h2>Lumos Adaptive</h2>
@@ -137,7 +138,7 @@ export function HealthPanel({
       <section className="health-card">
         <div className="health-title">
           <span>
-            <img className="health-state-art" src="/art/states/verified.webp" alt="" />
+            <StateArt name="verified" className="health-state-art" />
           </span>
           <div>
             <h2>Lumos Check</h2>
@@ -351,7 +352,7 @@ export function HealthPanel({
       <section className="health-card">
         <div className="health-title">
           <span>
-            <img className="health-state-art" src="/art/states/owl-repair.webp" alt="" />
+            <StateArt name="repair" className="health-state-art" />
           </span>
           <div>
             <h2>{t('Разбор сбоя', 'Crash analyzer')}</h2>
@@ -373,7 +374,7 @@ export function HealthPanel({
       <section className="health-card optimization-card">
         <div className="health-title">
           <span>
-            <img className="health-state-art" src="/art/states/mod-install.webp" alt="" />
+            <StateArt name="mods" className="health-state-art" />
           </span>
           <div>
             <h2>{t('Совместимые моды оптимизации', 'Compatible performance mods')}</h2>

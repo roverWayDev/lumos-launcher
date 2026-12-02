@@ -55,8 +55,8 @@
  #root .app.monochrome.material-glass[class*="visual-"] :is(.sidebar,.topbar,.home-playbar,.recent-card,.instance-card,.mod-card,.settings-body,.modal){background:var(--surface)!important}
 }
 
-.behavior-intro{display:flex;align-items:center;gap:18px}.behavior-intro>img{width:94px;height:94px;object-fit:contain}
-.operation-art{width:110px;height:110px;object-fit:contain;display:block;margin:0 auto 18px}.health-state-art{width:52px;height:52px;object-fit:contain}.content-empty-art{width:100px;height:100px;object-fit:contain}.health-title:has(.health-state-art)>span{width:62px;height:62px;background:none!important;box-shadow:none!important}
+.behavior-intro{display:flex;align-items:center;gap:18px}.behavior-intro>.lumos-state-art,.behavior-intro>img{width:76px;height:76px;flex:none;object-fit:contain}
+.operation-art{width:110px;height:110px;object-fit:contain;display:block;margin:0 auto 18px}.health-state-art{width:54px;height:54px;object-fit:contain}.content-empty-art{width:100px;height:100px;object-fit:contain}.health-title:has(.health-state-art)>span{width:60px;height:60px;background:none!important;box-shadow:none!important}
 #root .app.window-hidden *{animation-play-state:paused!important}
 #root .app .task-bar{transition:width 180ms ease-out}
 /* Keep launch controls near the selected worlds and make interactions legible. */

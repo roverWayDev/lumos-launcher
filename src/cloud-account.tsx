@@ -2,6 +2,7 @@ import {useEffect,useState} from 'react';
 import type {Session,SupabaseClient} from '@supabase/supabase-js';
 import {useI18n} from './i18n';
 import {Icon,OwnerBadge} from './icons';
+import {StateArt} from './state-art';
 import {LegalModal} from './legal';
 import {cloudError,getCloud,isNetworkError,type CloudProfile,cloudConfig,validateCloud} from './cloud';
 
@@ -104,7 +105,7 @@ export function CloudAccount({settings,onSignedIn}:{settings:Record<string,strin
    <button className="button" disabled={busy} onClick={()=>{setBusy(true);void client?.auth.signOut({scope:'local'}).then(({error})=>{if(error)throw error}).catch(e=>setError(cloudError(e))).finally(()=>setBusy(false))}}>{t('Выйти из аккаунта','Sign out')}</button>
   </>:<>
    <div className="account-hero">
-    <img src="/art/states/owl-welcome.webp" alt=""/>
+    <StateArt name="welcome"/>
     <div>
      <h3>{t('Вместе интереснее','Better together')}</h3>
      <p>{t('Аккаунт Lumos объединяет друзей, сообщения и скин. Играть офлайн можно без регистрации.','A Lumos account connects friends, chat, and skins. Offline play needs no account.')}</p>
