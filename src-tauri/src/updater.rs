@@ -2,6 +2,7 @@ use crate::{
     network::{download_progress, finish, progress, trusted, Busy},
     store::{err, safe_name, Result, Store},
 };
+use base64::{engine::general_purpose::STANDARD, Engine as _};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use tauri::Manager;
@@ -22,6 +23,29 @@ fn is_newer(current: &str, latest: &str) -> bool {
         (Some(c), Some(l)) => l > c,
         _ => false,
     }
+}
+
+#[cfg(any(target_os = "windows", test))]
+fn ps_single_quote(raw: &str) -> String {
+    format!("'{}'", raw.replace('\'', "''"))
+}
+
+#[cfg(any(target_os = "windows", test))]
+fn build_windows_update_encoded_command(installer_path: &str, exe_path: &str) -> String {
+    let dest_q = ps_single_quote(installer_path);
+    let script = if exe_path.trim().is_empty() {
+        format!("Start-Sleep -Seconds 2; Start-Process -FilePath {dest_q} -ArgumentList '/S' -Wait")
+    } else {
+        let exe_q = ps_single_quote(exe_path);
+        format!(
+            "Start-Sleep -Seconds 2; $p = Start-Process -FilePath {dest_q} -ArgumentList '/S' -Wait -PassThru; if (-not $p -or $p.ExitCode -eq 0) {{ Start-Process -FilePath {exe_q} }}"
+        )
+    };
+    let utf16: Vec<u8> = script
+        .encode_utf16()
+        .flat_map(|u| u.to_le_bytes())
+        .collect();
+    STANDARD.encode(utf16)
 }
 
 fn parse_sha256_sums(body: &str, asset_name: &str) -> Option<String> {
@@ -156,17 +180,20 @@ pub async fn install_update(
         {
             use std::os::windows::process::CommandExt;
             const CREATE_NO_WINDOW: u32 = 0x08000000;
-            let dest_str = dest.to_string_lossy().replace('"', "");
+            let dest_str = dest.to_string_lossy().to_string();
             let exe_str = std::env::current_exe()
-                .map(|p| p.to_string_lossy().replace('"', ""))
+                .map(|p| p.to_string_lossy().to_string())
                 .unwrap_or_default();
-            let cmd_line = if exe_str.is_empty() {
-                format!("timeout /t 3 /nobreak >nul & \"{dest_str}\" /S")
-            } else {
-                format!("timeout /t 3 /nobreak >nul & \"{dest_str}\" /S & start \"\" \"{exe_str}\"")
-            };
-            std::process::Command::new("cmd.exe")
-                .args(["/C", &cmd_line])
+            let encoded = build_windows_update_encoded_command(&dest_str, &exe_str);
+            std::process::Command::new("powershell.exe")
+                .args([
+                    "-NoProfile",
+                    "-NonInteractive",
+                    "-WindowStyle",
+                    "Hidden",
+                    "-EncodedCommand",
+                    &encoded,
+                ])
                 .creation_flags(CREATE_NO_WINDOW)
                 .spawn()
                 .map_err(err)?;
@@ -204,5 +231,21 @@ mod tests {
             Some("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")
         );
         assert!(parse_sha256_sums(text, "other.exe").is_none());
+    }
+
+    #[test]
+    fn encodes_windows_update_script_without_quotes_corruption() {
+        let encoded = build_windows_update_encoded_command(
+            r"C:\Users\Player\AppData\Roaming\Lumos-Setup-0.2.10.exe",
+            r"C:\Program Files\Lumos Launcher\Lumos Launcher.exe",
+        );
+        let bytes = STANDARD.decode(encoded).unwrap();
+        let u16s: Vec<u16> = bytes
+            .chunks_exact(2)
+            .map(|c| u16::from_le_bytes([c[0], c[1]]))
+            .collect();
+        let decoded = String::from_utf16(&u16s).unwrap();
+        assert!(decoded.contains("Start-Process -FilePath 'C:\\Users\\Player\\AppData\\Roaming\\Lumos-Setup-0.2.10.exe' -ArgumentList '/S' -Wait -PassThru"));
+        assert!(decoded.contains("Start-Process -FilePath 'C:\\Program Files\\Lumos Launcher\\Lumos Launcher.exe'"));
     }
 }
