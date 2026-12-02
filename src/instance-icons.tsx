@@ -15,6 +15,12 @@ const symbols = [
  ['crystal','Кристалл','crystal'],
  ['moon','Луна','moon'],
  ['lantern','Фонарь','lantern'],
+ ['bolt','Разгон','bolt'],
+ ['prism','Призма','prism'],
+ ['compass','Компас','compass'],
+ ['globe','Сеть','globe'],
+ ['owl','Сова','owl'],
+ ['crown','Корона','crown'],
 ] as const;
 
 export function emblemForLoader(loader:string) {

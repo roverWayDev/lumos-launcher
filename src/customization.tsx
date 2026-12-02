@@ -5,6 +5,10 @@ import {useI18n} from './i18n';
 import {Icon} from './icons';
 import {exportThemeCode,parseThemeCode,type ThemeBundle} from './theme-share';
 export const wallpapers=[
+ {id:'builtin:4k-dark-fjord',name:'Северный фьорд (4K)',en:'Nordic Fjord (4K)',url:'/art/lumos-4k-dark-fjord.jpg'},
+ {id:'builtin:4k-dark-canyon',name:'Звёздный каньон (4K)',en:'Starry Canyon (4K)',url:'/art/lumos-4k-dark-canyon.jpg'},
+ {id:'builtin:4k-light-river',name:'Золотая река (4K)',en:'Golden River (4K)',url:'/art/lumos-4k-light-river.jpg'},
+ {id:'builtin:4k-light-coast',name:'Туманный берег (4K)',en:'Misty Coast (4K)',url:'/art/lumos-4k-light-coast.jpg'},
  {id:'builtin:horizon-night',name:'Звёздный горизонт',en:'Starlit Horizon',url:'/art/lumos-horizon-night.webp'},
  {id:'builtin:horizon-day',name:'Светлое озеро',en:'Clear Lake',url:'/art/lumos-horizon-day.webp'},
  {id:'builtin:night-v2',name:'Ночная тишина',en:'Night Stillness',url:'/art/lumos-night-v2.png'},

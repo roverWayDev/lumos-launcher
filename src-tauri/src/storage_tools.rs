@@ -285,29 +285,111 @@ pub async fn apply_instance_preset(app: tauri::AppHandle, id: String, preset: St
     let is_neo = i.loader == "neoforge";
     let mut projects: Vec<(String, Option<String>)> = match preset.as_str() {
         "maxfps" => {
-            if is_forge { vec![("embeddium".into(), None), ("ferritecore".into(), None), ("entityculling".into(), None), ("immediatelyfast".into(), None)] }
-            else if is_neo { vec![("sodium".into(), Some("embeddium".into())), ("ferrite-core".into(), Some("ferritecore".into())), ("entityculling".into(), None), ("immediatelyfast".into(), None)] }
-            else { vec![("sodium".into(), None), ("lithium".into(), None), ("ferrite-core".into(), None), ("entityculling".into(), None), ("immediatelyfast".into(), None)] }
+            if is_forge {
+                vec![
+                    ("embeddium".into(), None), ("ferritecore".into(), None), ("entityculling".into(), None),
+                    ("immediatelyfast".into(), None), ("modernfix".into(), None), ("clumps".into(), None),
+                    ("noisium".into(), None),
+                ]
+            } else if is_neo {
+                vec![
+                    ("sodium".into(), Some("embeddium".into())), ("lithium".into(), None),
+                    ("ferrite-core".into(), Some("ferritecore".into())), ("entityculling".into(), None),
+                    ("immediatelyfast".into(), None), ("modernfix".into(), None), ("clumps".into(), None),
+                ]
+            } else {
+                vec![
+                    ("sodium".into(), None), ("lithium".into(), None), ("ferrite-core".into(), None),
+                    ("entityculling".into(), None), ("immediatelyfast".into(), None), ("modernfix".into(), None),
+                    ("moreculling".into(), None), ("dynamic-fps".into(), None), ("badoptimizations".into(), None),
+                    ("clumps".into(), None), ("noisium".into(), None), ("krypton".into(), None),
+                    ("modmenu".into(), None),
+                ]
+            }
         }
         "shaders" => {
-            if is_forge { vec![("embeddium".into(), None), ("oculus".into(), None), ("ferritecore".into(), None), ("entityculling".into(), None)] }
-            else if is_neo { vec![("sodium".into(), Some("embeddium".into())), ("iris".into(), Some("oculus".into())), ("ferrite-core".into(), Some("ferritecore".into())), ("entityculling".into(), None)] }
-            else { vec![("sodium".into(), None), ("iris".into(), None), ("lithium".into(), None), ("ferrite-core".into(), None)] }
+            if is_forge {
+                vec![
+                    ("embeddium".into(), None), ("oculus".into(), None), ("ferritecore".into(), None),
+                    ("entityculling".into(), None), ("immediatelyfast".into(), None), ("modernfix".into(), None),
+                    ("clumps".into(), None),
+                ]
+            } else if is_neo {
+                vec![
+                    ("sodium".into(), Some("embeddium".into())), ("iris".into(), Some("oculus".into())),
+                    ("lithium".into(), None), ("ferrite-core".into(), Some("ferritecore".into())),
+                    ("entityculling".into(), None), ("immediatelyfast".into(), None),
+                ]
+            } else {
+                vec![
+                    ("sodium".into(), None), ("iris".into(), None), ("lithium".into(), None),
+                    ("ferrite-core".into(), None), ("entityculling".into(), None), ("immediatelyfast".into(), None),
+                    ("moreculling".into(), None), ("dynamic-fps".into(), None), ("modmenu".into(), None),
+                ]
+            }
         }
         "vanilla-plus" => {
-            if is_forge { vec![("embeddium".into(), None), ("ferritecore".into(), None), ("appleskin".into(), None), ("jade".into(), None), ("jei".into(), None)] }
-            else if is_neo { vec![("sodium".into(), Some("embeddium".into())), ("ferrite-core".into(), None), ("appleskin".into(), None), ("jade".into(), None), ("jei".into(), None)] }
-            else { vec![("sodium".into(), None), ("lithium".into(), None), ("modmenu".into(), None), ("appleskin".into(), None), ("jade".into(), None), ("zoomify".into(), None)] }
+            if is_forge {
+                vec![
+                    ("embeddium".into(), None), ("ferritecore".into(), None), ("entityculling".into(), None),
+                    ("appleskin".into(), None), ("jade".into(), None), ("jei".into(), None), ("mouse-tweaks".into(), None),
+                ]
+            } else if is_neo {
+                vec![
+                    ("sodium".into(), Some("embeddium".into())), ("ferrite-core".into(), None),
+                    ("entityculling".into(), None), ("appleskin".into(), None), ("jade".into(), None),
+                    ("jei".into(), None), ("mouse-tweaks".into(), None),
+                ]
+            } else {
+                vec![
+                    ("sodium".into(), None), ("lithium".into(), None), ("ferrite-core".into(), None),
+                    ("entityculling".into(), None), ("modmenu".into(), None), ("appleskin".into(), None),
+                    ("jade".into(), None), ("zoomify".into(), None), ("continuity".into(), None),
+                    ("mouse-tweaks".into(), None),
+                ]
+            }
         }
         "coop" => {
-            if is_forge { vec![("embeddium".into(), None), ("ferritecore".into(), None), ("mcwifipnp".into(), Some("simple-voice-chat".into())), ("jei".into(), None)] }
-            else if is_neo { vec![("sodium".into(), Some("embeddium".into())), ("ferrite-core".into(), None), ("mcwifipnp".into(), None), ("simple-voice-chat".into(), None), ("jei".into(), None)] }
-            else { vec![("sodium".into(), None), ("lithium".into(), None), ("ferrite-core".into(), None), ("mcwifipnp".into(), None), ("simple-voice-chat".into(), None), ("modmenu".into(), None)] }
+            if is_forge {
+                vec![
+                    ("embeddium".into(), None), ("ferritecore".into(), None), ("entityculling".into(), None),
+                    ("mcwifipnp".into(), Some("simple-voice-chat".into())), ("simple-voice-chat".into(), None), ("jei".into(), None),
+                ]
+            } else if is_neo {
+                vec![
+                    ("sodium".into(), Some("embeddium".into())), ("ferrite-core".into(), None), ("entityculling".into(), None),
+                    ("mcwifipnp".into(), None), ("simple-voice-chat".into(), None), ("jei".into(), None),
+                ]
+            } else {
+                vec![
+                    ("sodium".into(), None), ("lithium".into(), None), ("ferrite-core".into(), None),
+                    ("entityculling".into(), None), ("mcwifipnp".into(), None), ("e4all".into(), None),
+                    ("simple-voice-chat".into(), None), ("modmenu".into(), None), ("jade".into(), None),
+                ]
+            }
         }
         "rpg" => {
-            if is_forge { vec![("embeddium".into(), None), ("ferritecore".into(), None), ("jade".into(), None), ("appleskin".into(), None), ("xaeros-minimap".into(), None), ("jei".into(), None)] }
-            else if is_neo { vec![("sodium".into(), Some("embeddium".into())), ("ferrite-core".into(), None), ("jade".into(), None), ("appleskin".into(), None), ("xaeros-minimap".into(), None), ("jei".into(), None)] }
-            else { vec![("sodium".into(), None), ("lithium".into(), None), ("ferrite-core".into(), None), ("jade".into(), None), ("appleskin".into(), None), ("xaeros-minimap".into(), None), ("modmenu".into(), None)] }
+            if is_forge {
+                vec![
+                    ("embeddium".into(), None), ("ferritecore".into(), None), ("entityculling".into(), None),
+                    ("modernfix".into(), None), ("jade".into(), None), ("appleskin".into(), None),
+                    ("xaeros-minimap".into(), None), ("xaeros-world-map".into(), None), ("jei".into(), None),
+                    ("clumps".into(), None), ("mouse-tweaks".into(), None),
+                ]
+            } else if is_neo {
+                vec![
+                    ("sodium".into(), Some("embeddium".into())), ("ferrite-core".into(), None), ("entityculling".into(), None),
+                    ("jade".into(), None), ("appleskin".into(), None), ("xaeros-minimap".into(), None),
+                    ("xaeros-world-map".into(), None), ("jei".into(), None), ("clumps".into(), None),
+                ]
+            } else {
+                vec![
+                    ("sodium".into(), None), ("lithium".into(), None), ("ferrite-core".into(), None),
+                    ("entityculling".into(), None), ("jade".into(), None), ("appleskin".into(), None),
+                    ("xaeros-minimap".into(), None), ("xaeros-world-map".into(), None), ("roughly-enough-items".into(), None),
+                    ("modmenu".into(), None), ("clumps".into(), None),
+                ]
+            }
         }
         _ => Vec::new(),
     };

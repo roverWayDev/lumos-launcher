@@ -30,7 +30,7 @@ export function LegalModal({
         </button>
         <h2>{title}</h2>
         <p className="muted">
-          {t('Редакция № 1.1 от 01.12.2026 · Лицензия MIT (Open Source)', 'Revision 1.1 (Dec 1, 2026) · MIT Open Source License')}
+          {t('Редакция № 1.2 от 02.12.2026 · Copyright (C) 2026 roverWayDev · Лицензия GNU GPL-3.0 (Open Source)', 'Revision 1.2 (Dec 2, 2026) · Copyright (C) 2026 roverWayDev · GNU GPL-3.0 Open Source License')}
         </p>
 
         <div className="account-mode compact-tabs" role="tablist" style={{ marginBottom: 14 }}>
@@ -46,7 +46,7 @@ export function LegalModal({
           <div className="legal-doc" style={{ display: 'grid', gap: 12, fontSize: 13.5, lineHeight: 1.65, maxHeight: '55vh', overflowY: 'auto', padding: '14px 16px', borderRadius: 12, border: '1px solid var(--edge)', background: 'var(--surface)' }}>
             <p><strong>{t('Статья 1. Общие положения', 'Article 1. General Provisions')}</strong><br />
               {t('1.1. Настоящее Соглашение регулирует использование ПО Lumos Launcher, установщика и встроенного модуля Lumos Skins.', '1.1. This Agreement governs the use of Lumos Launcher software, its installer, and bundled Lumos Skins module.')}<br />
-              {t('1.2. ПО распространяется бесплатно по лицензии MIT и не является официальным продуктом Mojang AB или Microsoft Corporation.', '1.2. Software is distributed free under the MIT License and is not affiliated with Mojang AB or Microsoft Corporation.')}
+              {t('1.2. ПО распространяется бесплатно по лицензии GNU GPL-3.0-only (производные работы обязаны сохранять открытый код; бренд, логотип и маскот Lumos зарезервированы за официальным проектом) и не является официальным продуктом Mojang AB или Microsoft Corporation.', '1.2. Software is distributed free under the GNU GPL-3.0-only License (derivatives must remain open-source; Lumos name, logo & mascot are reserved for official releases) and is not affiliated with Mojang AB or Microsoft Corporation.')}
             </p>
             <p><strong>{t('Статья 2. Профили, сборки и внешние сервисы', 'Article 2. Profiles, Instances & External Services')}</strong><br />
               {t('2.1. Пользователь самостоятельно отвечает за устанавливаемые сборки, моды и соблюдение правил игровых серверов и Minecraft EULA.', '2.1. Users are solely responsible for installed modpacks, mods, server rules, and compliance with the Minecraft EULA.')}<br />
@@ -57,7 +57,7 @@ export function LegalModal({
               {t('3.2. Запрещены спам, оскорбления, вредоносный контент и попытки взлома API.', '3.2. Spam, abuse, harmful content, and unauthorized API attempts are prohibited.')}
             </p>
             <p><strong>{t('Статья 4. Ограничение ответственности и отказ от претензий', 'Article 4. Limitation of Liability')}</strong><br />
-              {t('4.1. ПО предоставляется бесплатно «КАК ЕСТЬ» (AS IS) по лицензии MIT. Добровольные донаты (Boosty и др.) не являются покупкой игровой лицензии или услуг.', '4.1. Software is provided free "AS IS" under MIT. Voluntary donations (Boosty, etc.) do not purchase a game license or paid service.')}<br />
+              {t('4.1. ПО предоставляется бесплатно «КАК ЕСТЬ» (AS IS) без каких-либо гарантий (WITHOUT ANY WARRANTY) по лицензии GNU GPL-3.0. Добровольные донаты (Boosty и др.) не являются покупкой игровой лицензии или услуг.', '4.1. Software is provided free "AS IS" WITHOUT ANY WARRANTY under GNU GPL-3.0. Voluntary donations (Boosty, etc.) do not purchase a game license or paid service.')}<br />
               {t('4.2. Разработчики не несут ответственности за отказ в доступе на лицензионные или сторонние серверы, блокировки и потерю локальных данных.', '4.2. Developers assume no liability for denied access to licensed or third-party servers, bans, or data loss.')}
             </p>
           </div>

@@ -276,12 +276,12 @@ export function CreateStudio({
             <div className="starter-templates" role="group" aria-label={t('Стартовые шаблоны', 'Starter templates')}>
               {(
                 [
-                  ['fps-latest', t('⚡ Максимум FPS', '⚡ Max FPS Pack'), 'latest', 'fabric', 'maxfps', 'ocean', t('Fabric · Sodium, Lithium, EntityCulling', 'Fabric · Sodium, Lithium, EntityCulling'), []],
-                  ['coop', t('🌐 Кооп с друзьями', '🌐 Co-op LAN & Voice'), 'latest', 'fabric', 'coop', 'lantern', t('Fabric · LAN Plug-n-Play (без лицензии) + Voice Chat', 'Fabric · LAN Plug-n-Play (offline OK) + Voice Chat'), []],
-                  ['shaders', t('✨ Шейдеры Iris', '✨ Shaders Ready'), 'latest', 'fabric', 'shaders', 'starfall', t('Fabric · Iris + совместимый Sodium', 'Fabric · Iris + matched Sodium'), []],
-                  ['skins-120', t('🧍 1.20.1 + Lumos Skins', '🧍 1.20.1 + Lumos Skins'), '1.20.1', 'fabric', 'vanilla-plus', 'forest', t('Fabric · Нативные скины + Ванилла+', 'Fabric · Native Lumos Skins + Vanilla+'), []],
-                  ['rpg-forge', t('⚔ Приключения (Forge)', '⚔ Adventure Forge'), '1.20.1', 'forge', 'rpg', 'copper', t('Forge · Миникарта, Jade, JEI, Embeddium', 'Forge · Minimap, Jade, JEI, Embeddium'), []],
-                  ['clean', t('🧱 Чистая Vanilla', '🧱 Clean Vanilla'), 'latest', 'vanilla', 'none', 'classic', t('Без модов, последний релиз Mojang', 'Unmodded latest Mojang release'), []],
+                  ['fps-latest', t('⚡ Lumos FPS+ Ultra', '⚡ Lumos FPS+ Ultra'), 'latest', 'fabric', 'maxfps', 'bolt', t('Fabric · Sodium, Lithium, ModernFix, MoreCulling, Dynamic FPS, Clumps и др. (12+ модов)', 'Fabric · Sodium, Lithium, ModernFix, MoreCulling, Dynamic FPS, Clumps & more (12+ mods)'), []],
+                  ['coop', t('🌐 Lumos Co-op & Voice', '🌐 Lumos Co-op & Voice'), 'latest', 'fabric', 'coop', 'globe', t('Fabric · LAN без VPN (mcwifipnp + e4all) + Voice Chat + оптимизация FPS', 'Fabric · Offline LAN (mcwifipnp + e4all) + Voice Chat + FPS stack'), []],
+                  ['shaders', t('✨ Lumos Shaders Ultra', '✨ Lumos Shaders Ultra'), 'latest', 'fabric', 'shaders', 'prism', t('Fabric · Iris + Sodium + ImmediatelyFast + MoreCulling + Dynamic FPS', 'Fabric · Iris + Sodium + ImmediatelyFast + MoreCulling + Dynamic FPS'), []],
+                  ['skins-120', t('🦉 1.20.1 + Lumos Skins', '🦉 1.20.1 + Lumos Skins'), '1.20.1', 'fabric', 'vanilla-plus', 'owl', t('Fabric · Нативные скины + Ванилла+ (Zoomify, Jade, AppleSkin, Continuity)', 'Fabric · Native Lumos Skins + Vanilla+ (Zoomify, Jade, AppleSkin, Continuity)'), []],
+                  ['rpg-forge', t('⚔ Lumos Adventure & RPG', '⚔ Lumos Adventure & RPG'), '1.20.1', 'forge', 'rpg', 'compass', t('Forge · Embeddium, ModernFix, Xaero Карта + Миникарта, Jade, JEI, Clumps', 'Forge · Embeddium, ModernFix, Xaero Map + Minimap, Jade, JEI, Clumps'), []],
+                  ['clean', t('🧱 Чистая Vanilla', '🧱 Clean Vanilla'), 'latest', 'vanilla', 'none', 'classic', t('Без модов, чистый последний релиз Mojang', 'Unmodded latest Mojang release'), []],
                 ] as [string, string, string, string, string, string, string, string[]][]
               ).map(([id, title, ver, ldr, pr, ic, desc, extras]) => (
                 <button

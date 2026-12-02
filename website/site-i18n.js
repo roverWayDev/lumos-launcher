@@ -28,7 +28,7 @@
   ['Системные требования','System Requirements'],['Минимальные','Minimum'],['Рекомендуемые','Recommended'],
   ['Про SmartScreen и антивирусы','About SmartScreen & Antivirus'],['История','Story'],['Окно, профиль','A window, a profile'],['и кнопка «Играть».','and a Play button.'],
   ['Куда двигаемся дальше.','Where we are heading next.'],['Дальше по плану','Planned'],['Уже работает','Already working'],
-  ['50.8 МБ','50.8 MB'],['установщик','installer'],['~47 МБ','~47 MB'],['ОЗУ в работе','idle RAM'],['EN / RU','EN / RU'],['два языка','bilingual UI'],['MIT','MIT'],['открытый код','open source'],
+  ['50.8 МБ','50.8 MB'],['установщик','installer'],['~47 МБ','~47 MB'],['ОЗУ в работе','idle RAM'],['EN / RU','EN / RU'],['два языка','bilingual UI'],['MIT','GPL-3.0'],['открытый код','open source'],
   ['Готовые шаблоны','Starter Templates'],['Соберите мир в один клик.','Assemble a pack in one click.'],
   ['Совместимые моды подбираются автоматически под выбранный загрузчик и версию Minecraft — без конфликтов Iris и Sodium.','Compatible mods are resolved automatically for your chosen loader & Minecraft release — no Iris/Sodium conflicts.'],
   ['Максимум FPS','Max FPS'],['1.20.1 + Lumos Skins','1.20.1 + Lumos Skins'],['Шейдеры Iris','Iris Shaders'],['Кооп с друзьями','Co-op & Voice'],['Приключения Forge','Adventure Forge'],
