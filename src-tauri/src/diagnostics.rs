@@ -557,6 +557,67 @@ pub fn mod_bisect_reset(s: tauri::State<'_, Store>, id: String, keep_culprit_dis
     Ok(())
 }
 
+#[tauri::command]
+pub fn copy_instance_options(s: tauri::State<Store>, source_id: String, target_id: String) -> Result<Vec<String>> {
+    if source_id == target_id {
+        return Ok(Vec::new());
+    }
+    let src_dir = s.folder(&source_id)?;
+    let dst_dir = s.folder(&target_id)?;
+    std::fs::create_dir_all(&dst_dir).map_err(err)?;
+    let candidates = [
+        "options.txt",
+        "optionsof.txt",
+        "config/sodium-options.json",
+        "config/iris.properties",
+    ];
+    let mut copied = Vec::new();
+    for rel in candidates {
+        let src = src_dir.join(rel);
+        if src.is_file() {
+            let dst = dst_dir.join(rel);
+            if let Some(parent) = dst.parent() {
+                std::fs::create_dir_all(parent).map_err(err)?;
+            }
+            std::fs::copy(&src, &dst).map_err(err)?;
+            copied.push(rel.to_string());
+        }
+    }
+    Ok(copied)
+}
+
+#[tauri::command]
+pub fn collect_feedback_bundle(s: tauri::State<Store>) -> Result<Value> {
+    let mut sys = sysinfo::System::new_all();
+    sys.refresh_memory();
+    let memory_mb = sys.total_memory() / 1024 / 1024;
+    let cpu = sys.cpus().first().map(|c| c.brand().to_string()).unwrap_or_else(|| "Unknown".into());
+    let cores = sys.cpus().len();
+    let os = sysinfo::System::long_os_version().unwrap_or_else(|| std::env::consts::OS.to_string());
+    let raw_logs = s
+        .logs
+        .lock()
+        .map_err(err)?
+        .iter()
+        .rev()
+        .take(35)
+        .cloned()
+        .collect::<Vec<_>>()
+        .into_iter()
+        .rev()
+        .collect::<Vec<_>>()
+        .join("\n");
+    let redacted_logs = crate::crash::redact_sensitive_log(&raw_logs);
+    Ok(json!({
+        "version": env!("CARGO_PKG_VERSION"),
+        "os": os,
+        "cpu": cpu,
+        "cores": cores,
+        "memoryMb": memory_mb,
+        "redactedLogs": redacted_logs,
+    }))
+}
+
 #[cfg(test)]
 #[test]
 fn bisect_halving_finds_culprit_deterministically() {

@@ -15,6 +15,7 @@ export type CreateSubmitPayload = {
   memoryMb: string;
   jvmPreset: string;
   autoWorldBackup: boolean;
+  copyOptionsFrom?: string;
   installNow: boolean;
 };
 
@@ -78,6 +79,7 @@ export function CreateStudio({
   const [memoryMb, setMemoryMb] = useState('');
   const [jvmPreset, setJvmPreset] = useState('default');
   const [autoWorldBackup, setAutoWorldBackup] = useState(true);
+  const [copyOptionsFrom, setCopyOptionsFrom] = useState('');
   const [cloneId, setCloneId] = useState(instances[0]?.id || '');
   const [cloneWithFiles, setCloneWithFiles] = useState(true);
   const [chosenLoader, setChosenLoader] = useState('');
@@ -187,6 +189,7 @@ export function CreateStudio({
         memoryMb,
         jvmPreset,
         autoWorldBackup,
+        copyOptionsFrom: copyOptionsFrom || undefined,
         installNow,
       });
     } catch (e) {
@@ -533,6 +536,19 @@ export function CreateStudio({
                     </select>
                   </label>
                 </div>
+                {instances.length > 0 && (
+                  <label className="field">
+                    {t('Скопировать управление и графику (options.txt, Sodium)', 'Copy keybinds & graphics (options.txt, Sodium)')}
+                    <select value={copyOptionsFrom} onChange={(e) => setCopyOptionsFrom(e.target.value)}>
+                      <option value="">{t('Не копировать', 'Do not copy')}</option>
+                      {instances.map((i) => (
+                        <option key={i.id} value={i.id}>
+                          {i.name} · {i.version} ({i.loader})
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                )}
                 <label className="checkbox-field">
                   <input
                     type="checkbox"

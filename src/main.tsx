@@ -21,6 +21,7 @@ const ProjectDrawer=React.lazy(()=>import('./project').then(m=>({default:m.Proje
 import {InstanceWorkspace} from './instance-workspace';
 import {Welcome} from './welcome';
 import {CloudAccount,CloudPresence,ServerSetup} from './cloud-account';
+import {getCloud} from './cloud';
 import {LegalModal} from './legal';
 import {CachedImage} from './cached-image';
 import {MicrosoftAuthPanel} from './microsoft-auth';
@@ -232,6 +233,7 @@ function App(){
  const [updateBanner,setUpdateBanner]=useState<{currentVersion:string;latestVersion:string;hasUpdate:boolean;releaseName:string;notes:string;htmlUrl:string;assetName?:string|null;assetUrl?:string|null;expectedSha256?:string|null}|null>(null);
  const [updatePrompt,setUpdatePrompt]=useState(false);
  const [updateInstalling,setUpdateInstalling]=useState(false);
+ const [feedbackOpen,setFeedbackOpen]=useState(false);
  const autoUpdateRef=useRef(data.settings.autoUpdate||'on');autoUpdateRef.current=data.settings.autoUpdate||'on';
  const [settingsTab,setSettingsTab]=useState('appearance');
  const [asciiPulse,setAsciiPulse]=useState<''|'success'|'error'>('');
@@ -329,6 +331,7 @@ function App(){
     </div>
    </div>
   </Modal>}
+  {feedbackOpen&&<FeedbackModal settings={data.settings} onClose={()=>setFeedbackOpen(false)} notify={notify}/>}
   {dragHover&&<div className="drop-overlay" role="status"><div className="drop-overlay-card"><Icon name="download" size={32}/><strong>{t('Отпустите, чтобы импортировать сборку','Drop to import pack or launcher folder')}</strong><span>{t('.mrpack, .zip или папка сборки','.mrpack, .zip or instance folder')}</span></div></div>}
   {welcome&&<Welcome lang={lang} onToggleLang={()=>void setting('lang',lang==='en'?'ru':'en')} onClose={()=>setWelcome(false)} onReady={refresh} hasProfile={data.profiles.length>0} settings={data.settings} scene={ascii?.scene||'star-horizon'}/>}
   {spell&&<div className="spell-reveal" aria-live="polite">{spell}</div>}
@@ -354,7 +357,7 @@ function App(){
    {task&&<div className="compact-launcher-progress"><small>{task.label}</small><progress max={task.total||1} value={task.total?task.done:undefined}/></div>}
   </section>:<>
   <div className="app-wordmark"><img src="/brand/logo.png" alt=""/><span>Lumos</span><small>0.2</small></div><aside className="sidebar"><button className="brand" onClick={()=>changePage('home')} aria-label={t('Lumos — главная','Lumos — Home')}><img src="/brand/logo.png" alt=""/><span>Lumos<span className="brand-small">Launcher</span></span></button><nav aria-label={t('Основная навигация','Main navigation')}>{([['home',t('Главная','Home')],['instances',t('Сборки','Instances')],['catalog',t('Каталог','Catalog')],['skins',t('Скины','Skins')],['friends',t('Друзья','Friends')]] as const).map(([id,title])=><button key={id} className={`nav-item ${page===id?'active':''}`} data-tooltip={title} aria-label={title} aria-current={page===id?'page':undefined} onClick={()=>changePage(id)}><Icon name={id==='home'?'navPlay':id==='instances'?'navLibrary':id==='catalog'?'navCatalog':id==='friends'?'navFriends':'navWardrobe'} size={21}/><span>{title}</span>{id==='instances'&&data.instances.length>0&&<small>{data.instances.length}</small>}</button>)}</nav>
-   <div className="sidebar-bottom"><div className="local-note"><span className="status-dot"/>{t('Локальное пространство','Local space')}</div><button className={`nav-item ${page==='settings'?'active':''}`} onClick={()=>changePage('settings')} data-tooltip={t('Настройки','Settings')} aria-label={t('Настройки','Settings')} aria-current={page==='settings'?'page':undefined}><Icon name="navSettings" size={21}/><span>{t('Настройки','Settings')}</span></button><button className="nav-item collapse-control" onClick={()=>setCollapsed(v=>!v)} title={collapsed?t('Развернуть меню','Expand sidebar'):t('Свернуть меню','Collapse sidebar')}><Icon name="collapse"/><span>{t('Свернуть меню','Collapse')}</span></button><div className="sidebar-version"><span>Lumos 0.2.7</span><span>Windows</span></div></div>
+   <div className="sidebar-bottom"><div className="local-note"><span className="status-dot"/>{t('Локальное пространство','Local space')}</div><button className="nav-item" onClick={()=>setFeedbackOpen(true)} data-tooltip={t('Сообщить об ошибке или идее','Report bug or idea')} aria-label={t('Сообщить об ошибке','Report bug')}><Icon name="warning" size={21}/><span>{t('Сообщить об ошибке','Report Bug')}</span></button><button className={`nav-item ${page==='settings'?'active':''}`} onClick={()=>changePage('settings')} data-tooltip={t('Настройки','Settings')} aria-label={t('Настройки','Settings')} aria-current={page==='settings'?'page':undefined}><Icon name="navSettings" size={21}/><span>{t('Настройки','Settings')}</span></button><button className="nav-item collapse-control" onClick={()=>setCollapsed(v=>!v)} title={collapsed?t('Развернуть меню','Expand sidebar'):t('Свернуть меню','Collapse sidebar')}><Icon name="collapse"/><span>{t('Свернуть меню','Collapse')}</span></button><div className="sidebar-version"><span>Lumos 0.2.7</span><span>Windows</span></div></div>
   </aside>
   <div className="workspace"><header className="topbar">
   <div className="breadcrumb"><button onClick={()=>changePage('home')}>{t('Главная','Home')}</button>{page!=='home'&&<><Icon name="arrow" size={13}/><strong>{page==='settings'?t('Настройки','Settings'):page==='instances'?t('Сборки','Instances'):page==='catalog'?t('Каталог','Catalog'):page==='skins'?t('Скины','Skins'):page==='friends'?t('Друзья','Friends'):currentTitle}</strong></>}</div>
@@ -461,6 +464,7 @@ function App(){
      if(p.memoryMb){await api('save_setting',{key:`memory:${i.id}`,value:p.memoryMb}).catch(()=>{})}
      if(p.jvmPreset&&p.jvmPreset!=='default'){await api('save_setting',{key:`jvmPreset:${i.id}`,value:p.jvmPreset}).catch(()=>{})}
      if(!p.autoWorldBackup){await api('save_setting',{key:`autoWorldBackup:${i.id}`,value:'off'}).catch(()=>{})}
+     if(p.copyOptionsFrom){await api('copy_instance_options',{sourceId:p.copyOptionsFrom,targetId:i.id}).catch(()=>{})}
      let msg=p.installNow?t('Сборка создана — запускаем установку игры…','Instance created — installing game files…'):t('Сборка создана. Нажмите «Установить» для загрузки файлов.','Instance created. Click Install when ready.');
      if((p.modPreset&&p.modPreset!=='none'||p.extraMods.length>0)&&p.loader!=='vanilla'){
       try{
@@ -599,6 +603,62 @@ function Settings({data,setting,notify,action,wallpaperUrl,ascii,saveAscii,go,in
  {tab==='storage'&&<><div className="settings-section-intro"><img src="/art/states/world-backup.webp" alt=""/><h2>{t('Хранение данных','Storage & Data')}</h2></div><pre className="ascii-strip small" aria-hidden="true">✦ ─────────── ✦ ─────────── ✦</pre><p className="muted">{t('Сборки изолированы. Одинаковые .jar модов переиспользуются через общий пул.','Instances are isolated. Identical mod .jar files share disk space via hardlinks.')}</p><div className="storage-path"><Icon name="folder"/><code>{data.dataPath||t('Доступно в настольном приложении','Available in desktop app')}</code></div><Button icon="folder" onClick={()=>void action(()=>api('open_folder',{id:null}))}>{t('Открыть папку Lumos','Open Lumos folder')}</Button><StorageCleanupPanel notify={notify}/><div className="detail-section"><h3>{t('Безопасность миров','World Safety')}</h3><p className="muted">{t('Удалённые сборки сохраняются в папке backups. Замена дополнений также создаёт резервную копию.','Deleted packs and mod updates are backed up before replacement.')}</p></div><div className="detail-section"><h3>{t('Локальная база данных','Local Database')}</h3><p className="muted">{t('SQLite · транзакции · режим WAL · схема v4 · резервная копия перед обновлением','SQLite · WAL transactions · Schema v4 · Auto-backup before migrations')}</p></div></>}
  {tab==='about'&&<><div className="about-brand"><img src="/brand/logo.png" alt="Lumos"/><div><h2>Lumos Launcher</h2><p>{t('Версия','Version')} <button type="button" className="text-button" title="…" onClick={()=>setEgg(true)}>0.2.7</button></p></div><span className="about-scene-badge" aria-hidden="true"><AsciiScene scene="constellation" cols={14} rows={5} cell={6}/></span></div><p className="muted">{t('Лаунчер Minecraft: Java Edition для Windows. Создавайте отдельные сборки, устанавливайте игру и находите дополнения.','Fast, isolated Minecraft: Java Edition launcher for Windows.')}</p><pre className="ascii-strip small ascii-strip-slow" aria-hidden="true">˖ · ✦ · ˖ · ✦ · ˖</pre><div className="detail-section"><h3>{t('Обновления лаунчера','Launcher Updates')}</h3><p className="muted">{t('Проверка новых релизов на GitHub и загрузка установщика с проверкой SHA-256.','Check GitHub Releases and verify installer SHA-256.')}</p><label className="checkbox-field"><input type="checkbox" checked={data.settings.autoUpdate!=='off'} onChange={e=>void setting('autoUpdate',e.target.checked?'on':'off')}/>{t('Автоматически скачивать и устанавливать обновления при запуске','Automatically download and install updates on startup')}</label><div className="health-actions"><Button icon="refresh" disabled={!!updateBusy} onClick={()=>{setUpdateBusy('check');void api<NonNullable<typeof updateInfo>>('check_for_updates').then(info=>{setUpdateInfo(info);notify(info.hasUpdate?t(`Доступна версия ${info.latestVersion}`,`Update available: ${info.latestVersion}`):t('У вас установлена актуальная версия','You are on the latest version'))}).catch(e=>notify(errorText(e),true)).finally(()=>setUpdateBusy(''))}}>{updateBusy==='check'?t('Проверяем…','Checking…'):t('Проверить обновления','Check for updates')}</Button>{updateInfo?.hasUpdate&&updateInfo.assetUrl&&updateInfo.assetName&&<Button primary icon="download" disabled={!!updateBusy} onClick={()=>{setUpdateBusy('install');void api<string>('install_update',{url:updateInfo.assetUrl,assetName:updateInfo.assetName,expectedSha256:updateInfo.expectedSha256||null}).catch(e=>notify(errorText(e),true)).finally(()=>setUpdateBusy(''))}}>{updateBusy==='install'?t('Скачиваем…','Downloading…'):`${t('Установить','Install')} ${updateInfo.latestVersion}`}</Button>}</div>{updateInfo&&<div className="update-check-box"><strong>{updateInfo.hasUpdate?`${t('Вышла версия','Available')}: ${updateInfo.latestVersion}`:`${t('Версия актуальна','Up to date')}: ${updateInfo.currentVersion}`}</strong>{updateInfo.notes&&<p className="muted">{updateInfo.notes.slice(0,280)}</p>}</div>}</div><div className="system-card"><h3>{t('О сборке лаунчера','Build Info')}</h3><p>Lumos Launcher 0.2.7 · Windows (Tauri 2 + Rust + React)</p><p>{t('Профили: локальные ники, аккаунт Lumos и опциональный Microsoft OAuth','Profiles: Offline nicknames, Lumos Account & optional Microsoft OAuth')}</p><p>{t('Мод скинов: встроенный Lumos Skins (Fabric 1.20.1) и CustomSkinLoader','Skin engine: bundled Lumos Skins (Fabric 1.20.1) & CustomSkinLoader')}</p>{system&&<p>{t('Ваш ПК','Your PC')}: {(system.memoryMb/1024).toFixed(1)} {t('ГБ ОЗУ','GB RAM')} · {system.cpu} ({system.cores} {t('ядер','cores')})</p>}</div><div className="detail-section"><h3>{t('Системные требования','System Requirements')}</h3><div className="sysreq-grid"><article className="sysreq-card"><strong>{t('Минимальные','Minimum')}</strong><p>Windows 10 / 11 (x64) · WebView2</p><p>{t('ОЗУ: 4 ГБ · CPU: 2 ядра (x86_64)','RAM: 4 GB · CPU: 2 cores (x86_64)')}</p><p>{t('Диск: от 2 ГБ для сборок и Java','Storage: 2+ GB free')}</p></article><article className="sysreq-card"><strong>{t('Рекомендуемые','Recommended')}</strong><p>Windows 10 / 11 (x64) · NTFS ({t('для hardlinks','for hardlinks')})</p><p>{t('ОЗУ: 8+ ГБ · CPU: 4+ ядра · OpenGL 3.3+','RAM: 8+ GB · CPU: 4+ cores · OpenGL 3.3+')}</p><p>{t('SSD: 10+ ГБ для сборок с модами и шейдерами','SSD: 10+ GB for modpacks & shaders')}</p></article></div></div><div className="detail-section"><h3>{t('Ссылки Lumos','Lumos Share Links')}</h3><p className="muted">{t('Открывать lumos://pack/… в этом приложении для текущего пользователя Windows.','Register lumos://pack/… links for this Windows user.')}</p><Button icon="external" onClick={()=>void action(()=>api('register_share_protocol'),t('Обработчик ссылок Lumos зарегистрирован','Share link handler registered'))}>{t('Включить открытие ссылок','Register protocol handler')}</Button></div><div className="detail-section"><h3>{t('Источники и лицензия (GPL-3.0 §5d)','Sources & License (GPL-3.0 §5d)')}</h3><p className="muted">{t('Copyright (C) 2026 roverWayDev · Лицензия GNU GPL-3.0-only. Программа поставляется «КАК ЕСТЬ» без каких-либо гарантий (WITHOUT ANY WARRANTY). Используются официальные API Mojang, Fabric/Quilt, Modrinth, CurseForge и Eclipse Adoptium. Не связано с Mojang или Microsoft.','Copyright (C) 2026 roverWayDev · GNU GPL-3.0-only License. Provided AS IS WITHOUT ANY WARRANTY. Uses official Mojang, Fabric/Quilt, Modrinth, CurseForge & Eclipse Adoptium APIs. Not affiliated with Mojang or Microsoft.')}</p><div className="health-actions"><Button icon="doc" onClick={()=>setLegalTab('terms')}>{t('Пользовательское соглашение','Terms of Use')}</Button><Button icon="shield" onClick={()=>setLegalTab('privacy')}>{t('Политика конфиденциальности','Privacy Policy')}</Button><Button icon="external" onClick={()=>void api('open_external',{url:'https://www.gnu.org/licenses/gpl-3.0.html'}).catch(()=>window.open('https://www.gnu.org/licenses/gpl-3.0.html','_blank'))}>{t('Текст лицензии GPL-3.0','GPL-3.0 License Text')}</Button><Button icon="external" onClick={()=>void api('open_external',{url:'https://boosty.to/lumos.launcher/donate'}).catch(()=>window.open('https://boosty.to/lumos.launcher/donate','_blank'))}>{t('Поддержать на Boosty','Support on Boosty')}</Button></div></div>{legalTab&&<LegalModal initialTab={legalTab} onClose={()=>setLegalTab(null)}/>}<div className="info-note"><Icon name="check"/><p>{t('Доступны локальные профили, аккаунт Lumos (восстановление пароля, друзья, чат, комнаты), вход Microsoft и встроенный мод Lumos Skins.','Includes local profiles, Lumos Account, optional Microsoft login & Lumos Skins.')}</p></div></>}
  </section></div></>
+}
+function FeedbackModal({settings,onClose,notify}:{settings:Record<string,string>;onClose:()=>void;notify:(m:string,e?:boolean)=>void}){
+ const {t}=useI18n();
+ const [kind,setKind]=useState<'bug'|'idea'>('bug');
+ const [title,setTitle]=useState('');
+ const [message,setMessage]=useState('');
+ const [attach,setAttach]=useState(true);
+ const [sending,setSending]=useState(false);
+ const [bundle,setBundle]=useState<{version:string;os:string;cpu:string;cores:number;memoryMb:number;redactedLogs:string}|null>(null);
+ useEffect(()=>{if(!desktop)return;void api<NonNullable<typeof bundle>>('collect_feedback_bundle').then(setBundle).catch(()=>{})},[]);
+ const summary=bundle?`Lumos ${bundle.version} · ${bundle.os} · ${(bundle.memoryMb/1024).toFixed(1)} GB RAM · ${bundle.cpu} (${bundle.cores} cores)`:'Lumos 0.2.7 · Windows';
+ const submit=async(e:React.FormEvent)=>{
+  e.preventDefault();
+  if(!title.trim()||!message.trim())return;
+  setSending(true);
+  try{
+   const client=await getCloud(settings).catch(()=>null);
+   if(client){
+    const {error}=await client.from('lumos_feedback').insert({
+     kind,
+     title:title.trim().slice(0,120),
+     message:message.trim().slice(0,2000),
+     app_version:bundle?.version||'0.2.7',
+     system_summary:attach?summary:'',
+     redacted_logs:attach?(bundle?.redactedLogs||''):'',
+    });
+    if(error)throw error;
+    notify(t('Спасибо! Отчёт отправлен разработчику.','Thank you! Feedback sent to developer.'));
+    onClose();
+    return;
+   }
+   const body=[message.trim(),'',attach?`System: ${summary}`:'',attach&&bundle?.redactedLogs?`\`\`\`\n${bundle.redactedLogs.slice(0,1200)}\n\`\`\``:''].filter(Boolean).join('\n');
+   void navigator.clipboard.writeText(`${title.trim()}\n\n${body}`).catch(()=>{});
+   const url=`https://github.com/roverWayDev/lumos-launcher/issues/new?title=${encodeURIComponent(`[${kind==='bug'?'Bug':'Idea'}] ${title.trim()}`)}&body=${encodeURIComponent(body)}`;
+   void api('open_external',{url}).catch(()=>window.open(url,'_blank'));
+   notify(t('Отчёт скопирован в буфер и открыт на GitHub Issues','Report copied to clipboard & opened on GitHub Issues'));
+   onClose();
+  }catch(err){notify(errorText(err),true)}
+  finally{setSending(false)}
+ };
+ return <Modal title={t('Сообщить об ошибке или идее','Report a Bug or Idea')} subtitle={t('Без личных данных: пути, токены и ники автоматически очищаются','Privacy-safe: paths, tokens & usernames are automatically redacted')} onClose={onClose}>
+  <form onSubmit={submit}>
+   <div className="account-mode compact-tabs" role="group" aria-label={t('Тип обращения','Feedback type')}>
+    <button type="button" aria-pressed={kind==='bug'} onClick={()=>setKind('bug')}>{t('Ошибка / Баг','Bug Report')}</button>
+    <button type="button" aria-pressed={kind==='idea'} onClick={()=>setKind('idea')}>{t('Идея / Предложение','Feature Idea')}</button>
+   </div>
+   <label className="field">{t('Краткий заголовок','Short title')}<input required minLength={2} maxLength={120} placeholder={kind==='bug'?t('Например, вылетает сборка при запуске','e.g., crash on launch'):t('Например, добавить экспорт темы','e.g., add theme export')} value={title} onChange={e=>setTitle(e.target.value)}/></label>
+   <label className="field">{t('Подробности','Details')}<textarea required minLength={5} maxLength={2000} rows={4} placeholder={t('Опишите, что произошло или что стоит добавить…','Describe what happened or what to add…')} value={message} onChange={e=>setMessage(e.target.value)}/></label>
+   <label className="checkbox-field"><input type="checkbox" checked={attach} onChange={e=>setAttach(e.target.checked)}/>{t('Прикрепить характеристики ПК, версию Lumos и очищенный лог','Attach PC specs, Lumos version & redacted log')}</label>
+   {attach&&<p className="form-hint">{summary}</p>}
+   <div className="modal-footer">
+    <Button onClick={onClose}>{t('Отмена','Cancel')}</Button>
+    <Button primary type="submit" disabled={sending||!title.trim()||!message.trim()}>{sending?t('Отправка…','Sending…'):t('Отправить','Send')}</Button>
+   </div>
+  </form>
+ </Modal>;
 }
 createRoot(document.getElementById('root')!).render(<App/>);
 
