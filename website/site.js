@@ -82,14 +82,15 @@ if(tocLinks.length&&'IntersectionObserver'in window){
   countEls.forEach(el=>{el.textContent=formatted});
   labelEls.forEach(el=>{el.textContent=isEn?(total===1?'download':'downloads'):pluralRu(total)});
  };
+ let currentTotal=Number(countEls[0]?.textContent?.replace(/\D+/g,'')||0);
  try{
   const cached=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');
-  if(cached&&typeof cached.total==='number')render(cached.total);
+  if(cached&&typeof cached.total==='number'){currentTotal=Math.max(currentTotal,cached.total);render(currentTotal);}
  }catch{}
  if(location.hostname==='lumos-site.test')return;
  const refresh=async()=>{
   try{
-   const res=await fetch('https://api.github.com/repos/roverWayDev/lumos-launcher/releases?per_page=100',{headers:{Accept:'application/vnd.github+json'}});
+   const res=await fetch('https://api.github.com/repos/roverWayDev/lumos-launcher/releases?per_page=100',{cache:'no-store',headers:{Accept:'application/vnd.github+json'}});
    if(!res.ok)return;
    const releases=await res.json();
    if(!Array.isArray(releases))return;
@@ -99,10 +100,22 @@ if(tocLinks.length&&'IntersectionObserver'in window){
      if(/\.exe$/i.test(a.name||''))total+=Number(a.download_count||0);
     }
    }
+   let optimisticTs=0;
+   try{const c=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');if(c?.optimisticTs)optimisticTs=c.optimisticTs;}catch{}
+   if(Date.now()-optimisticTs<300000)total=Math.max(total,currentTotal);
+   currentTotal=total;
    render(total);
-   try{localStorage.setItem(CACHE_KEY,JSON.stringify({total,ts:Date.now()}))}catch{}
+   try{localStorage.setItem(CACHE_KEY,JSON.stringify({total,ts:Date.now(),optimisticTs}))}catch{}
   }catch{}
  };
+ document.querySelectorAll('a[href*="/releases/latest"]').forEach(link=>{
+  link.addEventListener('click',()=>{
+   currentTotal+=1;
+   render(currentTotal);
+   try{localStorage.setItem(CACHE_KEY,JSON.stringify({total:currentTotal,ts:Date.now(),optimisticTs:Date.now()}))}catch{}
+   setTimeout(()=>{void refresh()},4000);
+  });
+ });
  void refresh();
- setInterval(()=>{if(!document.hidden)void refresh()},60000);
+ setInterval(()=>{if(!document.hidden)void refresh()},30000);
 })();
