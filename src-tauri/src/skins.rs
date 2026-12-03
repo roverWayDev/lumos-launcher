@@ -159,25 +159,27 @@ fn uses_native_lumos_skins(loader:&str,version:&str)->bool{
 #[tauri::command]
 pub async fn apply_skin(app:tauri::AppHandle,id:String,name:String)->Result<String>{
  safe_name(&name)?;let s=app.state::<Store>();let i=s.instance(&id)?;if s.running.lock().map_err(err)?.contains(&id){return Err("Закройте Minecraft перед применением скина, затем запустите сборку заново".into());}
- if i.loader=="vanilla"{return Err("Для собственного скина нужен совместимый мод загрузки скинов. Выберите Fabric, Forge, Quilt или NeoForge.".into());}
  let bytes=normalize_skin_64x64(&std::fs::read(s.root.join("skins").join(&name)).map_err(err)?)?;
  let profile=s.setting("selectedProfile");let nick:String=if let Some(profile)=profile{s.conn()?.query_row("SELECT nickname FROM profiles WHERE id=?",[profile],|r|r.get(0)).map_err(err)?}else{s.conn()?.query_row("SELECT nickname FROM profiles ORDER BY rowid LIMIT 1",[],|r|r.get(0)).map_err(|_|"Сначала добавьте игровой профиль с ником")?};
  let model=s.setting(&format!("skinModel:{name}")).unwrap_or("default".into());
+ let is_vanilla=i.loader=="vanilla";
  let native_lumos=uses_native_lumos_skins(&i.loader,&i.version);
  drop(s);
- if !native_lumos{
-  crate::content::install_content(app.clone(),id.clone(),"customskinloader".into(),"mod".into()).await?;
-  configure_skin_files(&app.state::<Store>(),&id,Some(&nick),Some(&bytes),&model)?;
- }else{
-  let s=app.state::<Store>();
-  let folder=s.folder(&id)?;
-  std::fs::create_dir_all(folder.join("mods")).map_err(err)?;
-  std::fs::write(folder.join("mods").join("lumos-skins-0.1.0.jar"),LUMOS_SKINS_JAR).map_err(err)?;
-  if folder.join("CustomSkinLoader").exists(){
-   let _=configure_skin_files(&s,&id,Some(&nick),Some(&bytes),&model);
+ if !is_vanilla{
+  if !native_lumos{
+   crate::content::install_content(app.clone(),id.clone(),"customskinloader".into(),"mod".into()).await?;
+   configure_skin_files(&app.state::<Store>(),&id,Some(&nick),Some(&bytes),&model)?;
+  }else{
+   let s=app.state::<Store>();
+   let folder=s.folder(&id)?;
+   std::fs::create_dir_all(folder.join("mods")).map_err(err)?;
+   std::fs::write(folder.join("mods").join("lumos-skins-0.1.0.jar"),LUMOS_SKINS_JAR).map_err(err)?;
+   if folder.join("CustomSkinLoader").exists(){
+    let _=configure_skin_files(&s,&id,Some(&nick),Some(&bytes),&model);
+   }
   }
  }
- // Собственный мод Lumos Skins: индекс «ник → скин» в общей папке data/skins.
+ // Собственный индекс «ник → скин» для Lumos Yggdrasil (Vanilla/Forge/Fabric) и Lumos Skins.
  {
   let s=app.state::<Store>();
   let _=std::fs::create_dir_all(s.root.join("skins"));
@@ -187,10 +189,12 @@ pub async fn apply_skin(app:tauri::AppHandle,id:String,name:String)->Result<Stri
   let _=std::fs::write(&index_path,Value::Object(index).to_string());
   if let Ok(folder)=s.folder(&id){sync_local_skins_to_instance(&s,&folder);}
  }
- Ok(if native_lumos{
-  format!("Скин назначен нику {nick} через встроенный мод Lumos Skins. Перезапустите игру. Скины друзей из облака Lumos подгрузятся автоматически при подключении сервера.")
+ Ok(if is_vanilla{
+  format!("Скин назначен нику {nick} (Lumos Yggdrasil — работает даже на Vanilla без модов). Перезапустите игру.")
+ }else if native_lumos{
+  format!("Скин назначен нику {nick} через встроенный мод Lumos Skins и Lumos Yggdrasil. Перезапустите игру.")
  }else{
-  format!("Скин назначен нику {nick} (CustomSkinLoader). Локальный образ имеет приоритет. Перезапустите игру.")
+  format!("Скин назначен нику {nick} (Lumos Yggdrasil + CustomSkinLoader). Перезапустите игру.")
  })
 }
 #[tauri::command]
@@ -222,8 +226,9 @@ pub async fn skin_diagnostics(app:tauri::AppHandle,id:String)->Result<Value>{
   }
  }
  let mut problems:Vec<String>=Vec::new();
- if instance.loader=="vanilla"{problems.push("Сборка Vanilla: нужен Fabric, Forge, NeoForge или Quilt.".into());}
- else if native_lumos{
+ if instance.loader=="vanilla"{
+  if !index_ok&&nick.is_some(){problems.push("Скин для выбранного ника не записан в lumos-index.json — нажмите «Применить к сборке».".into());}
+ }else if native_lumos{
   if lumos_mod_disabled{problems.push("Встроенный мод Lumos Skins отключён (.disabled) — включите его или нажмите «Применить к сборке».".into());}
   if !lumos_mod_installed&&!lumos_mod_disabled{problems.push("Встроенный мод Lumos Skins ещё не добавлен — нажмите «Применить к сборке».".into());}
   if !local_skin&&nick.is_some(){problems.push("Скин для выбранного ника не записан в lumos-index.json — нажмите «Применить к сборке».".into());}
@@ -236,7 +241,8 @@ pub async fn skin_diagnostics(app:tauri::AppHandle,id:String)->Result<Value>{
  }
  if remote.is_none(){problems.push("Сервис Lumos не подключён: скин видите только вы. Подключите его, чтобы скин видели друзья.".into());}
  if service["configured"]==json!(true)&&[401u64,403u64].contains(&service["status"].as_u64().unwrap_or(0)){problems.push("Сервис отвечает, но отклоняет запросы без авторизации (код 401): отключите «Verify JWT» для функции lumos-skin в дашборде Supabase (Edge Functions → lumos-skin → Settings).".into());}
- Ok(json!({"engine":if native_lumos{"lumos-skins"}else{"customskinloader"},"loader":instance.loader,"nickname":nick,"modInstalled":if native_lumos{lumos_mod_installed}else{mod_installed},"modDisabled":if native_lumos{lumos_mod_disabled}else{mod_disabled},"config":native_lumos||config_path.is_file(),"providers":if native_lumos{vec!["Lumos Local".to_string(),"Lumos Cloud".to_string()]}else{providers},"localSkin":local_skin,"service":service,"problems":problems}))
+ let engine=if instance.loader=="vanilla"{"lumos-yggdrasil"}else if native_lumos{"lumos-skins"}else{"customskinloader"};
+ Ok(json!({"engine":engine,"loader":instance.loader,"nickname":nick,"modInstalled":if instance.loader=="vanilla"{true}else if native_lumos{lumos_mod_installed}else{mod_installed},"modDisabled":if instance.loader=="vanilla"{false}else if native_lumos{lumos_mod_disabled}else{mod_disabled},"config":instance.loader=="vanilla"||native_lumos||config_path.is_file(),"providers":if instance.loader=="vanilla"{vec!["Lumos Yggdrasil".to_string()]}else if native_lumos{vec!["Lumos Local".to_string(),"Lumos Cloud".to_string()]}else{providers},"localSkin":if instance.loader=="vanilla"{index_ok}else{local_skin},"service":service,"problems":problems}))
 }
 #[tauri::command]
 pub async fn connect_skin_service(app:tauri::AppHandle,id:String)->Result<String>{

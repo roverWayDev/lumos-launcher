@@ -283,6 +283,14 @@ fn world_join_args(mc_version:&str,world_name:&str)->Result<Vec<String>>{
     // Use an explicit writable path: Windows sandbox TEMP redirection can break AF_UNIX NIO pipes.
     let java_temp=s.root.join("java-tmp");std::fs::create_dir_all(&java_temp).map_err(err)?;
     let mut arguments=vec![format!("-Xmx{memory}M"),"-Xms512M".into(),format!("-Djava.io.tmpdir={}",java_temp.display()),format!("-Djdk.net.unixdomain.tmpdir={}",java_temp.display())];
+    if !identity.is_microsoft{
+        if let Some(jar_path)=crate::yggdrasil::ensure_authlib_injector(&s).await{
+            if let Ok(port)=crate::yggdrasil::ensure_yggdrasil_server(s.root.clone(),identity.nickname.clone()).await{
+                arguments.push(format!("-javaagent:{}=http://127.0.0.1:{port}/api/yggdrasil",jar_path.display()));
+                arguments.push("-Dauthlibinjector.noShowServerName".into());
+            }
+        }
+    }
     if let Some(preset)=s.setting(&format!("jvmPreset:{id}")){
         arguments.extend(jvm_preset_flags(&preset,actual_major));
     }

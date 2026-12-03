@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://roverwaydev.github.io/lumos-launcher/">
-  <img src="docs/img/lumos-banner.svg" alt="Lumos Launcher — v0.2.11" width="100%">
+  <img src="docs/img/lumos-banner.svg" alt="Lumos Launcher — v0.2.12" width="100%">
 </a>
 
 <br>
@@ -84,7 +84,7 @@
 
 ## Быстрый старт и системные требования
 
-1. **Скачайте [`Lumos-Setup-0.2.11.exe`](https://github.com/roverWayDev/lumos-launcher/releases/latest)** (`~28.9 МБ`) — чистый нативный установщик без рекламы и скрытых служб.
+1. **Скачайте [`Lumos-Setup-0.2.12.exe`](https://github.com/roverWayDev/lumos-launcher/releases/latest)** (`~28.9 МБ`) — чистый нативный установщик без рекламы и скрытых служб.
 2. **Создайте или перенесите сборку** — выберите стартовый шаблон, версию и загрузчик (`Vanilla`, `Fabric`, `Quilt`, `Forge`, `NeoForge`) или импортируйте существующую папку.
 3. **Нажмите `Enter` или «Играть»** — Lumos проверит контрольные суммы и сам подготовит Eclipse Temurin Java. Уже установленные сборки работают и без интернета.
 
@@ -139,7 +139,7 @@ powershell -ExecutionPolicy Bypass -File installer\build.ps1    # Нативны
 > [!NOTE]
 > **Windows SmartScreen, ML-антивирусы и проверка SHA-256**  
 > Инсталлятор выпускается независимым open-source проектом и пока не имеет коммерческого сертификата подписи кода. Из-за отсутствия подписи **Windows SmartScreen** и отдельные ML-эвристики могут давать ложное срабатывание на неподписанные `.exe` файлы.  
-> Весь код полностью открыт под лицензией **GPL-3.0** и собирается автоматически в GitHub Actions: любые форки и переработки обязаны оставаться открытыми под GPL-3.0 с указанием автора. Название **Lumos Launcher**, логотип и сова-маскот зарезервированы за официальными сборками и не предназначены для ребрендинга сторонних форков. Всегда сверяйте `Lumos-Setup-0.2.11.exe` с `SHA256SUMS.txt` на странице [Releases](https://github.com/roverWayDev/lumos-launcher/releases/latest).
+> Весь код полностью открыт под лицензией **GPL-3.0** и собирается автоматически в GitHub Actions: любые форки и переработки обязаны оставаться открытыми под GPL-3.0 с указанием автора. Название **Lumos Launcher**, логотип и сова-маскот зарезервированы за официальными сборками и не предназначены для ребрендинга сторонних форков. Всегда сверяйте `Lumos-Setup-0.2.12.exe` с `SHA256SUMS.txt` на странице [Releases](https://github.com/roverWayDev/lumos-launcher/releases/latest).
 
 ---
 

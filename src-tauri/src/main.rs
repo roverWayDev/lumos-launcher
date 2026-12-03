@@ -20,6 +20,7 @@ mod sources;
 mod launcher_import;
 mod local_content;
 mod crash;
+mod yggdrasil;
 use tauri::Manager;
 fn main() {
     tauri::Builder::default().setup(|app| {
