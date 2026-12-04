@@ -214,3 +214,5 @@
  @keyframes lumos-modal-pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 }
 #root .app.monochrome.no-motion *,#root .app.monochrome.no-motion *::before,#root .app.monochrome.no-motion *::after{animation:none!important;transition:none!important}
+.lumos-snowfall{position:fixed;inset:0;pointer-events:none;z-index:2}
+#root .app.monochrome .nav-item.active{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent) 24%,transparent),0 6px 18px -10px rgba(0,0,0,.45)}
