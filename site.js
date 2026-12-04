@@ -119,3 +119,32 @@ if(tocLinks.length&&'IntersectionObserver'in window){
  void refresh();
  setInterval(()=>{if(!document.hidden)void refresh()},30000);
 })();
+
+// Лёгкий зимний снегопад на сайте (уважает prefers-reduced-motion)
+(()=>{
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const c=document.createElement('canvas');
+ c.setAttribute('aria-hidden','true');
+ Object.assign(c.style,{position:'fixed',inset:'0',pointerEvents:'none',zIndex:'1'});
+ document.body.appendChild(c);
+ const ctx=c.getContext('2d');if(!ctx)return;
+ let w=0,h=0,raf=0,paused=document.hidden;
+ const resize=()=>{const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=Math.floor(w*d);c.height=Math.floor(h*d);c.style.width=w+'px';c.style.height=h+'px';ctx.setTransform(d,0,0,d,0,0);};
+ resize();
+ const flakes=Array.from({length:28},()=>({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*1.6,s:.3+Math.random()*.5,d:.15+Math.random()*.25,p:Math.random()*6.28,a:.2+Math.random()*.35}));
+ const tick=()=>{
+  raf=0;if(paused)return;
+  ctx.clearRect(0,0,w,h);
+  const rgb=root.dataset.theme==='light'?'110,136,168':'232,242,255';
+  for(const f of flakes){
+   f.y+=f.s;f.p+=.011;f.x+=Math.sin(f.p)*f.d;
+   if(f.y>h+5){f.y=-5;f.x=Math.random()*w;}
+   if(f.x>w+5)f.x=-5;else if(f.x<-5)f.x=w+5;
+   ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fillStyle=`rgba(${rgb},${f.a})`;ctx.fill();
+  }
+  raf=requestAnimationFrame(tick);
+ };
+ addEventListener('resize',resize);
+ document.addEventListener('visibilitychange',()=>{paused=document.hidden;if(!paused&&!raf)raf=requestAnimationFrame(tick);});
+ raf=requestAnimationFrame(tick);
+})();
