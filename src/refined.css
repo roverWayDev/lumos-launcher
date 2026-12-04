@@ -208,6 +208,8 @@
  #root .app.monochrome:not(.no-motion) .nav-item{transition:transform 170ms cubic-bezier(.2,.8,.2,1),background-color 170ms ease,border-color 170ms ease,color 170ms ease}
  #root .app.monochrome:not(.no-motion) .nav-item:hover{transform:translateX(3px)}
  #root .app.monochrome:not(.no-motion) .recent-card{transition:transform 200ms cubic-bezier(.2,.8,.2,1),background-color 180ms ease,border-color 180ms ease,box-shadow 200ms ease!important}
+ #root .app.monochrome:not(.no-motion) .button.primary:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 20px -6px color-mix(in srgb,var(--button-color) 55%,transparent)}
+ #root .app.monochrome:not(.no-motion) .catalog-results .mod-card{animation:lumos-fade-slide 200ms cubic-bezier(.2,.8,.2,1) both}
  @keyframes lumos-fade-in{from{opacity:0}to{opacity:1}}
  @keyframes lumos-modal-pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 }

@@ -1,13 +1,15 @@
 <div align="center">
 
 <a href="https://roverwaydev.github.io/lumos-launcher/">
-  <img src="docs/img/lumos-banner.svg" alt="Lumos Launcher — v0.2.12" width="100%">
+  <img src="docs/img/lumos-banner.svg" alt="Lumos Launcher — v0.2.13" width="100%">
 </a>
 
 <br>
 <br>
 
 **Fast, clean, isolated Minecraft: Java Edition launcher for Windows (~47 MB idle RAM)**
+
+> **Status (`v0.2.13`):** Stable release. No new updates are planned in the near future — all features are complete and work offline/autonomously.
 
 [![Release](https://img.shields.io/github/v/release/roverWayDev/lumos-launcher?style=flat-square&color=8fb983&label=Release)](https://github.com/roverWayDev/lumos-launcher/releases/latest)
 [![CI](https://github.com/roverWayDev/lumos-launcher/actions/workflows/ci.yml/badge.svg)](https://github.com/roverWayDev/lumos-launcher/actions/workflows/ci.yml)
@@ -84,7 +86,7 @@ Many Minecraft launchers bury the game under ad banners, heavy Chromium runtimes
 
 ## Quick Start & System Requirements
 
-1. **Download [`Lumos-Setup-0.2.12.exe`](https://github.com/roverWayDev/lumos-launcher/releases/latest)** (`~28.9 MB`) — clean native Windows installer with zero adware or bundled telemetry.
+1. **Download [`Lumos-Setup-0.2.13.exe`](https://github.com/roverWayDev/lumos-launcher/releases/latest)** (`~28.9 MB`) — clean native Windows installer with zero adware or bundled telemetry.
 2. **Create or import an instance** — pick any starter template, Minecraft version & loader (`Vanilla`, `Fabric`, `Quilt`, `Forge`, `NeoForge`), or import an existing pack.
 3. **Press `Enter` or click Play** — Lumos verifies hashes and prepares Eclipse Temurin Java automatically. Installed instances also run offline.
 
@@ -141,7 +143,7 @@ See [BUILD.md](BUILD.md) for UI & website test scripts (`scripts/qa-v02.mjs`, `w
 > [!NOTE]
 > **Windows SmartScreen, ML Antivirus False Positives & Checksum Verification**  
 > As an independent open-source project without a commercial code-signing certificate yet, **Windows SmartScreen** and occasional machine-learning heuristics may trigger false positives on unsigned `.exe` binaries, while standard AV engines report them clean.  
-> All source code is open under **GPL-3.0** and built automatically in GitHub Actions: any modified or redistributed version must remain open-source under GPL-3.0 with attribution. The **Lumos Launcher** name, logo, and owl mascot artwork are reserved for official releases and may not be used to represent third-party forks. Always verify `Lumos-Setup-0.2.12.exe` against `SHA256SUMS.txt` on [Releases](https://github.com/roverWayDev/lumos-launcher/releases/latest).
+> All source code is open under **GPL-3.0** and built automatically in GitHub Actions: any modified or redistributed version must remain open-source under GPL-3.0 with attribution. The **Lumos Launcher** name, logo, and owl mascot artwork are reserved for official releases and may not be used to represent third-party forks. Always verify `Lumos-Setup-0.2.13.exe` against `SHA256SUMS.txt` on [Releases](https://github.com/roverWayDev/lumos-launcher/releases/latest).
 
 ---
 
