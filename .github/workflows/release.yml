@@ -63,6 +63,12 @@ jobs:
           $nsis = Get-ChildItem "src-tauri\target\release\bundle\nsis\*-setup.exe" | Select-Object -First 1 -ExpandProperty FullName
           if (-not $nsis) { throw "NSIS installer was not generated" }
           Copy-Item -LiteralPath $nsis -Destination "installer\build\Lumos-Setup-$tag.exe" -Force
+          $pdir = "installer\build\Lumos-Portable-$tag"
+          New-Item -ItemType Directory -Force -Path $pdir | Out-Null
+          Copy-Item -LiteralPath "src-tauri\target\release\lumos-launcher.exe" -Destination "$pdir\Lumos Launcher.exe" -Force
+          "Lumos Launcher $tag (Portable)`r`nCreate an empty 'data' folder next to 'Lumos Launcher.exe' for full portable mode." | Out-File -Encoding utf8 "$pdir\README.txt"
+          Compress-Archive -Path "$pdir\*" -DestinationPath "installer\build\Lumos-Portable-$tag.zip" -Force
+          Remove-Item -Recurse -Force $pdir
 
       - name: Optional Authenticode signing
         env:
@@ -86,8 +92,10 @@ jobs:
         run: |
           $tag = "${{ github.ref_name }}".TrimStart('v')
           $setup = "installer\build\Lumos-Setup-$tag.exe"
+          $portable = "installer\build\Lumos-Portable-$tag.zip"
           $hash = (Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash.ToLowerInvariant()
-          "$hash *Lumos-Setup-$tag.exe" | Out-File -Encoding ascii "installer\build\SHA256SUMS.txt"
+          $phash = (Get-FileHash -LiteralPath $portable -Algorithm SHA256).Hash.ToLowerInvariant()
+          @("$hash *Lumos-Setup-$tag.exe", "$phash *Lumos-Portable-$tag.zip") | Out-File -Encoding ascii "installer\build\SHA256SUMS.txt"
 
           $vtUploaded = $false
           if (-not [string]::IsNullOrWhiteSpace($env:VT_API_KEY)) {
@@ -140,4 +148,5 @@ jobs:
           generate_release_notes: true
           files: |
             installer/build/Lumos-Setup-*.exe
+            installer/build/Lumos-Portable-*.zip
             installer/build/SHA256SUMS.txt

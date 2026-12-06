@@ -100,13 +100,21 @@ pub fn build_profile_response(
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap_or_default()
         .as_millis() as u64;
+    let mut textures = json!({
+        "SKIN": skin_obj
+    });
+    if let Some(cape) = entry.get("cape").and_then(Value::as_str) {
+        if safe_name(cape).is_ok() && root.join("capes").join(cape).is_file() {
+            textures["CAPE"] = json!({
+                "url": format!("http://127.0.0.1:{port}/lumos-cape/{cape}")
+            });
+        }
+    }
     let textures_payload = json!({
         "timestamp": timestamp,
         "profileId": clean_uuid,
         "profileName": nick,
-        "textures": {
-            "SKIN": skin_obj
-        }
+        "textures": textures
     });
     let encoded =
         base64::engine::general_purpose::STANDARD.encode(textures_payload.to_string().as_bytes());
@@ -215,6 +223,15 @@ async fn handle_connection(mut stream: TcpStream, port: u16) {
     if let (Some(root), Some(file)) = (root.as_ref(), path.strip_prefix("/lumos-skin/")) {
         if safe_name(file).is_ok() {
             if let Ok(bytes) = tokio::fs::read(root.join("skins").join(file)).await {
+                let _ = write_response(&mut stream, "200 OK", "image/png", &bytes).await;
+                return;
+            }
+        }
+    }
+
+    if let (Some(root), Some(file)) = (root.as_ref(), path.strip_prefix("/lumos-cape/")) {
+        if safe_name(file).is_ok() {
+            if let Ok(bytes) = tokio::fs::read(root.join("capes").join(file)).await {
                 let _ = write_response(&mut stream, "200 OK", "image/png", &bytes).await;
                 return;
             }

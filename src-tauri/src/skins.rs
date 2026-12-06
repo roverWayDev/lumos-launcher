@@ -260,6 +260,58 @@ pub async fn connect_skin_service(app:tauri::AppHandle,id:String)->Result<String
 }
 
 #[tauri::command]
+pub async fn import_cape(app:tauri::AppHandle)->Result<Option<String>>{
+ tauri::async_runtime::spawn_blocking(move||{
+  let Some(path)=rfd::FileDialog::new().add_filter("PNG плащ",&["png"]).pick_file() else {return Ok(None)};
+  let bytes=std::fs::read(path).map_err(err)?;
+  if bytes.len()>5*1024*1024{return Err("Файл плаща не должен превышать 5 МБ".into());}
+  let format=image::guess_format(&bytes).map_err(err)?;
+  if format!=image::ImageFormat::Png{return Err("Плащ должен быть в формате PNG".into());}
+  let(w,h)=image::ImageReader::with_format(std::io::Cursor::new(&bytes),format).into_dimensions().map_err(err)?;
+  if w==0||h==0||w>1024||h>1024{return Err("Некорректный размер плаща (максимум 1024×1024)".into());}
+  let name=format!("{}.png",uuid::Uuid::new_v4());
+  let dir=app.state::<Store>().root.join("capes");
+  std::fs::create_dir_all(&dir).map_err(err)?;
+  std::fs::write(dir.join(&name),bytes).map_err(err)?;
+  Ok(Some(name))
+ }).await.map_err(err)?
+}
+#[tauri::command]
+pub fn list_capes(s:tauri::State<Store>)->Result<Vec<String>>{
+ let dir=s.root.join("capes");
+ if !dir.exists(){return Ok(Vec::new());}
+ let mut out=Vec::new();
+ for e in std::fs::read_dir(dir).map_err(err)?{
+  let p=e.map_err(err)?.path();
+  if p.extension().and_then(|x|x.to_str())==Some("png"){
+   if let Some(n)=p.file_name().and_then(|x|x.to_str()){out.push(n.to_string());}
+  }
+ }
+ out.sort();
+ Ok(out)
+}
+#[tauri::command]
+pub fn read_cape(s:tauri::State<Store>,name:String)->Result<Vec<u8>>{
+ safe_name(&name)?;
+ std::fs::read(s.root.join("capes").join(name)).map_err(err)
+}
+#[tauri::command]
+pub fn apply_cape(s:tauri::State<Store>,cape:Option<String>)->Result<String>{
+ if let Some(ref c)=cape{safe_name(c)?;}
+ let profile=s.setting("selectedProfile");
+ let nick:String=if let Some(profile)=profile{s.conn()?.query_row("SELECT nickname FROM profiles WHERE id=?",[profile],|r|r.get(0)).map_err(err)?}else{s.conn()?.query_row("SELECT nickname FROM profiles ORDER BY rowid LIMIT 1",[],|r|r.get(0)).map_err(|_|"Сначала добавьте игровой профиль с ником")?};
+ let _=std::fs::create_dir_all(s.root.join("skins"));
+ let index_path=s.root.join("skins").join("lumos-index.json");
+ let mut index=std::fs::read(&index_path).ok().and_then(|b|serde_json::from_slice::<Value>(&b).ok()).and_then(|v|v.as_object().cloned()).unwrap_or_default();
+ let entry=index.entry(nick.clone()).or_insert_with(||json!({}));
+ if let Some(obj)=entry.as_object_mut(){
+  if let Some(c)=cape{obj.insert("cape".into(),json!(c));}else{obj.remove("cape");}
+ }
+ let _=std::fs::write(&index_path,Value::Object(index).to_string());
+ Ok(format!("Плащ обновлён для ника {nick} (виден в игре через Lumos Yggdrasil)."))
+}
+
+#[tauri::command]
 pub async fn import_wallpaper(app:tauri::AppHandle)->Result<Option<String>>{tauri::async_runtime::spawn_blocking(move||{let Some(path)=rfd::FileDialog::new().add_filter("Изображение",&["png","jpg","jpeg","webp"]).pick_file()else{return Ok(None)};let mut bytes=std::fs::read(path).map_err(err)?;if bytes.len()>50*1024*1024{return Err("Обои должны быть размером до 50 МБ".into());}let format=image::guess_format(&bytes).map_err(err)?;if ![image::ImageFormat::Png,image::ImageFormat::Jpeg,image::ImageFormat::WebP].contains(&format){return Err("Поддерживаются PNG, JPEG и WebP".into());}let reader=image::ImageReader::with_format(std::io::Cursor::new(&bytes),format);let(width,height)=reader.into_dimensions().map_err(err)?;if width>8192||height>8192||width as u64*height as u64>32_000_000{return Err("Максимум 8192 пикселя по стороне и 32 млн пикселей".into());}if format!=image::ImageFormat::Png{let decoded=image::load_from_memory_with_format(&bytes,format).map_err(err)?;let mut output=std::io::Cursor::new(Vec::new());decoded.write_to(&mut output,image::ImageFormat::Png).map_err(err)?;bytes=output.into_inner();}let name=format!("{}.png",uuid::Uuid::new_v4());let folder=app.state::<Store>().root.join("wallpapers");std::fs::create_dir_all(&folder).map_err(err)?;std::fs::write(folder.join(&name),bytes).map_err(err)?;Ok(Some(name))}).await.map_err(err)?}
 #[tauri::command]
 pub fn read_wallpaper(s:tauri::State<Store>,name:String)->Result<Vec<u8>>{safe_name(&name)?;std::fs::read(s.root.join("wallpapers").join(name)).map_err(err)}
