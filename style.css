@@ -296,3 +296,14 @@ html[data-theme=light] .docs-callout{background:rgba(20,24,30,.03)}
 .matrix-card ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:13.5px;color:var(--muted);line-height:1.55}
 .matrix-card[hidden]{display:none}
 @media(max-width:960px){.news-grid,.matrix-grid{grid-template-columns:1fr}.docs-layout{grid-template-columns:1fr}.docs-toc{position:static}.header{gap:10px!important}.header nav{gap:11px!important;font-size:13px!important}.theme-toggle span{display:none!important}}
+
+/* New Year MSK countdown & ASCII art */
+.newyear-banner{max-width:1160px;margin:22px auto 0;padding:22px 26px;border-radius:18px;border:1px solid var(--edge);background:linear-gradient(135deg,color-mix(in srgb,var(--surface) 88%,transparent),color-mix(in srgb,var(--accent) 8%,transparent));display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.newyear-copy{flex:1 1 340px}
+.newyear-copy h2{margin:4px 0 12px;font-size:clamp(22px,3vw,30px)}
+.ny-timer{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 12px}
+.ny-timer>div{min-width:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--edge);background:var(--control);text-align:center}
+.ny-timer b{display:block;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+.ny-timer span{font-size:12px;color:var(--secondary)}
+.newyear-ascii{margin:0;padding:14px 18px;border-radius:14px;border:1px solid var(--edge);background:var(--control);font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.35;color:var(--accent);white-space:pre}
+

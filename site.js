@@ -148,3 +148,26 @@ if(tocLinks.length&&'IntersectionObserver'in window){
  document.addEventListener('visibilitychange',()=>{paused=document.hidden;if(!paused&&!raf)raf=requestAnimationFrame(tick);});
  raf=requestAnimationFrame(tick);
 })();
+
+// Таймер до Нового года по МСК (UTC+3)
+(()=>{
+ const d=document.getElementById('ny-days'),h=document.getElementById('ny-hours'),m=document.getElementById('ny-mins'),s=document.getElementById('ny-secs'),title=document.getElementById('ny-title');
+ if(!d||!h||!m||!s)return;
+ const target=Date.parse('2027-01-01T00:00:00+03:00');
+ const pad=n=>String(n).padStart(2,'0');
+ const tick=()=>{
+  const diff=target-Date.now();
+  if(diff<=0){
+   if(title)title.textContent='С Новым 2027 годом! ✦';
+   d.textContent='00';h.textContent='00';m.textContent='00';s.textContent='00';
+   return;
+  }
+  const sec=Math.floor(diff/1000);
+  d.textContent=pad(Math.floor(sec/86400));
+  h.textContent=pad(Math.floor((sec%86400)/3600));
+  m.textContent=pad(Math.floor((sec%3600)/60));
+  s.textContent=pad(sec%60);
+ };
+ tick();
+ setInterval(tick,1000);
+})();
