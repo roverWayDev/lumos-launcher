@@ -6,6 +6,7 @@ import {defaultNoise,createRipple,owlScene,portalScene,lantern,comet} from './sc
 import {polarStar,eclipse,silverLake,mistyPine,quietNight,starHorizon,softDrift} from './scenes/walls';
 import {homeSky} from './scenes/homeSky';
 import {auroraStrip,northernLights,constellationScene} from './scenes/atmosphere';
+import {newyearTree} from './scenes/newyearTree';
 
 let registered=false;
 export function registerAllScenes(){
@@ -31,6 +32,7 @@ export function registerAllScenes(){
  registerScene(constellationScene());
  registerScene(homeSky(false));
  registerScene(homeSky(true));
+ registerScene(newyearTree());
 }
 // Сцена по типу сборки: fabric → сосна, vanilla → луна, forge → наковальня, остальное → шум.
 export function loaderScene(loader:string):string{
@@ -58,6 +60,7 @@ const WALL_SCENES:Record<string,string>={
 };
 export function wallpaperScene(id:string|null):string|null{return id?WALL_SCENES[id]??null:null}
 export const sceneCatalog:[string,string][]=[
+ ['newyear-tree','3D Новогодняя ёлка'],
  ['northern-lights','Северное сияние'],['constellation','Созвездия'],['aurora-strip','Световая волна'],
  ['polar-star','Полярная звезда'],['eclipse','Затмение'],['silver-lake','Серебряное озеро'],['misty-pine','Туманный рассвет'],
  ['quiet-night','Ночная тишина'],['star-horizon','Звёздный горизонт'],['soft-drift','Мягкий дрейф'],
