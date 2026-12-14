@@ -86,29 +86,35 @@ pub fn build_profile_response(
         })?;
 
     let (nick, entry) = matched;
-    let file = entry.get("file").and_then(Value::as_str)?;
-    if safe_name(file).is_err() || !root.join("skins").join(file).is_file() {
+    let skin_file = entry
+        .get("file")
+        .and_then(Value::as_str)
+        .filter(|f| safe_name(f).is_ok() && root.join("skins").join(f).is_file());
+    let cape_file = entry
+        .get("cape")
+        .and_then(Value::as_str)
+        .filter(|c| safe_name(c).is_ok() && root.join("capes").join(c).is_file());
+    if skin_file.is_none() && cape_file.is_none() {
         return None;
     }
     let model = entry.get("model").and_then(Value::as_str).unwrap_or("default");
-    let url = format!("http://127.0.0.1:{port}/lumos-skin/{file}");
-    let mut skin_obj = json!({ "url": url });
-    if model == "slim" {
-        skin_obj["metadata"] = json!({ "model": "slim" });
-    }
     let timestamp = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap_or_default()
         .as_millis() as u64;
-    let mut textures = json!({
-        "SKIN": skin_obj
-    });
-    if let Some(cape) = entry.get("cape").and_then(Value::as_str) {
-        if safe_name(cape).is_ok() && root.join("capes").join(cape).is_file() {
-            textures["CAPE"] = json!({
-                "url": format!("http://127.0.0.1:{port}/lumos-cape/{cape}")
-            });
+    let mut textures = json!({});
+    if let Some(file) = skin_file {
+        let url = format!("http://127.0.0.1:{port}/lumos-skin/{file}");
+        let mut skin_obj = json!({ "url": url });
+        if model == "slim" {
+            skin_obj["metadata"] = json!({ "model": "slim" });
         }
+        textures["SKIN"] = skin_obj;
+    }
+    if let Some(cape) = cape_file {
+        textures["CAPE"] = json!({
+            "url": format!("http://127.0.0.1:{port}/lumos-cape/{cape}")
+        });
     }
     let textures_payload = json!({
         "timestamp": timestamp,
