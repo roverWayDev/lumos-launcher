@@ -39,7 +39,7 @@ document.querySelectorAll('[data-template]').forEach(btn=>btn.addEventListener('
  if(t)t.textContent=en?item.enTitle:item.title;
  if(l)l.textContent=item.loader;
  if(d)d.textContent=en?item.enDesc:item.desc;
- if(m)m.innerHTML=item.mods.map(x=>`<span>${x}</span>`).join('');
+ if(m){m.textContent='';item.mods.forEach(x=>{const s=document.createElement('span');s.textContent=x;m.appendChild(s);});}
 }));
 document.querySelectorAll('[data-copy-hash]').forEach(btn=>btn.addEventListener('click',()=>{
  const hash=btn.dataset.copyHash||'';
